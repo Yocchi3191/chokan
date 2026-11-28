@@ -37,22 +37,22 @@ footer{margin-top:14px;border-top:1px solid var(--rule)}
 <div class="wrap">
 <header>
 <h1>朝刊</h1>
-<p class="date">令和8年11月28日（土）</p>
+<p class="date">令和8年11月29日（日）</p>
 </header>
 
 <section class="lead">
 <h2>脆弱性</h2>
 <div class="item">
-<h3>監視ツールCactiに未修正のゼロデイ、ゲスト有効なら4回の通信でサーバー乗っ取り</h3>
-<p>最新版1.2.31が対象で、CVE番号も修正版もまだありません。ゲストアカウントを有効にしている場合に限り、ログインなしでコマンド実行に至る実証コードが公開されています。修正が出るまではゲストを無効にし、管理画面への接続元を絞り、ポーラーの設定に見覚えのない値がないか確認を。 <span class="src">出典: <a href="https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html">The Hacker News</a></span></p>
+<h3>Drupal本体の深刻な欠陥が悪用確認、CISAが対応期限を11月30日に設定</h3>
+<p>想定外の状態の確認漏れによる欠陥で、認証なしにネットワーク越しで突かれるおそれがあり、CVSSは9.8（重大）です。対象は10.6.23より前、11.0〜11.3.23未満、11.4.0〜11.4.14未満。該当する版を使っているサイトは、早めに修正版へ。 <span class="src">出典: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136716">NVD（CVE-2026-136716）</a>／<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></span></p>
 </div>
 <div class="item">
-<h3>1Password、GitHubアカウント経由で侵入され顧客データとソースコードが流出</h3>
-<p>攻撃者は社内の基盤システムと一部の顧客情報に到達しました。保管庫（Vault）の中身には触れられていないと同社は説明しています。利用者は公式の案内を確認し、念のため主要アカウントの二段階認証を見直しておくと安心です。 <span class="src">出典: <a href="https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html">The Hacker News</a></span></p>
+<h3>地図サーバーGeoServerの2件も悪用リストに追加</h3>
+<p>XMLインジェクションと認可の不備の2件が11月27日にKEVへ登録されました。影響範囲とスコアはNVD取得失敗のため未確認です。公開サーバーで運用しているなら、公式の告知を確認してください。 <span class="src">出典: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></span></p>
 </div>
 <div class="item">
-<h3>CISA KEV：直近2日の新規登録はなし</h3>
-<p>最新の登録は11月25日の10件（Mitel、Juniperなど）で、昨日の号で報じたものです。11月26日以降に追加されたCVEはありません。 <span class="src">出典: <a href="https://github.com/cisagov/kev-data">CISA KEV（GitHubミラー）</a></span></p>
+<h3>パスワード管理のpCloud Pass、攻撃を受け一部のメールアドレスが露出</h3>
+<p>身に覚えのない端末の接続を利用者が報告。同社は攻撃を速やかに封じ込めたと説明しています。経路や脆弱性番号は記事の抜粋では不明。接続端末の一覧を見直しておくと安心です。 <span class="src">出典: <a href="https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html">The Hacker News</a></span></p>
 </div>
 </section>
 
@@ -61,16 +61,16 @@ footer{margin-top:14px;border-top:1px solid var(--rule)}
 <section>
 <h2>技術</h2>
 <div class="item">
-<h3>AIエージェントによる攻撃、スイスで重要インフラ事業者まで突破</h3>
-<p>スイス当局が、AIエージェントを使った攻撃で5件の標的のうち4件が侵入され、うち2件が重要インフラの事業者だったと認めました。攻撃の自動化が現実の被害として公式に確認された例です。 <span class="src">出典: <a href="https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html">The Hacker News</a></span></p>
+<h3>Ollama 0.40.17の候補版、MLX実行系にInkling 2 Miniを追加</h3>
+<p>Mac向けの高速実行系でモデルが増えました。直前の版では、投機的デコードの検証をまとめて行う改良も入っています。正式版かどうかは公式のリリース一覧で確認を。 <span class="src">出典: <a href="https://releasebot.io/updates/ollama">Releasebot</a></span></p>
 </div>
 <div class="item">
-<h3>GitHubの7,600超のリポジトリに不正コード、多くは実在の開発者のもの</h3>
-<p>北朝鮮系とされるグループが、乗っ取った開発者のリポジトリにPython製のローダーなどを仕込んでいました。2025年2月から続いていた可能性があります。依存先のリポジトリに見慣れないコミットがないか確認を。 <span class="src">出典: <a href="https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html">The Hacker News</a></span></p>
+<h3>OllamaからClaude Codeを起動する機能、必要なツールだけ読み込む方式に対応</h3>
+<p>MCPツールを使う時点で読み込むため、手元のモデルでもエージェント型コーディングを軽く回せます。ローカルで試すなら最新版へ。 <span class="src">出典: <a href="https://github.com/ollama/ollama/releases">Ollamaリリースノート</a></span></p>
 </div>
 <div class="item">
-<h3>Volvo、ベルギー工場で人型ロボットの訓練を開始</h3>
-<p>Hexagon社の人型ロボット「AEON」を工場で訓練中で、2027年前半に規模を広げた試験、同年半ばから生産ラインへの投入を予定しています。人型ロボットの自動車工場への導入が具体的な日程に入りました。 <span class="src">出典: <a href="https://thenextweb.com/news/volvo-humanoid-robots-hexagon-aeon-ghent">The Next Web</a></span></p>
+<h3>GitHub Copilot Fusionが一般提供、11月末までモデル費用30%割引</h3>
+<p>自走型の開発エージェントを、費用の上限を決めて動かせるのが売りです。割引は今月いっぱい。 <span class="src">出典: <a href="https://itwire.com/business-it-news/enterprise-solutions/github-announces-new-copilot-fusion-and-copilot-projects-giving-you-smart-self-managing-agentic-developers-with-token-cost-control">iTWire</a></span></p>
 </div>
 </section>
 </div>
@@ -79,30 +79,26 @@ footer{margin-top:14px;border-top:1px solid var(--rule)}
 <section>
 <h2>カルチャー</h2>
 <div class="item">
-<h3>『ラーメン赤猫』第2期は1月10日から放送</h3>
-<p>猫たちが営むラーメン店の物語の続編。メインPVと主題歌の情報が公開されました。冬の番組表に、のんびり食べ物系の一本が加わります。 <span class="src">出典: <a href="https://natalie.mu/comic/news/699988">コミックナタリー</a></span></p>
-</div>
-<div class="item">
-<h3>『昭和米国物語』、発売を2027年10月28日へ再延期</h3>
-<p>昭和の日本文化に染まった米国を舞台にしたアクションRPG。ディレクターは、納得のいく形で届けるために何度も作り直してきたと説明しています。 <span class="src">出典: <a href="https://4gamer.net/games/613/G061307/20261126026">4Gamer.net</a></span></p>
+<h3>『フールナイト』がNetflixで全12話一挙配信</h3>
+<p>11月26日から世界独占で配信されています。週末にまとめて観る候補の一本です。 <span class="src">出典: <a href="https://play.rakuten.co.jp/static/animelist_autumn_2026">Rakuten PLAY</a></span></p>
 </div>
 </section>
 
 <section>
 <h2>よもやま</h2>
 <div class="item">
-<h3>都心で1か月毎日雨、観測史上初。冬野菜の高値は年明けまで続く見方</h3>
-<p>秋の長雨でダイコン、ハクサイ、キャベツなどの入荷が不安定です。農水省は11月の価格が平年を上回ると見込んでおり、市場関係者からは高値が年明けまで続くとの声も出ています。 <span class="src">出典: <a href="https://www.alic.go.jp/content/001294364.pdf">農畜産業振興機構</a>／<a href="https://www.maff.go.jp/j/press/nousan/engei/261030.html">農林水産省</a></span></p>
+<h3>ジャパンカップは今日、東京芝2400mで15時40分発走</h3>
+<p>昨年の覇者カランダガンが連覇に挑み、日本の有力馬と海外勢が迎え撃つ構図です。特別登録は18頭。最新の出走表とオッズはJRAで。 <span class="src">出典: <a href="https://www.jra.go.jp/keiba/g1/jc.html">JRA</a></span></p>
 </div>
 <div class="item">
-<h3>キノコに化ける甲虫、中国・秦嶺山脈で新種として発表</h3>
-<p>保護区の巡視員が樹皮のキノコの上で見つけた甲虫で、体の色がキノコとほぼ見分けがつきませんでした。見つけてから新種と確かめるまで2年以上かかっています。 <span class="src">出典: <a href="https://m.gmw.cn/2026-11/26/content_1304589301.htm">光明網</a></span></p>
+<h3>ふたご座流星群、12月13〜14日が極大。月明かりが少なく好条件</h3>
+<p>活動は4日から17日まで、条件が良ければ1時間に最大約150個。月は27%ほどの細い明るさで、暗い流れ星も狙えます。 <span class="src">出典: <a href="https://starwalk.space/ja/news/geminid-meteor-shower">Star Walk</a></span></p>
 </div>
 </section>
 
 <section>
 <h2>コラム</h2>
-<p>ダイコンは首に近いほど甘く、先に行くほど辛い。大根おろしは先っぽ、煮物は真ん中と使い分けると、よもやまの欄の高値の一本も無駄にならない。</p>
+<p>ふたご座流星群の元になっているファエトンは、彗星ではなく小惑星に分類される。尾のない天体が、よもやまの欄の流れ星を毎年降らせているわけだ。</p>
 </section>
 </div>
 </div>
