@@ -37,22 +37,22 @@ footer{margin-top:14px;border-top:1px solid var(--rule)}
 <div class="wrap">
 <header>
 <h1>朝刊</h1>
-<p class="date">令和8年11月30日（月）</p>
+<p class="date">令和8年12月1日（火）</p>
 </header>
 
 <section class="lead">
 <h2>脆弱性</h2>
 <div class="item">
-<h3>監視ツールCactiに未修正の欠陥、HTTPリクエスト4回でコマンド実行の恐れ</h3>
-<p>最新の1.2.31が対象で、ゲストアカウントが有効な場合に認証なしで突かれます。CVE番号は未割り当て。修正は次の1.2.32に入る予定です。ゲスト設定を「No User」にし、アクセスをVPNやIP制限で絞るのが当面の対策です。 <span class="src">出典: <a href="https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html">The Hacker News</a></span></p>
+<h3>Erlang/OTPのTLSクライアントに重大な欠陥、証明書なしでサーバーになりすませる（CVSS 9.1）</h3>
+<p>CVE-2026-124286。通信経路に入れる攻撃者が、TLS 1.2やDTLSのクライアントに偽サーバーを信じ込ませ、盗み見や改ざんができます。影響はOTP 17.0以降のうち、27.3.4.14・28.5.0.9・29.0.3より前。TLS 1.3だけなら対象外です。実際の悪用は報告されていません。NVDは分析待ちで、深刻度はCVSS v4.0の評価です。 <span class="src">出典: <a href="https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html">The Hacker News</a>／<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124286">NVD</a></span></p>
 </div>
 <div class="item">
-<h3>AIを使った攻撃で、スイスの重要インフラ事業者が侵害</h3>
-<p>確認された5件のうち4件で侵入が成立。大きな障害は出ていないとのことです。攻撃の自動化が現実の被害に結びついた例として注目されます。 <span class="src">出典: <a href="https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html">The Hacker News</a></span></p>
+<h3>RabbitMQのOAuth2連携に重大な欠陥、管理ポートに届けば認証なしで管理者権限（CVSS 9.1）</h3>
+<p>管理プラグインとOAuth2を併用し、クライアントシークレットを設定した構成が対象です。修正版は4.4.1と4.3.8（11月16日公開）。4.2系は無償の修正がありません。攻撃は未確認ですが、すでに作られた管理者アカウントは更新しても消えないため点検が要ります。 <span class="src">出典: <a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html">The Hacker News</a></span></p>
 </div>
 <div class="item">
-<h3>CISAの悪用リスト（KEV）に、直近2日の新規登録なし</h3>
-<p>最新の登録は11月27日分まででした。NVDで確認する対象のCVEは今日はありません。 <span class="src">出典: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></span></p>
+<h3>CISAの悪用リスト（KEV）に、直近2日の新規登録なし／RubyGems.orgの欠陥は修正済み</h3>
+<p>KEVの最新の追加は11月27日分でした。ほかにRubyGems.orgで、gem公開者がレジストリ上でコードを実行しうる欠陥が見つかり、すでに直っています。 <span class="src">出典: <a href="https://github.com/cisagov/kev-data">CISA KEV</a>／<a href="https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html">The Hacker News</a></span></p>
 </div>
 </section>
 
@@ -61,16 +61,16 @@ footer{margin-top:14px;border-top:1px solid var(--rule)}
 <section>
 <h2>技術</h2>
 <div class="item">
-<h3>Claude Code、Opus 5が既定モデルに。複数セッションを一覧する「agent view」も</h3>
-<p>コンテキストは100万トークン。claude agents で、動作中・入力待ち・完了のセッションを1画面で見渡せます。コードレビューもバックグラウンドのサブエージェントで動きます。 <span class="src">出典: <a href="https://code.claude.com/docs/en/whats-new">Claude Code Docs</a></span></p>
+<h3>PHP 8.6が登場。関数の部分適用、clamp()、時間差を表すDurationなど</h3>
+<p>11月19日の公開です。引数の一部だけ固定した関数を作れる部分適用が目玉で、配列や数値を範囲内に収めるclamp()も標準になりました。同時にセキュリティ修正も出ています。 <span class="src">出典: <a href="https://www.php.net/releases/8.6/">php.net</a></span></p>
 </div>
 <div class="item">
-<h3>ローカルLLMでClaude Codeを動かす手引きが相次ぐ。実用の壁はコンテキスト長</h3>
-<p>Ollama経由で手元のモデルにつなぐ方法の解説が増えています。ただしツール呼び出しの往復が崩れやすく、コンテキストは最低でも32K欲しい、という注意が共通しています。 <span class="src">出典: <a href="https://www.kdnuggets.com/pairing-claude-code-with-local-models">KDnuggets</a></span></p>
+<h3>Unity 7、12月にベータ開始の予定。正式版は2027年第1四半期</h3>
+<p>7月のイベントで示された計画で、Unity 6の設計をそのまま延ばす位置づけです。C#で作っている人は、移行の負担が小さいかどうかがベータで見えてきます。 <span class="src">出典: <a href="https://www.morningstar.com/news/business-wire/20260720250213/unity-7-roadmap-revealed-at-unite-seoul">Business Wire</a></span></p>
 </div>
 <div class="item">
-<h3>Tailscale、ロボットやAIエージェントをゼロトラストでつなぐ構想を紹介</h3>
-<p>現場のロボット群を、人が安全に遠隔操作するための接続基盤という位置づけ。自宅サーバー用途の延長で読めます。 <span class="src">出典: <a href="https://tailscale.com/tailscaleup/agenda/physical-ai-with-zero-trust-secure-interoperability-for-robots-and-agents-on-tailscale">Tailscale</a></span></p>
+<h3>Ollamaの最新安定版は0.40.19（11月26日）</h3>
+<p>手元のモデルを動かす基盤で、Claude Codeなどを接続して起動する launch コマンドも備えます。今回の変更内容までは確認できていません。 <span class="src">出典: <a href="https://en.wikipedia.org/wiki/Ollama">Wikipedia</a></span></p>
 </div>
 </section>
 </div>
@@ -79,26 +79,30 @@ footer{margin-top:14px;border-top:1px solid var(--rule)}
 <section>
 <h2>カルチャー</h2>
 <div class="item">
-<h3>『ようこそ実力至上主義の教室へ』5th Season、前半は2027年放送とティザー公開</h3>
-<p>11月28日に発表されました。続報はまだ少なく、まずは放送年が決まった段階です。 <span class="src">出典: <a href="https://anime.eiga.com/">アニメハック</a></span></p>
+<h3>『BLEACH 千年血戦篇』最終章の第1弾ティザーを12月21日に公開</h3>
+<p>ジャンプフェスタの場で披露される予定です。最終章は「Part 4」にあたり、放送は2026年内とされてきました。 <span class="src">出典: <a href="https://animecorner.me/bleach-tybw-part-4-final-season-trailer-scheduled-for-december-21-at-jump-festa-2026/">Anime Corner</a></span></p>
+</div>
+<div class="item">
+<h3>『ドラゴンクエストモンスターズ』新作、12月3日発売予定</h3>
+<p>発売カレンダー上の日付です。延期はよくあるため、購入前に各ストアで確かめてください。 <span class="src">出典: <a href="https://outof.games/games/calendar/2026/december/">Out of Games</a></span></p>
 </div>
 </section>
 
 <section>
 <h2>よもやま</h2>
 <div class="item">
-<h3>関西本線にポケモンのミジュマル列車。キハ120形が運行開始</h3>
-<p>亀山〜加茂間を走る気動車で、亀山駅では試運転表示も行われました。沿線で見かけたら撮り鉄日和です。 <span class="src">出典: <a href="https://railf.jp/">鉄道ファン</a></span></p>
+<h3>ふたご座流星群、今年は12月14日23時ごろが極大。月明かりの心配がほぼない当たり年</h3>
+<p>細い月が夜のうちに沈むため、深夜からは暗い空で見られます。理想的な条件で1時間に約100〜150個とされますが、実際に見えるのはもっと少なめです。 <span class="src">出典: <a href="https://starwalk.space/ja/news/geminid-meteor-shower">Star Walk</a></span></p>
 </div>
 <div class="item">
-<h3>臨時特急「カレーなる特急」、787系が博多〜門司港を走る</h3>
-<p>門司港のカレーイベントに合わせた企画で、11月28日に運転されました。名前の通り、食とセットの列車です。 <span class="src">出典: <a href="https://2nd-train.net/topics/article/80288/">2nd-train</a></span></p>
+<h3>氷河の消失は「ピーク」へ。年間で最大4000個が失われる見通し</h3>
+<p>消える氷河の数が最も多い時期に近づいているという研究の報道です。数は多くても、小さな氷河が中心になります。 <span class="src">出典: <a href="https://www.cnn.co.jp/fringe/34/">CNN.co.jp</a></span></p>
 </div>
 </section>
 
 <section>
 <h2>コラム</h2>
-<p>4回のリクエストで乗っ取られるサーバーは、脆弱性の欄の主役である。一方、よもやまの欄の臨時特急は博多から門司港まで乗り換えなしで着く。守りも旅も、手数は少ないほどよい。</p>
+<p>HTTPのステータスコード418は「私はティーポットです」。1998年のエイプリルフールのRFCで生まれ、いまも予約番号として残っています。脆弱性の欄の話は笑えませんが、仕様書にも冗談を入れる余裕は残しておきたいものです。</p>
 </section>
 </div>
 </div>
