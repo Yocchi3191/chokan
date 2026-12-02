@@ -7,92 +7,100 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>朝刊</title>
 <style>
-:root{--bg:#f3f1ec;--fg:#1c1b19;--sub:#58554e;--rule:#2a2824;--hair:#b9b4a8;--accent:#8a1c1c;--link:#1f3d6b;
---serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181a;--fg:#e8e5dd;--sub:#a5a197;--rule:#d8d4c9;--hair:#4a4944;--accent:#e0867a;--link:#9db8e6;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#17181a;--fg:#e8e5dd;--sub:#a5a197;--rule:#d8d4c9;--hair:#4a4944;--accent:#e0867a;--link:#9db8e6;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font-family:var(--serif);line-height:1.7;margin:0;
-padding-block:1rem 2rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.page{max-width:60rem;margin:0 auto}
-header.mast{text-align:center;border-top:4px double var(--rule);border-bottom:1px solid var(--rule);padding:.4rem 0 .5rem;margin-bottom:1rem}
-header.mast h1{font-size:clamp(2.4rem,9vw,3.6rem);letter-spacing:.5em;margin:0;padding-left:.5em;font-weight:900}
-header.mast p{margin:0;font-size:.9rem;color:var(--sub);letter-spacing:.1em}
-h2{font-size:.95rem;letter-spacing:.3em;margin:0 0 .6rem;padding:.1rem .5rem;display:inline-block;background:var(--fg);color:var(--bg)}
-h3{font-size:1.05rem;line-height:1.5;margin:0 0 .15rem;text-wrap:pretty;word-break:auto-phrase}
-p{margin:0 0 .3rem;font-size:.92rem;word-break:auto-phrase}
+:root{--bg:#f3f1ec;--fg:#1b1b1b;--sub:#555;--rule:#1b1b1b;--link:#7a1f1f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17171a;--fg:#e8e6e1;--sub:#a5a39d;--rule:#e8e6e1;--link:#e0a0a0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17171a;--fg:#e8e6e1;--sub:#a5a39d;--rule:#e8e6e1;--link:#e0a0a0;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif;line-height:1.7}
+.wrap{max-width:60rem;margin:0 auto;padding-block:1rem 2rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{text-align:center;border-top:4px double var(--rule);border-bottom:1px solid var(--rule);padding:.4rem 0}
+header h1{margin:0;font-size:clamp(2.4rem,9vw,3.6rem);letter-spacing:.5em;padding-left:.5em;font-weight:900}
+header p{margin:0;font-size:.9rem;color:var(--sub)}
+h2{font-size:.95rem;letter-spacing:.3em;margin:0 0 .6rem;padding-bottom:.2rem;border-bottom:2px solid var(--rule)}
+section{margin-top:1.2rem;min-width:0}
+.lead{border-bottom:1px solid var(--rule);padding-bottom:1rem}
+.lead h3{font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.4}
+h3{margin:0 0 .2rem;font-size:1.1rem;line-height:1.45;text-wrap:pretty;word-break:auto-phrase}
+p{margin:0 0 .3rem;font-size:.95rem;word-break:auto-phrase}
+article{padding:.5rem 0;border-bottom:1px dotted var(--sub)}
+article:last-child{border-bottom:0}
 a{color:var(--link)}
-.src{font-size:.78rem;color:var(--sub)}
-.item{padding:.6rem 0;border-bottom:1px solid var(--hair)}
-.item:last-child{border-bottom:0}
-.lead{border-bottom:3px double var(--rule);padding-bottom:.8rem;margin-bottom:1rem}
-.lead .big{font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.4;font-weight:900;color:var(--accent);margin:0 0 .3rem;word-break:auto-phrase}
+.src{font-size:.8rem;color:var(--sub)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem}
 .col{min-width:0}
-.col:first-child{border-right:1px solid var(--hair);padding-right:1.5rem}
-section{margin-bottom:1rem}
-.column{border:1px solid var(--rule);padding:.5rem .8rem}
-@media (max-width:640px){.cols{grid-template-columns:1fr}.col:first-child{border-right:0;padding-right:0}}
+.col+.col{border-left:1px solid var(--rule);padding-left:1.5rem}
+@media (max-width:700px){.cols{grid-template-columns:1fr}.col+.col{border-left:0;padding-left:0}}
 </style>
 </head>
 <body>
 <header style="margin:0;padding:.5em 1em;font-size:.9em;border-bottom:1px solid #ccc"><a href="archive.html">バックナンバー</a></header>
-<div class="page">
-<header class="mast"><h1>朝刊</h1><p>令和8年12月2日（水）</p></header>
+<div class="wrap">
+<header><h1>朝刊</h1><p>令和8年12月3日（木）</p></header>
 
 <section class="lead">
-<h2>脆弱性</h2>
-<p class="big">Rejetto HFSに深刻な欠陥（CVSS 9.8）、悪用確認でCISAが警告</p>
-<div class="item"><h3>HFS：弱い乱数生成の欠陥、Check Point系サーバへの攻撃にも</h3>
-<p>CVE-2026-61500。Rejetto HFS 3.0.0〜3.2.0が対象で、3.2.1で修正済み。CVSS 9.8（Critical）、認証なしでネットワーク越しに悪用できる。CISAのKEVに11/30追加、対応期限は12/3。</p>
-<p class="src">出典：<a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html">The Hacker News</a>／<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-61500">NVD</a></p></div>
-<div class="item"><h3>TYPO3：フォーム機能の情報漏えい、悪用を確認</h3>
-<p>CVE-2026-125160。Form Frameworkが対象で、10.4.63・11.5.57・12.4.52・13.4.40・14.3.12より前の各系統が影響を受ける。CVSS 5.3（Medium）だが実際の悪用が確認され、KEVに11/30追加。</p>
-<p class="src">出典：<a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">CISA KEV</a>／<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-125160">NVD</a></p></div>
-<div class="item"><h3>WP Rocket：認証不要のコード実行、すでに攻撃が始まっている</h3>
-<p>CVE-2026-125812（CVSS 9.8）。人気のWordPressプラグインで、3.24.2より前が対象。早めの更新が必要。</p>
-<p class="src">出典：<a href="https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html">The Hacker News</a></p></div>
-<div class="item"><h3>iPhone：サイトを開くだけで感染する旧iOSの欠陥、WhatsAppが更新を促す</h3>
-<p>古いiOSの欠陥を突き、悪意あるサイト経由で端末が侵害される攻撃が広がっている。WhatsAppは利用者にiOS更新を求める方針。</p>
-<p class="src">出典：<a href="https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html">The Hacker News</a></p></div>
+<h2>【脆弱性】</h2>
+<article>
+<h3>HPE、ネットワーク管理基盤の最高深刻度（CVSS 10.0）の欠陥2件を修正</h3>
+<p>Networking Central On-Premisesに見つかった2件で、ハードコードされた認証情報（CVE-2026-137285）などにより、機器の乗っ取りやデータ閲覧につながるおそれがある。該当環境は更新の確認を。</p>
+<p class="src"><a href="https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html">The Hacker News</a></p>
+</article>
+<article>
+<h3>Django、GeoDjangoの修正不備からRCE（CVE-2026-124827、CVSS 9.0）</h3>
+<p>フォーム検証の以前の修正が不完全で、リモートコード実行の恐れ。計7件を直した6.1.4・6.0.11・5.2.20が出ている。</p>
+<p class="src"><a href="https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html">The Hacker News</a></p>
+</article>
+<article>
+<h3>Android、操作不要でコード実行されうる欠陥を修正</h3>
+<p>動画デコーダとIMSの計3件。2026-12-01以降のパッチレベルで対処済み。</p>
+<p class="src"><a href="https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html">The Hacker News</a></p>
+</article>
+<p class="src">CISA KEV：直近2日の追加なし（ミラー上の最新追加は11月30日）。そのためNVD照会は対象なし。 <a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">KEV</a></p>
 </section>
 
 <div class="cols">
 <div class="col">
 <section>
-<h2>技術</h2>
-<div class="item"><h3>AIが18年前のUEFIの欠陥を発見、セキュアブート回避の恐れ</h3>
-<p>EDK IIのネットワークブート処理にある欠陥（CVE-2026-97631）。OS起動前にコードを実行できる。GoogleとAnthropicのAIが別々に見つけたという。</p>
-<p class="src">出典：<a href="https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html">The Hacker News</a></p></div>
-<div class="item"><h3>Docker Sandboxesの欠陥、エージェント用キットの更新でAPIキーが流出</h3>
-<p>第三者製エージェントキットが後から更新されると、新たな確認なしに本物のAPIキーを外へ送れた。サンドボックスを信頼しきる前に権限の見直しを。</p>
-<p class="src">出典：<a href="https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html">The Hacker News</a></p></div>
-<div class="item"><h3>Unity 7、12月にベータ開始・2027年第1四半期に正式版へ</h3>
-<p>Unity 6の延長線上で作り直し不要とされる。CoreCLRや.NET 10、C# 14の取り込みが進み、一部はUnity 6.7 LTSの実験版にも入る。</p>
-<p class="src">出典：<a href="https://gamedev.net/news/4582-unity-7-to-launch-in-q1-2027-new-engine-is-a-direct-continuation-of-unity-6/">GameDev.net</a></p></div>
-<div class="item"><h3>USB2Shell：挿すだけでroot権限を取られるLinuxカーネルの欠陥</h3>
-<p>細工したUSBストレージを挿すと、ログインなしで管理者権限のコマンドが動く。カーネル側は9月に修正済みなので、未更新の機器が要注意。</p>
-<p class="src">出典：<a href="https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html">The Hacker News</a></p></div>
+<h2>【技術】</h2>
+<article>
+<h3>Claude Code 2.1.333：リポジトリ単位のレビュー指示に対応</h3>
+<p>ローカルのコードレビューがREVIEW.mdの記述を読むようになり、ワークフロー内で特定のエージェントだけ止めることも可能に。</p>
+<p class="src"><a href="https://github.com/jqueryscript/anthropic-claude-timeline">タイムライン（第三者集計）</a></p>
+</article>
+<article>
+<h3>Unity 7、今月ベータ開始の予定</h3>
+<p>Unity 6の延長線上のエンジンで、既定の実行基盤はCoreCLR、コーディングエージェントを直結できるMCPも用意される。正式版は2027年第1四半期の見込み。</p>
+<p class="src"><a href="https://unity.com/news/unity-7-roadmap-revealed-at-unite-seoul">Unity</a></p>
+</article>
+<article>
+<h3>ローカルLLMでClaude Codeを動かす手順が定着</h3>
+<p>OllamaのAnthropic互換APIで接続でき、実用の目安はコンテキスト64K前後とされる。ツール呼び出しの安定性はモデル次第。</p>
+<p class="src"><a href="https://www.kdnuggets.com/pairing-claude-code-with-local-models">KDnuggets</a></p>
+</article>
 </section>
 </div>
 
 <div class="col">
 <section>
-<h2>カルチャー</h2>
-<div class="item"><h3>「あかね噺」第2期、2027年1月10日スタート</h3>
-<p>AT-Xは第1期を12月26日に一挙放送し、予習の時間を用意する。第2期は第13話から始まる。</p>
-<p class="src">出典：<a href="https://www.at-x.com/new_arrival/">AT-X</a></p></div>
+<h2>【カルチャー】</h2>
+<article>
+<h3>本日は確認できた新着なし</h3>
+<p>アニメ・ゲーム分野で、出典を確認できる直近の話題が取得できなかったため見送り。</p>
+</article>
 </section>
 
 <section>
-<h2>よもやま</h2>
-<div class="item"><h3>ふたご座流星群、14日夜から15日未明が見頃</h3>
-<p>活動は12月4日〜17日で、極大は14日23時ごろ。月明かりの影響が小さく、条件はよい。放射点が高くなる深夜の観察が向く。</p>
-<p class="src">出典：<a href="https://bestcalendar.jp/guides/sora/geminids">ベストカレンダー</a></p></div>
+<h2>【よもやま】</h2>
+<article>
+<h3>ふたご座流星群、14日夜から15日未明が見頃</h3>
+<p>極大は14日23時ごろの予想で、15日0〜2時は暗い空なら1時間に数十個。月は細く、観測の邪魔になりにくい。母天体は彗星ではなく小惑星ファエトン。</p>
+<p class="src"><a href="https://www.pref.tottori.lg.jp/330848.htm">鳥取県（国立天文台情報の引用）</a></p>
+</article>
 </section>
 
 <section>
-<h2>コラム</h2>
-<div class="column"><p>ウェブの「クッキー」の名は、UNIXで小さなデータを渡す「マジッククッキー」に由来するとされる。いま話題になるのは、たいてい脆弱性の欄に出てくる側のクッキーである。</p></div>
+<h2>【コラム】</h2>
+<article>
+<p>日没が一番早いのは冬至ではなく、12月の初旬。日の出の遅れが年明けまで続くので、朝は暗いまま夕方だけ先に明るくなっていく。</p>
+</article>
 </section>
 </div>
 </div>
