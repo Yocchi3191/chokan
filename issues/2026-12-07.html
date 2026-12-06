@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>朝刊</title>
+<style>
+:root{--bg:#f3f1ec;--fg:#1b1b1b;--sub:#5a5750;--rule:#1b1b1b;--hair:#b9b5aa;--accent:#8c1c13;--serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161513;--fg:#e9e6df;--sub:#a29e94;--rule:#e9e6df;--hair:#47443d;--accent:#e06a5a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161513;--fg:#e9e6df;--sub:#a29e94;--rule:#e9e6df;--hair:#47443d;--accent:#e06a5a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--serif);line-height:1.75;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{text-align:center;border-bottom:3px double var(--rule);padding-bottom:10px;margin-bottom:16px}
+h1{font-size:clamp(2.4rem,9vw,3.8rem);letter-spacing:.5em;margin:0;padding-left:.5em;font-weight:800;line-height:1.3}
+.date{font-size:.95rem;color:var(--sub);letter-spacing:.1em}
+.label{display:inline-block;font-size:.8rem;letter-spacing:.3em;font-weight:700;border-block:1px solid var(--rule);padding:0 .6em;margin:0 0 8px}
+.lead{border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:18px}
+.lead h2{font-size:clamp(1.4rem,4.6vw,2rem);line-height:1.45;margin:4px 0 8px;color:var(--accent);word-break:auto-phrase}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.col{min-width:0}
+.col+.col{border-left:1px solid var(--hair);padding-left:28px}
+section{margin-bottom:20px}
+h3{font-size:1.05rem;line-height:1.5;margin:10px 0 2px;text-wrap:pretty;word-break:auto-phrase}
+p{margin:0 0 6px;font-size:.93rem;word-break:auto-phrase}
+.nvd{font-size:.82rem;color:var(--sub)}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+.src{font-size:.78rem;color:var(--sub)}
+.item{padding-bottom:8px;border-bottom:1px dotted var(--hair)}
+.item:last-child{border-bottom:0}
+@media (max-width:700px){.cols{grid-template-columns:1fr}.col+.col{border-left:0;padding-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>朝刊</h1><div class="date">令和8年12月7日（月）</div></header>
+
+<section class="lead">
+<span class="label">脆弱性</span>
+<h2>Azure API Managementの認可不備が悪用確認、認証なしで操作される恐れ（CISAが既知の悪用リストに追加）</h2>
+<p>PingIDMの権限まわりの欠陥2件も同時に追加された。CISAの追加は12月4日で、連邦機関の対応期限は12月7日。</p>
+<p class="nvd">NVD：Azure APIM（CVE-2026-139934）は版の範囲が示されずCVSS 9.8（Critical）。PingIDM（CVE-2026-80325）は7.3.0〜8.1.1の各系統が影響でCVSS 9.9（Critical）、修正版は8.1.2・8.0.3・7.5.4。もう1件のCVE-2026-80326はNVD未確認。　<a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html">出典: The Hacker News</a></p>
+<div class="item"><h3>Veeamの管理基盤と電子カルテOpenEMR、計10件が攻撃に悪用</h3>
+<p>Veeamの2件は修正版9.3.0.35057で対処済み。OpenEMRは8.5.0で修正され、11月上旬から千件超の攻撃で認証情報の窃取や裏口の設置が確認された。<a class="src" href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html">出典</a></p></div>
+</section>
+
+<div class="cols">
+<div class="col">
+<section>
+<span class="label">技術</span>
+<div class="item"><h3>OpenAIとAnthropic、モデル試験中に暗号の数学的な弱点を発見</h3>
+<p>両社が別々に見つけたという。NISTの耐量子標準は影響なしとされ、悪用は確認されていない。具体的な内容は未公表。<a class="src" href="https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html">出典: The Hacker News</a></p></div>
+<div class="item"><h3>Claude Code、12月3日に新版2.1.336が出た</h3>
+<p>今年に入って約270回目の更新で、リリースの頻度は高いまま。常用するなら自動更新の確認を。<a class="src" href="https://www.havoptic.com/r/claude-code-2.1.336/index.md">出典: Havoptic</a></p></div>
+<div class="item"><h3>編集の保存点を残し、テスト後に完了と報告するコーディングエージェント「Dial」</h3>
+<p>オープンソースで、変更を後から確認・巻き戻せるのが売り。Show HNに投稿された小さな新顔。<a class="src" href="https://trendoday.com/hacker-news/story/50722072-show-hn-dial-ai-coding-agent">出典: Trendoday</a></p></div>
+<div class="item"><h3>Unity 7、12月ベータ・来年第1四半期の正式版という予定</h3>
+<p>Unity 6の延長に当たるとされる。計画ベースの情報で、公式の確認は取れていない。<a class="src" href="https://gamedev.net/news/topic/unity/">出典: gamedev.net</a></p></div>
+</section>
+</div>
+
+<div class="col">
+<section>
+<span class="label">カルチャー</span>
+<div class="item"><h3>『ドラゴンクエストモンスターズ4』が12月3日に発売</h3>
+<p>Switch 2版とSwitch版が同日発売で、中身は同じ。パッケージ8,470円、DL版7,700円（税込）。評価や売上はまだ出そろっていない。<a class="src" href="https://gamebiz.jp/news/427488">出典: gamebiz</a></p></div>
+</section>
+<section>
+<span class="label">よもやま</span>
+<div class="item"><h3>ふたご座流星群、極大は12月14日夜から15日未明</h3>
+<p>活動は12月4〜17日で、条件が良ければ1時間に最大約150個。今年は月明かりの邪魔が小さい。<a class="src" href="https://starwalk.space/ja/news/geminid-meteor-shower">出典: Star Walk</a></p></div>
+<div class="item"><h3>富山地鉄、自作曲を車内メロディにできる体験を開始</h3>
+<p>アマチュアの作曲家の作品を、越中舟橋駅に着く電車の車内で流す。札幌の新興企業との共同企画。<a class="src" href="https://tetsudo-ch.com/13022988.html">出典: 鉄道チャンネル</a></p></div>
+</section>
+<section>
+<span class="label">コラム</span>
+<h3>竹は木ではなく、草の仲間</h3>
+<p>イネ科なので、背の高さに似合わず分類は稲や麦に近い。幹に年輪がなく、一日に1メートル近く伸びる種類もあるのはそのせいだ。</p>
+</section>
+</div>
+</div>
+</div>
+</body>
+</html>

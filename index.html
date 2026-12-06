@@ -36,49 +36,49 @@ a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
 <body>
 <header style="margin:0;padding:.5em 1em;font-size:.9em;border-bottom:1px solid #ccc"><a href="archive.html">バックナンバー</a></header>
 <div class="wrap">
-<header><h1>朝刊</h1><div class="date">令和8年12月6日（日）</div></header>
+<header><h1>朝刊</h1><div class="date">令和8年12月7日（月）</div></header>
 
 <section class="lead">
 <span class="label">脆弱性</span>
-<h2>ID管理基盤PingIDMの権限まわりの欠陥2件、悪用が確認されCISAが既知の悪用リストに追加</h2>
-<p>権限の割り当て不備と維持の不備で、うち1件（CVE-2026-80325）は深刻度が最上位級。同じ日にAzure API Managementの認可不備も加わった。連邦機関の対応期限は12月7日。</p>
-<p class="nvd">NVD：PingIDM 7.3.0〜7.3.3、7.4.0〜7.4.3、7.5.0〜7.5.3、8.0.0〜8.0.2、8.1.0〜8.1.1が影響、CVSS 9.9（Critical）。Azure APIM（CVE-2026-139934）は版の範囲が示されておらずCVSS 9.8（Critical）。　<a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html">出典: The Hacker News</a></p>
-<div class="item"><h3>Veeamの管理コンソールなど10件が攻撃に悪用</h3>
-<p>カナダの機関が警告。Veeam Service Provider Consoleの2件は任意のファイル書き込みにつながり、8月の修正版（9.3.0.35057）で対処済み。未適用なら更新を。<a class="src" href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html">出典</a></p></div>
-<div class="item"><h3>Chrome、2027年3月からP-256のCA鍵を使う証明書チェーンを警告扱いに</h3>
-<p>悪用の報告はないが、該当する証明書のサイトは全画面の警告が出るようになる。運用側は更新計画を。<a class="src" href="https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html">出典</a></p></div>
+<h2>Azure API Managementの認可不備が悪用確認、認証なしで操作される恐れ（CISAが既知の悪用リストに追加）</h2>
+<p>PingIDMの権限まわりの欠陥2件も同時に追加された。CISAの追加は12月4日で、連邦機関の対応期限は12月7日。</p>
+<p class="nvd">NVD：Azure APIM（CVE-2026-139934）は版の範囲が示されずCVSS 9.8（Critical）。PingIDM（CVE-2026-80325）は7.3.0〜8.1.1の各系統が影響でCVSS 9.9（Critical）、修正版は8.1.2・8.0.3・7.5.4。もう1件のCVE-2026-80326はNVD未確認。　<a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html">出典: The Hacker News</a></p>
+<div class="item"><h3>Veeamの管理基盤と電子カルテOpenEMR、計10件が攻撃に悪用</h3>
+<p>Veeamの2件は修正版9.3.0.35057で対処済み。OpenEMRは8.5.0で修正され、11月上旬から千件超の攻撃で認証情報の窃取や裏口の設置が確認された。<a class="src" href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html">出典</a></p></div>
 </section>
 
 <div class="cols">
 <div class="col">
 <section>
 <span class="label">技術</span>
-<div class="item"><h3>Unity 7、12月にベータ開始の予定</h3>
-<p>Unity 6の延長にあたる次世代版で、CoreCLR基盤や再生開始の高速化が柱。正式版は2027年第1四半期。ベータの開始自体は未確認。<a class="src" href="https://unity.com/news/unity-7-roadmap-revealed-at-unite-seoul">出典: Unity</a></p></div>
-<div class="item"><h3>AI企業2社が、試験中に暗号の数学的な弱点を見つけたと発表</h3>
-<p>未公開モデルの検証で、インターネットが頼る暗号の弱点を各社が見つけたという。具体的な内容は報道では未確認。<a class="src" href="https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html">出典: The Hacker News</a></p></div>
-<div class="item"><h3>Ollama、11月下旬の更新でMLX実行系が新モデルに対応</h3>
-<p>最新版は0.40.17。Macでローカル実行する人は更新しておくと新しいモデルを試せる。直近の更新ではない点に注意。<a class="src" href="https://github.com/ollama/ollama/releases">出典: GitHub</a></p></div>
+<div class="item"><h3>OpenAIとAnthropic、モデル試験中に暗号の数学的な弱点を発見</h3>
+<p>両社が別々に見つけたという。NISTの耐量子標準は影響なしとされ、悪用は確認されていない。具体的な内容は未公表。<a class="src" href="https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html">出典: The Hacker News</a></p></div>
+<div class="item"><h3>Claude Code、12月3日に新版2.1.336が出た</h3>
+<p>今年に入って約270回目の更新で、リリースの頻度は高いまま。常用するなら自動更新の確認を。<a class="src" href="https://www.havoptic.com/r/claude-code-2.1.336/index.md">出典: Havoptic</a></p></div>
+<div class="item"><h3>編集の保存点を残し、テスト後に完了と報告するコーディングエージェント「Dial」</h3>
+<p>オープンソースで、変更を後から確認・巻き戻せるのが売り。Show HNに投稿された小さな新顔。<a class="src" href="https://trendoday.com/hacker-news/story/50722072-show-hn-dial-ai-coding-agent">出典: Trendoday</a></p></div>
+<div class="item"><h3>Unity 7、12月ベータ・来年第1四半期の正式版という予定</h3>
+<p>Unity 6の延長に当たるとされる。計画ベースの情報で、公式の確認は取れていない。<a class="src" href="https://gamedev.net/news/topic/unity/">出典: gamedev.net</a></p></div>
 </section>
 </div>
 
 <div class="col">
 <section>
 <span class="label">カルチャー</span>
-<div class="item"><h3>インディーゲームの祭典、世界初公開6作を含む150本超を紹介</h3>
-<p>12月1日の配信で大賞は『Titanium Court』。Steamでは8日午前3時までセール中で、2027年発売予定の新作も発表された。<a class="src" href="https://www.4gamer.net/s/G104085.261201001">出典: 4Gamer</a></p></div>
+<div class="item"><h3>『ドラゴンクエストモンスターズ4』が12月3日に発売</h3>
+<p>Switch 2版とSwitch版が同日発売で、中身は同じ。パッケージ8,470円、DL版7,700円（税込）。評価や売上はまだ出そろっていない。<a class="src" href="https://gamebiz.jp/news/427488">出典: gamebiz</a></p></div>
 </section>
 <section>
 <span class="label">よもやま</span>
-<div class="item"><h3>競馬、チャンピオンズカップは今日午後3時40分発走</h3>
-<p>中京のダート1800メートルで争うGⅠ。昨年はダブルハートボンドがGⅠ初挑戦で制した。結果はまだ出ていない。<a class="src" href="https://race.netkeiba.com/special/index.html?id=0125">出典: netkeiba</a></p></div>
-<div class="item"><h3>鉄道4社が、オンライン麻雀の大会を共同開催</h3>
-<p>鉄道会社4社の連合が「雀魂 鉄道杯」を発表。オンライン予選は2027年1月に関西、下旬に関東で行う。<a class="src" href="https://gigazine.net/news/20261201-headline/">出典: GIGAZINE</a></p></div>
+<div class="item"><h3>ふたご座流星群、極大は12月14日夜から15日未明</h3>
+<p>活動は12月4〜17日で、条件が良ければ1時間に最大約150個。今年は月明かりの邪魔が小さい。<a class="src" href="https://starwalk.space/ja/news/geminid-meteor-shower">出典: Star Walk</a></p></div>
+<div class="item"><h3>富山地鉄、自作曲を車内メロディにできる体験を開始</h3>
+<p>アマチュアの作曲家の作品を、越中舟橋駅に着く電車の車内で流す。札幌の新興企業との共同企画。<a class="src" href="https://tetsudo-ch.com/13022988.html">出典: 鉄道チャンネル</a></p></div>
 </section>
 <section>
 <span class="label">コラム</span>
-<h3>流星群の親は、彗星ではなく小惑星</h3>
-<p>来週極大のふたご座流星群は、ほとんどの流星群と違い、小惑星ファエトンが残した砂粒が元になっている。尾を引く星の屑なのに、親は岩という珍しい例だ。</p>
+<h3>竹は木ではなく、草の仲間</h3>
+<p>イネ科なので、背の高さに似合わず分類は稲や麦に近い。幹に年輪がなく、一日に1メートル近く伸びる種類もあるのはそのせいだ。</p>
 </section>
 </div>
 </div>
