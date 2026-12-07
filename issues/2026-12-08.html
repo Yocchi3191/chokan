@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>朝刊</title>
+<style>
+:root{--bg:#f3f1ec;--fg:#1b1b1b;--sub:#5a5750;--rule:#1b1b1b;--hair:#b9b5aa;--accent:#8c1c13;--serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161513;--fg:#e9e6df;--sub:#a29e94;--rule:#e9e6df;--hair:#47443d;--accent:#e06a5a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161513;--fg:#e9e6df;--sub:#a29e94;--rule:#e9e6df;--hair:#47443d;--accent:#e06a5a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--serif);line-height:1.75;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{text-align:center;border-bottom:3px double var(--rule);padding-bottom:10px;margin-bottom:16px}
+h1{font-size:clamp(2.4rem,9vw,3.8rem);letter-spacing:.5em;margin:0;padding-left:.5em;font-weight:800;line-height:1.3}
+.date{font-size:.95rem;color:var(--sub);letter-spacing:.1em}
+.label{display:inline-block;font-size:.8rem;letter-spacing:.3em;font-weight:700;border-block:1px solid var(--rule);padding:0 .6em;margin:0 0 8px}
+.lead{border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:18px}
+.lead h2{font-size:clamp(1.4rem,4.6vw,2rem);line-height:1.45;margin:4px 0 8px;color:var(--accent);word-break:auto-phrase}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.col{min-width:0}
+.col+.col{border-left:1px solid var(--hair);padding-left:28px}
+section{margin-bottom:20px}
+h3{font-size:1.05rem;line-height:1.5;margin:10px 0 2px;text-wrap:pretty;word-break:auto-phrase}
+p{margin:0 0 6px;font-size:.93rem;word-break:auto-phrase}
+.nvd{font-size:.82rem;color:var(--sub)}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+.src{font-size:.78rem;color:var(--sub)}
+.item{padding-bottom:8px;border-bottom:1px dotted var(--hair)}
+.item:last-child{border-bottom:0}
+@media (max-width:700px){.cols{grid-template-columns:1fr}.col+.col{border-left:0;padding-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>朝刊</h1><div class="date">令和8年12月8日（火）</div></header>
+
+<section class="lead">
+<span class="label">脆弱性</span>
+<h2>オンプレミス版Exchangeのウェブメールにゼロデイ、すでに攻撃を確認だが修正パッチは未提供（CVSS 9.3）</h2>
+<p>細工したメールを開き、一定の操作が重なると、閲覧者のセッション上で不正なスクリプトが動く。修正が出るまでは、外部公開しているウェブメールの扱いに注意したい。<a class="src" href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html">出典: The Hacker News</a></p>
+<p class="nvd">CISAの既知の悪用リストは、直近2日の新規追加なし（最新の追加は12月4日）。そのためNVDの照会対象もなし。</p>
+<div class="item"><h3>TeamViewerに最大深刻度の欠陥（CVSS 10.0）、遠隔からコード実行の恐れ</h3>
+<p>複数の欠陥がつながるとネットワーク越しに実行される。全対応プラットフォーム向けに更新版が出ており、早めの適用を。<a class="src" href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html">出典</a></p></div>
+<div class="item"><h3>Apache Submarineの認証不備（CVSS 9.8）、修正の予定なし</h3>
+<p>APIのアクセス制御を回避される恐れがある。パッチが出ない方針なので、使っているなら外部から届かない構成にするなどの自衛が要る。<a class="src" href="https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html">出典</a></p></div>
+</section>
+
+<div class="cols">
+<div class="col">
+<section>
+<span class="label">技術</span>
+<div class="item"><h3>AWSがClaudeを顧客のデータセンター内で動かせるように</h3>
+<p>re:Inventで発表。AWSの「AI Factories」を通じ、自社設備の中で使える。データを外に出せない組織向けの選択肢になる。<a class="src" href="https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/">出典: TechCrunch</a></p></div>
+<div class="item"><h3>PHPの11月更新、遠隔コード実行を含む重大な修正</h3>
+<p>8.2〜8.5向けに修正版が出た。8.5は8.5.13へ。8.2は12月末でセキュリティ対応が終わるので、移行の目安にもなる。<a class="src" href="https://piyolog.hatenadiary.jp/entry/2026/11/20/003148">出典: piyolog</a></p></div>
+<div class="item"><h3>サイバーエージェントがUnityの性能改善ノウハウ350ページ超を無料公開</h3>
+<p>モバイルゲーム開発で積んだ知見をまとめた一冊。計測から最適化までの実例が中心。<a class="src" href="https://cgworld.jp/flashnews/01-202612-CA-UnityTips.html">出典: CGWORLD</a></p></div>
+<div class="item"><h3>Unity Weekly 299、Upscaling FrameworkとProject Auditorを紹介</h3>
+<p>Unity 6.7系の新機能を週次で追う連載。描画の高解像度化と、プロジェクトの診断まわりが話題。<a class="src" href="https://blog.yucchiy.com/project/unity-weekly/299">出典: yucchiy&#39;s note</a></p></div>
+</section>
+</div>
+
+<div class="col">
+<section>
+<span class="label">カルチャー</span>
+<div class="item"><h3>履歴書の違和感を探す一人称ホラー『履歴死ョ』、12月10日にSteamで発売</h3>
+<p>「間違い探し」型の短編ホラーで、題名の駄洒落も含めて個人制作らしい手触り。発売日が近い。<a class="src" href="https://news.denfaminicogamer.jp/news/2612072g">出典: 電ファミニコゲーマー</a></p></div>
+<div class="item"><h3>『ファイアーエムブレム 万紫千紅』、拡張パス第2弾が12月16日に配信</h3>
+<p>同日に無料アップデートも入る。任天堂が12月7日に告知した。<a class="src" href="https://www.nintendo.com/jp/news/index.html">出典: 任天堂</a></p></div>
+</section>
+<section>
+<span class="label">よもやま</span>
+<div class="item"><h3>相撲：十両は元関脇の若隆景が14勝1敗で優勝</h3>
+<p>7月に左脚を緊急手術した人が、復帰後に賜杯ならぬ十両優勝。2024年夏場所以来2度目で、幕内への再挑戦が楽しみ。<a class="src" href="https://kumanichi.com/articles/2060749">出典: 熊本日日新聞</a></p></div>
+</section>
+<section>
+<span class="label">コラム</span>
+<p>バックアップは、復元に成功して初めてバックアップになる。それまでは、安心を呼ぶだけのただのコピーである。</p>
+</section>
+</div>
+</div>
+</div>
+</body>
+</html>
