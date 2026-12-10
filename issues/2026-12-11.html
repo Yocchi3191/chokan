@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>朝刊</title>
+<meta name="claude:search" content="日本語の朝刊風ニュースまとめ。脆弱性、技術、カルチャー、よもやま、コラムの各欄を短い見出しと要約で並べた一日分の紙面。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: 題字 → 全幅の脆弱性欄 → 2段組（左:技術 / 右:カルチャー・よもやま・コラム）。狭い幅では1段 */
+:root{--bg:#f3f1ec;--fg:#1d1b18;--sub:#5b5750;--rule:#1d1b18;--hair:#b9b4a9;--accent:#8a1c1c;--serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","YuMincho","MS PMincho",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16171a;--fg:#e8e5de;--sub:#a29e94;--rule:#e8e5de;--hair:#4a4a4e;--accent:#e08a7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16171a;--fg:#e8e5de;--sub:#a29e94;--rule:#e8e5de;--hair:#4a4a4e;--accent:#e08a7a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);line-height:1.75;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.paper{max-width:60rem;margin:0 auto}
+header{text-align:center;border-bottom:4px double var(--rule);padding-bottom:10px}
+h1{margin:0;font-size:clamp(2.6rem,10vw,4.2rem);letter-spacing:.35em;padding-left:.35em;font-weight:900;line-height:1.2}
+.date{margin:0;border-top:1px solid var(--rule);margin-top:8px;padding-top:6px;font-size:.95rem;color:var(--sub);letter-spacing:.12em}
+h2{font-size:1rem;letter-spacing:.3em;margin:0 0 .6rem;padding:2px 0 4px;border-bottom:2px solid var(--rule);color:var(--accent)}
+h3{font-size:1.08rem;line-height:1.5;margin:0 0 .15rem;text-wrap:pretty;word-break:auto-phrase}
+p{margin:0;font-size:.95rem;word-break:auto-phrase}
+.item{padding-block:.7rem;border-bottom:1px solid var(--hair)}
+.item:last-child{border-bottom:0}
+.src{display:inline-block;margin-top:.15rem;font-size:.8rem;color:var(--sub)}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lead{padding-block:1rem;border-bottom:3px double var(--rule)}
+.lead h3{font-size:clamp(1.35rem,4.2vw,1.9rem);font-weight:900;line-height:1.4;margin-bottom:.4rem}
+.lead .main{font-size:1rem}
+.kev{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.35rem;font-size:.88rem}
+.kev li{padding-left:.9rem;position:relative;word-break:auto-phrase}
+.kev li::before{content:"■";position:absolute;left:0;color:var(--accent);font-size:.6rem;top:.45em}
+.more{margin-top:.8rem;font-size:.9rem}
+.more h4{margin:0 0 .2rem;font-size:.85rem;letter-spacing:.2em;color:var(--sub)}
+.more ul{margin:0;padding-left:1.1rem}
+.more li{margin-bottom:.2rem;word-break:auto-phrase}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:1rem}
+.col{min-width:0;padding-inline:1rem}
+.col:first-child{padding-left:0;border-right:1px solid var(--rule)}
+.col:last-child{padding-right:0}
+.col section{margin-bottom:1.1rem}
+.column-box{border:1px solid var(--rule);padding:.7rem .9rem}
+footer{margin-top:1rem;border-top:4px double var(--rule);padding-top:.5rem;text-align:center;font-size:.75rem;color:var(--sub)}
+@media (max-width:640px){.cols{grid-template-columns:1fr}.col{padding-inline:0}.col:first-child{border-right:0}}
+</style>
+</head>
+<body>
+<div class="paper">
+<header>
+<h1>朝刊</h1>
+<p class="date">令和8年12月11日（金）</p>
+</header>
+
+<section class="lead">
+<h2>【脆弱性】</h2>
+<h3>.NET Framework の致命的欠陥が大規模に悪用、確認されただけで2,200台超が被害</h3>
+<p class="main">認証なしで遠隔から命令を実行されるおそれがあるCVE-2026-142748。.NET Framework 3.5と4.6.2〜4.8.1が対象で、深刻度はCVSS 9.8（critical）。米CISAの悪用確認リスト（KEV）にも12月9日付で追加された。IISで動くサイトは更新を急ぎたい。<br><a class="src" href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html">出典: The Hacker News</a></p>
+<ul class="kev">
+<li><strong>F5 BIG-IP APM</strong>（CVE-2026-145717）… VDIプロファイル利用時の17.1.0〜17.1.3、17.5.0〜17.5.1、21.1系の一部が対象。CVSS 9.8、critical。 <a href="https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html">出典</a></li>
+<li><strong>Cisco Secure Email Gateway</strong>（CVE-2026-131530）… AsyncOS 13.0.0-392〜16.5.0-780のビルドが対象。CVSSは6.5（medium）だが、Ciscoは攻撃の連鎖を踏まえcriticalと評価。 <a href="https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html">出典</a></li>
+<li>同日のKEV追加：WhatsApp（CVE-2026-23871）、Linuxカーネル BPF（CVE-2026-52910）、F5 AI Guardrails and Red Team（CVE-2026-144435）。NVD取得は上の3件のみ。 <a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">出典: CISA KEV</a></li>
+</ul>
+<div class="more">
+<h4>ほかの注目</h4>
+<ul>
+<li>FortiManagerとFortiAnalyzerの管理画面で認証回避、すでに悪用中（CVE-2026-147577）。 <a href="https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html">出典</a></li>
+<li>PAN-OSのSAML認証の欠陥が悪用され、ファイアウォールが停止する恐れ（CVE-2026-0342）。 <a href="https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html">出典</a></li>
+<li>月間2.38億DLのPythonライブラリorjsonに、未修正のコード実行系の欠陥。 <a href="https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html">出典</a></li>
+</ul>
+</div>
+</section>
+
+<div class="cols">
+<div class="col">
+<section>
+<h2>【技術】</h2>
+<div class="item">
+<h3>Google、外部のコーディングAI 7種に自社サブスクを接続する試験を開始</h3>
+<p>AI Ultra契約者が、AmpやOpenCodeなど外部のエージェントから自分の契約枠を使える。期間は12月9日〜1月9日の30日間。集約サイト経由の情報で、公式発表での確認は未了。<br><a class="src" href="https://aiagentstore.ai/ai-agent-news/topic/coding/2026-12-08">出典: AI Agent Store</a></p>
+</div>
+<div class="item">
+<h3>Unity 7、今月ベータ開始の見込み</h3>
+<p>Unity 6の延長線上で、既存プロジェクトの作り直しは不要とのこと。既定のスクリプト基盤はCoreCLRに変わり、コーディングAIをつなぐMCPも標準で付く。正式版は2027年第1四半期の予定。<br><a class="src" href="https://automaton-media.com/en/news/next-gen-game-engine-unity-7-announced-for-the-first-quarter-of-2027-promising-seamless-transition-from-unity-6">出典: AUTOMATON</a></p>
+</div>
+<div class="item">
+<h3>Tailscale「tailcat」、アカウント不要で2台をつなぐ小道具</h3>
+<p>Tailscaleの暗号化通信とNAT越えの仕組みだけを借り、接続情報は自分で受け渡す。netcatのような感覚で使えるBSDライセンスのツール。公開は8月の話題だが、セルフホスト好きには引き続き注目。<br><a class="src" href="https://tailscale.com/blog/tailcat">出典: Tailscale Blog</a></p>
+</div>
+</section>
+</div>
+
+<div class="col">
+<section>
+<h2>【カルチャー】</h2>
+<div class="item">
+<h3>The Game Awards、候補に『GTA VI』が最多8部門</h3>
+<p>授賞式は12月10日。デビュー作のインディー部門には『Mina the Hollower』『Esoteric Ebb』『Orbitals』などが並ぶ。年間大賞の候補は媒体で一覧が食い違っており、公式での確認が確実。<br><a class="src" href="https://www.gematsu.com/2026/11/the-game-awards-2026-nominees-announced">出典: Gematsu</a></p>
+</div>
+<div class="item">
+<h3>2027年1月期、『ヒストリエ』『ゴールデンカムイ』最終章などが放送へ</h3>
+<p>冬アニメは46作品ほど。古代マケドニアを描く『ヒストリエ』は1月開始の予定。放送局や日程は変わりうる。<br><a class="src" href="https://ciatr.jp/topics/339334">出典: ciatr</a></p>
+</div>
+</section>
+
+<section>
+<h2>【よもやま】</h2>
+<div class="item">
+<h3>ふたご座流星群、14日夜から15日未明が見頃</h3>
+<p>月明かりの影響が小さい年。条件のよい場所なら、放射点が高くなる15日0〜2時ごろに1時間あたり約60個の見込み。防寒を忘れずに。<br><a class="src" href="https://weathernews.jp/news/202612/060151/">出典: ウェザーニュース</a></p>
+</div>
+<div class="item">
+<h3>冬至は12月22日、「ゆず湯」の由来は無病息災の願い</h3>
+<p>柚子の皮の香り成分に血行を促す働きがあるとされ、体が温まる。かぼちゃは「運盛り」の語呂合わせという説が広く知られている。<br><a class="src" href="https://hugkum.sho.jp/163935">出典: HugKum</a></p>
+</div>
+</section>
+
+<section>
+<h2>【コラム】</h2>
+<div class="column-box">
+<p>昼が最も短い冬至でも、日の入りが最も早いのは例年12月上旬で、日の出が最も遅いのは1月初旬。夕方の空は、冬至を待たずにもう明るさを取り戻し始めている。</p>
+</div>
+</section>
+</div>
+</div>
+
+<footer>本紙は各出典の内容を要約したものです</footer>
+</div>
+</body>
+</html>
