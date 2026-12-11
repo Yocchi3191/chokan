@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>朝刊</title>
+<meta name="claude:search" content="日本語の朝刊風ニュースまとめ。脆弱性、技術、カルチャー、よもやま、コラムの各欄を短い見出しと要約で並べた一日分の紙面。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: 題字 → 全幅の脆弱性欄 → 2段組（左:技術 / 右:カルチャー・よもやま・コラム）。狭い幅では1段 */
+:root{--bg:#f3f1ec;--fg:#1d1b18;--sub:#5b5750;--rule:#1d1b18;--hair:#b9b4a9;--accent:#8a1c1c;--serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","YuMincho","MS PMincho",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16171a;--fg:#e8e5de;--sub:#a29e94;--rule:#e8e5de;--hair:#4a4a4e;--accent:#e08a7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16171a;--fg:#e8e5de;--sub:#a29e94;--rule:#e8e5de;--hair:#4a4a4e;--accent:#e08a7a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);line-height:1.75;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.paper{max-width:60rem;margin:0 auto}
+header{text-align:center;border-bottom:4px double var(--rule);padding-bottom:10px}
+h1{margin:0;font-size:clamp(2.6rem,10vw,4.2rem);letter-spacing:.35em;padding-left:.35em;font-weight:900;line-height:1.2}
+.date{margin:0;border-top:1px solid var(--rule);margin-top:8px;padding-top:6px;font-size:.95rem;color:var(--sub);letter-spacing:.12em}
+h2{font-size:1rem;letter-spacing:.3em;margin:0 0 .6rem;padding:2px 0 4px;border-bottom:2px solid var(--rule);color:var(--accent)}
+h3{font-size:1.08rem;line-height:1.5;margin:0 0 .15rem;text-wrap:pretty;word-break:auto-phrase}
+p{margin:0;font-size:.95rem;word-break:auto-phrase}
+.item{padding-block:.7rem;border-bottom:1px solid var(--hair)}
+.item:last-child{border-bottom:0}
+.src{display:inline-block;margin-top:.15rem;font-size:.8rem;color:var(--sub)}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lead{padding-block:1rem;border-bottom:3px double var(--rule)}
+.lead h3{font-size:clamp(1.35rem,4.2vw,1.9rem);font-weight:900;line-height:1.4;margin-bottom:.4rem}
+.lead .main{font-size:1rem}
+.kev{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.35rem;font-size:.88rem}
+.kev li{padding-left:.9rem;position:relative;word-break:auto-phrase}
+.kev li::before{content:"■";position:absolute;left:0;color:var(--accent);font-size:.6rem;top:.45em}
+.more{margin-top:.8rem;font-size:.9rem}
+.more h4{margin:0 0 .2rem;font-size:.85rem;letter-spacing:.2em;color:var(--sub)}
+.more ul{margin:0;padding-left:1.1rem}
+.more li{margin-bottom:.2rem;word-break:auto-phrase}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:1rem}
+.col{min-width:0;padding-inline:1rem}
+.col:first-child{padding-left:0;border-right:1px solid var(--rule)}
+.col:last-child{padding-right:0}
+.col section{margin-bottom:1.1rem}
+.column-box{border:1px solid var(--rule);padding:.7rem .9rem}
+footer{margin-top:1rem;border-top:4px double var(--rule);padding-top:.5rem;text-align:center;font-size:.75rem;color:var(--sub)}
+@media (max-width:640px){.cols{grid-template-columns:1fr}.col{padding-inline:0}.col:first-child{border-right:0}}
+</style>
+</head>
+<body>
+<div class="paper">
+<header>
+<h1>朝刊</h1>
+<p class="date">令和8年12月12日（土）</p>
+</header>
+
+<section class="lead">
+<h2>【脆弱性】</h2>
+<h3>FortiManager・FortiAnalyzerの認証回避が悪用中、深刻度は最高クラスのCVSS 9.8</h3>
+<p class="main">管理基盤の認証を突破される欠陥（CVE-2026-147577）。米CISAの悪用確認リスト（KEV）に10日付で加わった。対象は8.0.1〜8.0.2と7.6.8で、クラウド版も含む。管理画面を外部へ出している場合は早めの更新を。<br><a class="src" href="https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html">出典: The Hacker News</a></p>
+<ul class="kev">
+<li><strong>Palo Alto PAN-OS</strong>（CVE-2026-0342）… 署名検証の不備。10.2系〜12.2系の各修正版未満とPrisma Accessが対象。CVSS 7.5（High）。 <a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-0342">出典: NVD</a></li>
+<li><strong>Windows（IIS関連）</strong>（CVE-2026-105519）… パス解決の不備で遠隔からコード実行の恐れ。Windows 10/11とServer 2016〜2025の各ビルド未満。CVSS 8.1（High）。臨時パッチが出ている。 <a href="https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html">出典</a></li>
+<li><strong>JetBrains TeamCity</strong>（CVE-2026-136858）… 認可の回避。2026.1.7未満と2026.2〜2026.2.3未満。CVSS 9.1（Critical）。 <a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-136858">出典: NVD</a></li>
+<li>KEV追加は10日付の上記4件。 <a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">出典: CISA KEV</a></li>
+</ul>
+<div class="more">
+<h4>ほかの注目</h4>
+<ul>
+<li>ビルドツールViteの重大な欠陥（CVE-2026-140097、CVSS 9.1）が悪用され、攻撃用の基盤ソフトが仕込まれている。 <a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html">出典</a></li>
+<li>SharePointのゼロデイが、修正の約2カ月前から中国系とみられる集団に使われていた。 <a href="https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html">出典</a></li>
+<li>CitrixがNetScalerの重大な欠陥6件を修正。遠隔コード実行や認証回避につながる。 <a href="https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html">出典</a></li>
+</ul>
+</div>
+</section>
+
+<div class="cols">
+<div class="col">
+<section>
+<h2>【技術】</h2>
+<div class="item">
+<h3>Unity 7、12月に早期ベータ。来年第1四半期の正式版へ</h3>
+<p>Unity 6の延長線上で作られ、既存プロジェクトを作り直さず移れるとの説明。スクリプト基盤が.NETの新しい実行系になり、コーディング用AIエージェントをつなぐ仕組みも無料で付く予定。<br><a class="src" href="https://unity.com/news/unity-7-roadmap-revealed-at-unite-seoul">出典: Unity</a></p>
+</div>
+<div class="item">
+<h3>PHP 8.6が公開済み、8.2は年末でサポート終了</h3>
+<p>11月19日に出た8.6は、関数の部分適用や時間を表す新クラスなどが目玉。8.2は12月31日で更新が止まるため、使っている人は移行の目安に。<br><a class="src" href="https://phoronix.com/news/PHP-8.6-Released">出典: Phoronix</a></p>
+</div>
+<div class="item">
+<h3>Qwen4の中型モデルが登場との情報（裏取り前）</h3>
+<p>公開済みのAIモデル一覧サイトが、4日付で35B級の新モデルを載せている。公式発表は未確認なので、手元で試す前に配布元の説明を確認したい。<br><a class="src" href="https://www.nocode.mba/ai-release-tracker/2026/12">出典: AI Release Tracker</a></p>
+</div>
+</section>
+</div>
+<div class="col">
+<section>
+<h2>【カルチャー】</h2>
+<div class="item">
+<h3>『SEKIRO』がテレビアニメ化、来年1月から全8話</h3>
+<p>人気アクションゲームの映像化。2027年冬アニメの一つとして放送が決まった。ほかにSF×ファンタジーの新作なども並ぶ。<br><a class="src" href="https://animeanime.jp/special/3005/recent/2027%E5%B9%B4%E5%86%AC%E3%82%A2%E3%83%8B%E3%83%A1">出典: アニメ！アニメ！</a></p>
+</div>
+<div class="item">
+<h3>ゲームの祭典 The Game Awards、候補作が出そろう</h3>
+<p>今年の候補にはGTA VIや『Mina the Hollower』などが並ぶ。新人インディー部門にも注目作が入った。<br><a class="src" href="https://www.gematsu.com/2026/11/the-game-awards-2026-nominees-announced">出典: Gematsu</a></p>
+</div>
+</section>
+<section>
+<h2>【よもやま】</h2>
+<div class="item">
+<h3>ふたご座流星群、14日夜から15日明け方が見頃</h3>
+<p>三大流星群の一つ。月明かりの影響が小さく、条件は良い年。暗い空なら1時間に最大150個ほどとされる。放射点が高くなる午前2時ごろが狙い目。<br><a class="src" href="https://weathernews.jp/news/202612/060151/">出典: ウェザーニュース</a></p>
+</div>
+<div class="item">
+<h3>有馬記念は27日、中山の芝2500m</h3>
+<p>発走は例年どおり15時40分の予定。出走馬と枠順はレース週に確定する。内の先行馬が有利になりやすい舞台との見立てもある。<br><a class="src" href="https://www.jbc-ltd.com/column/?p=11267">出典: JBC</a></p>
+</div>
+</section>
+<section class="column-box">
+<h2>【コラム】</h2>
+<p>よもやまの欄のふたご座流星群、母親は彗星ではなく小惑星のファエトン。流れ星の正体は、この岩の天体がまき散らした砂粒だ。「星が降る」と言うけれど、降っているのは宇宙の落とし物である。</p>
+</section>
+</div>
+</div>
+<footer>朝刊</footer>
+</div>
+</body>
+</html>

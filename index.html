@@ -51,24 +51,25 @@ footer{margin-top:1rem;border-top:4px double var(--rule);padding-top:.5rem;text-
 <div class="paper">
 <header>
 <h1>朝刊</h1>
-<p class="date">令和8年12月11日（金）</p>
+<p class="date">令和8年12月12日（土）</p>
 </header>
 
 <section class="lead">
 <h2>【脆弱性】</h2>
-<h3>.NET Framework の致命的欠陥が大規模に悪用、確認されただけで2,200台超が被害</h3>
-<p class="main">認証なしで遠隔から命令を実行されるおそれがあるCVE-2026-142748。.NET Framework 3.5と4.6.2〜4.8.1が対象で、深刻度はCVSS 9.8（critical）。米CISAの悪用確認リスト（KEV）にも12月9日付で追加された。IISで動くサイトは更新を急ぎたい。<br><a class="src" href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html">出典: The Hacker News</a></p>
+<h3>FortiManager・FortiAnalyzerの認証回避が悪用中、深刻度は最高クラスのCVSS 9.8</h3>
+<p class="main">管理基盤の認証を突破される欠陥（CVE-2026-147577）。米CISAの悪用確認リスト（KEV）に10日付で加わった。対象は8.0.1〜8.0.2と7.6.8で、クラウド版も含む。管理画面を外部へ出している場合は早めの更新を。<br><a class="src" href="https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html">出典: The Hacker News</a></p>
 <ul class="kev">
-<li><strong>F5 BIG-IP APM</strong>（CVE-2026-145717）… VDIプロファイル利用時の17.1.0〜17.1.3、17.5.0〜17.5.1、21.1系の一部が対象。CVSS 9.8、critical。 <a href="https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html">出典</a></li>
-<li><strong>Cisco Secure Email Gateway</strong>（CVE-2026-131530）… AsyncOS 13.0.0-392〜16.5.0-780のビルドが対象。CVSSは6.5（medium）だが、Ciscoは攻撃の連鎖を踏まえcriticalと評価。 <a href="https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html">出典</a></li>
-<li>同日のKEV追加：WhatsApp（CVE-2026-23871）、Linuxカーネル BPF（CVE-2026-52910）、F5 AI Guardrails and Red Team（CVE-2026-144435）。NVD取得は上の3件のみ。 <a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">出典: CISA KEV</a></li>
+<li><strong>Palo Alto PAN-OS</strong>（CVE-2026-0342）… 署名検証の不備。10.2系〜12.2系の各修正版未満とPrisma Accessが対象。CVSS 7.5（High）。 <a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-0342">出典: NVD</a></li>
+<li><strong>Windows（IIS関連）</strong>（CVE-2026-105519）… パス解決の不備で遠隔からコード実行の恐れ。Windows 10/11とServer 2016〜2025の各ビルド未満。CVSS 8.1（High）。臨時パッチが出ている。 <a href="https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html">出典</a></li>
+<li><strong>JetBrains TeamCity</strong>（CVE-2026-136858）… 認可の回避。2026.1.7未満と2026.2〜2026.2.3未満。CVSS 9.1（Critical）。 <a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-136858">出典: NVD</a></li>
+<li>KEV追加は10日付の上記4件。 <a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">出典: CISA KEV</a></li>
 </ul>
 <div class="more">
 <h4>ほかの注目</h4>
 <ul>
-<li>FortiManagerとFortiAnalyzerの管理画面で認証回避、すでに悪用中（CVE-2026-147577）。 <a href="https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html">出典</a></li>
-<li>PAN-OSのSAML認証の欠陥が悪用され、ファイアウォールが停止する恐れ（CVE-2026-0342）。 <a href="https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html">出典</a></li>
-<li>月間2.38億DLのPythonライブラリorjsonに、未修正のコード実行系の欠陥。 <a href="https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html">出典</a></li>
+<li>ビルドツールViteの重大な欠陥（CVE-2026-140097、CVSS 9.1）が悪用され、攻撃用の基盤ソフトが仕込まれている。 <a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html">出典</a></li>
+<li>SharePointのゼロデイが、修正の約2カ月前から中国系とみられる集団に使われていた。 <a href="https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html">出典</a></li>
+<li>CitrixがNetScalerの重大な欠陥6件を修正。遠隔コード実行や認証回避につながる。 <a href="https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html">出典</a></li>
 </ul>
 </div>
 </section>
@@ -78,55 +79,49 @@ footer{margin-top:1rem;border-top:4px double var(--rule);padding-top:.5rem;text-
 <section>
 <h2>【技術】</h2>
 <div class="item">
-<h3>Google、外部のコーディングAI 7種に自社サブスクを接続する試験を開始</h3>
-<p>AI Ultra契約者が、AmpやOpenCodeなど外部のエージェントから自分の契約枠を使える。期間は12月9日〜1月9日の30日間。集約サイト経由の情報で、公式発表での確認は未了。<br><a class="src" href="https://aiagentstore.ai/ai-agent-news/topic/coding/2026-12-08">出典: AI Agent Store</a></p>
+<h3>Unity 7、12月に早期ベータ。来年第1四半期の正式版へ</h3>
+<p>Unity 6の延長線上で作られ、既存プロジェクトを作り直さず移れるとの説明。スクリプト基盤が.NETの新しい実行系になり、コーディング用AIエージェントをつなぐ仕組みも無料で付く予定。<br><a class="src" href="https://unity.com/news/unity-7-roadmap-revealed-at-unite-seoul">出典: Unity</a></p>
 </div>
 <div class="item">
-<h3>Unity 7、今月ベータ開始の見込み</h3>
-<p>Unity 6の延長線上で、既存プロジェクトの作り直しは不要とのこと。既定のスクリプト基盤はCoreCLRに変わり、コーディングAIをつなぐMCPも標準で付く。正式版は2027年第1四半期の予定。<br><a class="src" href="https://automaton-media.com/en/news/next-gen-game-engine-unity-7-announced-for-the-first-quarter-of-2027-promising-seamless-transition-from-unity-6">出典: AUTOMATON</a></p>
+<h3>PHP 8.6が公開済み、8.2は年末でサポート終了</h3>
+<p>11月19日に出た8.6は、関数の部分適用や時間を表す新クラスなどが目玉。8.2は12月31日で更新が止まるため、使っている人は移行の目安に。<br><a class="src" href="https://phoronix.com/news/PHP-8.6-Released">出典: Phoronix</a></p>
 </div>
 <div class="item">
-<h3>Tailscale「tailcat」、アカウント不要で2台をつなぐ小道具</h3>
-<p>Tailscaleの暗号化通信とNAT越えの仕組みだけを借り、接続情報は自分で受け渡す。netcatのような感覚で使えるBSDライセンスのツール。公開は8月の話題だが、セルフホスト好きには引き続き注目。<br><a class="src" href="https://tailscale.com/blog/tailcat">出典: Tailscale Blog</a></p>
+<h3>Qwen4の中型モデルが登場との情報（裏取り前）</h3>
+<p>公開済みのAIモデル一覧サイトが、4日付で35B級の新モデルを載せている。公式発表は未確認なので、手元で試す前に配布元の説明を確認したい。<br><a class="src" href="https://www.nocode.mba/ai-release-tracker/2026/12">出典: AI Release Tracker</a></p>
 </div>
 </section>
 </div>
-
 <div class="col">
 <section>
 <h2>【カルチャー】</h2>
 <div class="item">
-<h3>The Game Awards、候補に『GTA VI』が最多8部門</h3>
-<p>授賞式は12月10日。デビュー作のインディー部門には『Mina the Hollower』『Esoteric Ebb』『Orbitals』などが並ぶ。年間大賞の候補は媒体で一覧が食い違っており、公式での確認が確実。<br><a class="src" href="https://www.gematsu.com/2026/11/the-game-awards-2026-nominees-announced">出典: Gematsu</a></p>
+<h3>『SEKIRO』がテレビアニメ化、来年1月から全8話</h3>
+<p>人気アクションゲームの映像化。2027年冬アニメの一つとして放送が決まった。ほかにSF×ファンタジーの新作なども並ぶ。<br><a class="src" href="https://animeanime.jp/special/3005/recent/2027%E5%B9%B4%E5%86%AC%E3%82%A2%E3%83%8B%E3%83%A1">出典: アニメ！アニメ！</a></p>
 </div>
 <div class="item">
-<h3>2027年1月期、『ヒストリエ』『ゴールデンカムイ』最終章などが放送へ</h3>
-<p>冬アニメは46作品ほど。古代マケドニアを描く『ヒストリエ』は1月開始の予定。放送局や日程は変わりうる。<br><a class="src" href="https://ciatr.jp/topics/339334">出典: ciatr</a></p>
+<h3>ゲームの祭典 The Game Awards、候補作が出そろう</h3>
+<p>今年の候補にはGTA VIや『Mina the Hollower』などが並ぶ。新人インディー部門にも注目作が入った。<br><a class="src" href="https://www.gematsu.com/2026/11/the-game-awards-2026-nominees-announced">出典: Gematsu</a></p>
 </div>
 </section>
-
 <section>
 <h2>【よもやま】</h2>
 <div class="item">
-<h3>ふたご座流星群、14日夜から15日未明が見頃</h3>
-<p>月明かりの影響が小さい年。条件のよい場所なら、放射点が高くなる15日0〜2時ごろに1時間あたり約60個の見込み。防寒を忘れずに。<br><a class="src" href="https://weathernews.jp/news/202612/060151/">出典: ウェザーニュース</a></p>
+<h3>ふたご座流星群、14日夜から15日明け方が見頃</h3>
+<p>三大流星群の一つ。月明かりの影響が小さく、条件は良い年。暗い空なら1時間に最大150個ほどとされる。放射点が高くなる午前2時ごろが狙い目。<br><a class="src" href="https://weathernews.jp/news/202612/060151/">出典: ウェザーニュース</a></p>
 </div>
 <div class="item">
-<h3>冬至は12月22日、「ゆず湯」の由来は無病息災の願い</h3>
-<p>柚子の皮の香り成分に血行を促す働きがあるとされ、体が温まる。かぼちゃは「運盛り」の語呂合わせという説が広く知られている。<br><a class="src" href="https://hugkum.sho.jp/163935">出典: HugKum</a></p>
+<h3>有馬記念は27日、中山の芝2500m</h3>
+<p>発走は例年どおり15時40分の予定。出走馬と枠順はレース週に確定する。内の先行馬が有利になりやすい舞台との見立てもある。<br><a class="src" href="https://www.jbc-ltd.com/column/?p=11267">出典: JBC</a></p>
 </div>
 </section>
-
-<section>
+<section class="column-box">
 <h2>【コラム】</h2>
-<div class="column-box">
-<p>昼が最も短い冬至でも、日の入りが最も早いのは例年12月上旬で、日の出が最も遅いのは1月初旬。夕方の空は、冬至を待たずにもう明るさを取り戻し始めている。</p>
-</div>
+<p>よもやまの欄のふたご座流星群、母親は彗星ではなく小惑星のファエトン。流れ星の正体は、この岩の天体がまき散らした砂粒だ。「星が降る」と言うけれど、降っているのは宇宙の落とし物である。</p>
 </section>
 </div>
 </div>
-
-<footer>本紙は各出典の内容を要約したものです</footer>
+<footer>朝刊</footer>
 </div>
 </body>
 </html>
