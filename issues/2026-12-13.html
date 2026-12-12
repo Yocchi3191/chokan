@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>朝刊</title>
+<meta name="claude:search" content="日本語の朝刊風ニュースまとめ。脆弱性、技術、カルチャー、よもやま、コラムの各欄を短い見出しと要約で並べた一日分の紙面。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: 題字 → 全幅の脆弱性欄 → 2段組（左:技術 / 右:カルチャー・よもやま・コラム）。狭い幅では1段 */
+:root{--bg:#f3f1ec;--fg:#1d1b18;--sub:#5b5750;--rule:#1d1b18;--hair:#b9b4a9;--accent:#8a1c1c;--serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","YuMincho","MS PMincho",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16171a;--fg:#e8e5de;--sub:#a29e94;--rule:#e8e5de;--hair:#4a4a4e;--accent:#e08a7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16171a;--fg:#e8e5de;--sub:#a29e94;--rule:#e8e5de;--hair:#4a4a4e;--accent:#e08a7a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);line-height:1.75;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.paper{max-width:60rem;margin:0 auto}
+header{text-align:center;border-bottom:4px double var(--rule);padding-bottom:10px}
+h1{margin:0;font-size:clamp(2.6rem,10vw,4.2rem);letter-spacing:.35em;padding-left:.35em;font-weight:900;line-height:1.2}
+.date{margin:0;border-top:1px solid var(--rule);margin-top:8px;padding-top:6px;font-size:.95rem;color:var(--sub);letter-spacing:.12em}
+h2{font-size:1rem;letter-spacing:.3em;margin:0 0 .6rem;padding:2px 0 4px;border-bottom:2px solid var(--rule);color:var(--accent)}
+h3{font-size:1.08rem;line-height:1.5;margin:0 0 .15rem;text-wrap:pretty;word-break:auto-phrase}
+p{margin:0;font-size:.95rem;word-break:auto-phrase}
+.item{padding-block:.7rem;border-bottom:1px solid var(--hair)}
+.item:last-child{border-bottom:0}
+.src{display:inline-block;margin-top:.15rem;font-size:.8rem;color:var(--sub)}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lead{padding-block:1rem;border-bottom:3px double var(--rule)}
+.lead h3{font-size:clamp(1.35rem,4.2vw,1.9rem);font-weight:900;line-height:1.4;margin-bottom:.4rem}
+.lead .main{font-size:1rem}
+.kev{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.35rem;font-size:.88rem}
+.kev li{padding-left:.9rem;position:relative;word-break:auto-phrase}
+.kev li::before{content:"■";position:absolute;left:0;color:var(--accent);font-size:.6rem;top:.45em}
+.more{margin-top:.8rem;font-size:.9rem}
+.more h4{margin:0 0 .2rem;font-size:.85rem;letter-spacing:.2em;color:var(--sub)}
+.more ul{margin:0;padding-left:1.1rem}
+.more li{margin-bottom:.2rem;word-break:auto-phrase}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:1rem}
+.col{min-width:0;padding-inline:1rem}
+.col:first-child{padding-left:0;border-right:1px solid var(--rule)}
+.col:last-child{padding-right:0}
+.col section{margin-bottom:1.1rem}
+.column-box{border:1px solid var(--rule);padding:.7rem .9rem}
+footer{margin-top:1rem;border-top:4px double var(--rule);padding-top:.5rem;text-align:center;font-size:.75rem;color:var(--sub)}
+@media (max-width:640px){.cols{grid-template-columns:1fr}.col{padding-inline:0}.col:first-child{border-right:0}}
+</style>
+</head>
+<body>
+<div class="paper">
+<header>
+<h1>朝刊</h1>
+<p class="date">令和8年12月13日（日）</p>
+</header>
+
+<section class="lead">
+<h2>【脆弱性】</h2>
+<h3>ビルドツールViteの重大な欠陥が悪用中、CISAが11日に悪用確認リストへ追加（CVSS 9.1）</h3>
+<p class="main">開発サーバーが外部に公開されていると、認証なしでローカルファイルの漏えいやサーバー上でのコード実行につながる恐れがある（CVE-2026-140097）。Vite 6.4.6、7.3.8、8.1.7、8.2.5、8.3.7などの修正版へ更新し、開発サーバーはネットワークに出さないこと。<br><a class="src" href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-140097">出典: NVD</a></p>
+<ul class="kev">
+<li><strong>Vite / vite-plus</strong>（CVE-2026-140097）… Vite 4.0.0〜8.3.x の各修正版未満とvite-plus 1.5.1未満が対象。CVSS v4.0で9.1（Critical）。11日付でKEV追加。 <a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">出典: CISA KEV</a></li>
+<li>直近2日のKEV追加は上記1件のみ。</li>
+</ul>
+<div class="more">
+<h4>ほかの注目</h4>
+<ul>
+<li>Ledgerの署名処理の欠陥で、多数署名したTaprootアドレスなどから秘密鍵が導かれる恐れ。アプリ更新に加え、資金の移動まで行うよう呼びかけ。 <a href="https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html">出典</a></li>
+<li>HashiCorpがHCP Terraformへの不正アクセスで一部顧客に影響が出たと認めた。サービスは停止中で、自社運用版は影響なしとしている。 <a href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html">出典</a></li>
+</ul>
+</div>
+</section>
+
+<div class="cols">
+<div class="col">
+<section>
+<h2>【技術】</h2>
+<div class="item">
+<h3>llama.cpp、ついに1.0へ（先月13日）</h3>
+<p>OllamaやLM Studioの土台となる推論エンジンが正式な1.0に到達。サーバー機能の変更点もあるため、直接使っている人は更新前に変更点の確認を。<br><a class="src" href="https://enjoy.dev/blog/llama-cpp-1-0/">出典: Enjoy Agentic Industries</a></p>
+</div>
+<div class="item">
+<h3>Ollamaの先行版がllama.cppをb12973へ更新（今月3日）</h3>
+<p>先行版の更新で、土台のllama.cppを新しい版に追従させた。ローカルLLMはエンジン側の進みが速く、数週間で挙動が変わる。<br><a class="src" href="https://releasebot.io/updates/ollama">出典: Releasebot</a></p>
+</div>
+<div class="item">
+<h3>Claude Code、リポジトリ単位のレビュー指示とワークフロー個別停止に対応</h3>
+<p>REVIEW.mdに書いた方針がローカルのレビューで使われ、複数エージェントの一部だけを止められるようになった。非公式の年表による情報で、公式の更新履歴で要確認。<br><a class="src" href="https://github.com/jqueryscript/anthropic-claude-timeline">出典: 有志の年表</a></p>
+</div>
+</section>
+</div>
+<div class="col">
+<section>
+<h2>【カルチャー】</h2>
+<div class="item">
+<h3>The Game Awards、GTA VIが年間大賞を含む8冠</h3>
+<p>10日の授賞式で、9部門の候補のうち8部門を獲得。ロックスターにとって初の年間大賞になった。<br><a class="src" href="https://www.engadget.com/2341735/the-game-awards-2026-live-blog/">出典: Engadget</a></p>
+</div>
+<div class="item">
+<h3>『ジョジョ』15周年、特設サイトとティザーPVが公開</h3>
+<p>2027年に15周年を迎えるアニメ版の記念企画。『スティール・ボール・ラン』と有馬記念のコラボ企画も、27日の開催が決まった。<br><a class="src" href="https://gigazine.net/news/20261210-headline/">出典: GIGAZINE</a></p>
+</div>
+</section>
+<section>
+<h2>【よもやま】</h2>
+<div class="item">
+<h3>ふたご座流星群、14日夜がピーク</h3>
+<p>極大は14日23時ごろ。月は細く、条件のよい年。21時ごろで1時間に35〜40個、放射点が高い15日0〜2時ごろは約60個が目安。天気は低気圧の通過後に冬型へ移る見込み。<br><a class="src" href="https://weathernews.jp/news/202612/080191/">出典: ウェザーニュース</a></p>
+</div>
+<div class="item">
+<h3>有馬記念は27日、出走馬と枠順はこれから</h3>
+<p>中山の芝2500mで、発走は15時40分の予定。コーナーを6回回る舞台で、内を先行できる馬が有利になりやすいとの分析もある。<br><a class="src" href="https://www.jbc-ltd.com/column/?p=11267">出典: JBC</a></p>
+</div>
+</section>
+<section class="column-box">
+<h2>【コラム】</h2>
+<p>流星のほとんどは砂粒ほどの大きさで、地球の大気にぶつかって光る。よもやまの欄の流星群なら、秒速約35キロ。砂粒が人類のどの乗り物より速く、最後に花火をやって消えていく。</p>
+</section>
+</div>
+</div>
+<footer>朝刊</footer>
+</div>
+</body>
+</html>
