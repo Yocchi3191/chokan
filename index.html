@@ -51,22 +51,20 @@ footer{margin-top:1rem;border-top:4px double var(--rule);padding-top:.5rem;text-
 <div class="paper">
 <header>
 <h1>朝刊</h1>
-<p class="date">令和8年12月13日（日）</p>
+<p class="date">令和8年12月14日（月）</p>
 </header>
 
 <section class="lead">
 <h2>【脆弱性】</h2>
-<h3>ビルドツールViteの重大な欠陥が悪用中、CISAが11日に悪用確認リストへ追加（CVSS 9.1）</h3>
-<p class="main">開発サーバーが外部に公開されていると、認証なしでローカルファイルの漏えいやサーバー上でのコード実行につながる恐れがある（CVE-2026-140097）。Vite 6.4.6、7.3.8、8.1.7、8.2.5、8.3.7などの修正版へ更新し、開発サーバーはネットワークに出さないこと。<br><a class="src" href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-140097">出典: NVD</a></p>
+<h3>ハードウェアウォレットLedgerの署名処理に欠陥、秘密鍵が導かれる恐れ。アプリ更新と資金の移動を呼びかけ</h3>
+<p class="main">多数回の署名を重ねたTaprootアカウント（Bitcoinアプリ2.6.0未満）など、計8つのアプリが対象。更新はLedger Walletからのみ行い、そのうえで資金を新しいアカウントへ移すよう勧められている。<br><a class="src" href="https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html">出典: The Hacker News</a></p>
 <ul class="kev">
-<li><strong>Vite / vite-plus</strong>（CVE-2026-140097）… Vite 4.0.0〜8.3.x の各修正版未満とvite-plus 1.5.1未満が対象。CVSS v4.0で9.1（Critical）。11日付でKEV追加。 <a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">出典: CISA KEV</a></li>
-<li>直近2日のKEV追加は上記1件のみ。</li>
+<li>CISAの悪用確認リスト（KEV）への追加は、直近2日では見当たらない。最新の追加は11日のVite（CVE-2026-140097、NVDでCVSS 9.1・Critical）で、6.4.6、7.3.8、8.1.7、8.2.5、8.3.7などの修正版へ更新を。 <a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">出典: CISA KEV</a></li>
 </ul>
 <div class="more">
 <h4>ほかの注目</h4>
 <ul>
-<li>Ledgerの署名処理の欠陥で、多数署名したTaprootアドレスなどから秘密鍵が導かれる恐れ。アプリ更新に加え、資金の移動まで行うよう呼びかけ。 <a href="https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html">出典</a></li>
-<li>HashiCorpがHCP Terraformへの不正アクセスで一部顧客に影響が出たと認めた。サービスは停止中で、自社運用版は影響なしとしている。 <a href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html">出典</a></li>
+<li>HashiCorpがHCP Terraformへの不正アクセスで一部顧客に影響が出たと認めた。サービスは停止が続き、再開時期は未定。依存関係のロック固定や自動更新の一時停止が勧められている。 <a href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html">出典</a></li>
 </ul>
 </div>
 </section>
@@ -76,16 +74,16 @@ footer{margin-top:1rem;border-top:4px double var(--rule);padding-top:.5rem;text-
 <section>
 <h2>【技術】</h2>
 <div class="item">
-<h3>llama.cpp、ついに1.0へ（先月13日）</h3>
-<p>OllamaやLM Studioの土台となる推論エンジンが正式な1.0に到達。サーバー機能の変更点もあるため、直接使っている人は更新前に変更点の確認を。<br><a class="src" href="https://enjoy.dev/blog/llama-cpp-1-0/">出典: Enjoy Agentic Industries</a></p>
+<h3>Qwen初の第4世代オープンモデル、llama.cppが初日から対応</h3>
+<p>35B規模のMoE型「Qwen4-35B-A3B」がApache 2.0で公開されたと、週報が伝えている。4bit量子化でも約30GBあり、手元のGPUに載せるにはメモリの工夫が要る。二次情報のため公式ページで要確認。<br><a class="src" href="https://toolhalla.ai/blog/this-week-in-local-ai-2026-12-04">出典: ToolHalla</a></p>
 </div>
 <div class="item">
-<h3>Ollamaの先行版がllama.cppをb12973へ更新（今月3日）</h3>
-<p>先行版の更新で、土台のllama.cppを新しい版に追従させた。ローカルLLMはエンジン側の進みが速く、数週間で挙動が変わる。<br><a class="src" href="https://releasebot.io/updates/ollama">出典: Releasebot</a></p>
+<h3>PHP 8.6が登場、関数の部分適用などを追加</h3>
+<p>年次の機能リリースで、引数の一部だけを先に埋める部分適用、期間を扱うDurationクラス、clamp()関数などが入った。<br><a class="src" href="https://phoronix.com/news/PHP-8.6-Released">出典: Phoronix</a></p>
 </div>
 <div class="item">
-<h3>Claude Code、リポジトリ単位のレビュー指示とワークフロー個別停止に対応</h3>
-<p>REVIEW.mdに書いた方針がローカルのレビューで使われ、複数エージェントの一部だけを止められるようになった。非公式の年表による情報で、公式の更新履歴で要確認。<br><a class="src" href="https://github.com/jqueryscript/anthropic-claude-timeline">出典: 有志の年表</a></p>
+<h3>ローカルLLMでClaude Codeを動かす構成が定着</h3>
+<p>OllamaやLM StudioがAnthropic互換のAPIを備え、環境変数の切り替えだけで手元のモデルにつなげる。小さいモデルでは実用性に差が出るという報告が多い。<br><a class="src" href="https://www.kdnuggets.com/pairing-claude-code-with-local-models">出典: KDnuggets</a></p>
 </div>
 </section>
 </div>
@@ -93,28 +91,24 @@ footer{margin-top:1rem;border-top:4px double var(--rule);padding-top:.5rem;text-
 <section>
 <h2>【カルチャー】</h2>
 <div class="item">
-<h3>The Game Awards、GTA VIが年間大賞を含む8冠</h3>
-<p>10日の授賞式で、9部門の候補のうち8部門を獲得。ロックスターにとって初の年間大賞になった。<br><a class="src" href="https://www.engadget.com/2341735/the-game-awards-2026-live-blog/">出典: Engadget</a></p>
-</div>
-<div class="item">
-<h3>『ジョジョ』15周年、特設サイトとティザーPVが公開</h3>
-<p>2027年に15周年を迎えるアニメ版の記念企画。『スティール・ボール・ラン』と有馬記念のコラボ企画も、27日の開催が決まった。<br><a class="src" href="https://gigazine.net/news/20261210-headline/">出典: GIGAZINE</a></p>
+<h3>無料のゲームエンジンGodotが勢い、『Slay the Spire 2』も採用</h3>
+<p>今年の話題作にGodot製が目立ち、Unityの競争相手として存在感を増しているとの論評。インディー開発の道具選びに変化が出ている。本日付の新作発表は確認できなかった。<br><a class="src" href="https://ixbt.games/en/news/2026/11/23/besplatnyi-dvizok-godot-nabiraet-populiarnost-daze-slay-the-spire-2-sozdana-na-nem.amp.html">出典: iXBT Games</a></p>
 </div>
 </section>
 <section>
 <h2>【よもやま】</h2>
 <div class="item">
-<h3>ふたご座流星群、14日夜がピーク</h3>
-<p>極大は14日23時ごろ。月は細く、条件のよい年。21時ごろで1時間に35〜40個、放射点が高い15日0〜2時ごろは約60個が目安。天気は低気圧の通過後に冬型へ移る見込み。<br><a class="src" href="https://weathernews.jp/news/202612/080191/">出典: ウェザーニュース</a></p>
+<h3>JR東日本・西日本が来春のダイヤ改正を発表</h3>
+<p>11日に公表。山陽新幹線は臨時の「のぞみ」「ひかり」を増やし、中央線快速は夕方の通勤快速を増発、青梅線は夜間を増やして一部を6両編成に変える。<br><a class="src" href="https://www.westjr.co.jp/press/article/2026/12/11/items/261211_00_press_daiyakaisei.pdf">出典: JR西日本</a></p>
 </div>
 <div class="item">
-<h3>有馬記念は27日、出走馬と枠順はこれから</h3>
-<p>中山の芝2500mで、発走は15時40分の予定。コーナーを6回回る舞台で、内を先行できる馬が有利になりやすいとの分析もある。<br><a class="src" href="https://www.jbc-ltd.com/column/?p=11267">出典: JBC</a></p>
+<h3>学生が1年探し続けた「世界で最も珍しい昆虫」を米国の国立公園で発見</h3>
+<p>見つかったのは、氷や雪の近くで暮らす「アイスクローラー」の仲間。寒冷な環境にしか住めず、出会えること自体が珍しい。<br><a class="src" href="https://nazology.kusuguru.co.jp/archives/206053">出典: ナゾロジー</a></p>
 </div>
 </section>
 <section class="column-box">
 <h2>【コラム】</h2>
-<p>流星のほとんどは砂粒ほどの大きさで、地球の大気にぶつかって光る。よもやまの欄の流星群なら、秒速約35キロ。砂粒が人類のどの乗り物より速く、最後に花火をやって消えていく。</p>
+<p>今夜極大のふたご座流星群は、親が彗星ではなく小惑星フェートンという珍しい流星群。燃えかすを撒く側が「岩」なのだから、見上げる夜空は少し硬派である。</p>
 </section>
 </div>
 </div>
