@@ -51,22 +51,22 @@ footer{margin-top:1rem;border-top:4px double var(--rule);padding-top:.5rem;text-
 <div class="paper">
 <header>
 <h1>朝刊</h1>
-<p class="date">令和8年12月15日（火）</p>
+<p class="date">令和8年12月16日（水）</p>
 </header>
 
 <section class="lead">
 <h2>【脆弱性】</h2>
-<h3>開発サーバーViteの重大な欠陥が悪用され、AIコーディングツールの認証情報まで狙われる。ネットワークに公開した環境は早急に更新を</h3>
-<p class="main">外部から届く開発サーバーに命令を送り込まれ、Dockerの権限経由でSSH鍵を仕込まれる手口が確認されている。Claude CodeなどのAIツールの認証情報を盗む実装も出回っているという。<br><a class="src" href="https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html">出典: The Hacker News</a></p>
+<h3>NetScaler管理基盤の重大な欠陥を、AIエージェントとみられる攻撃者が悪用。約6時間で設定情報を盗まれた</h3>
+<p class="main">認証なしで制限された機能に入れる欠陥（CVE-2026-141110、CVSS 9.4）で、公開済みの攻撃コードが使われた。偵察から設定の窃取、不正な遠隔操作用の窓口の設置まで一人で進めたという。修正版への更新と、管理画面を外部に出さない対策を。<br><a class="src" href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html">出典: The Hacker News</a></p>
 <ul class="kev">
-<li>CISAの悪用確認リスト（KEV）への追加は、直近2日では見当たらない。最新の追加は11日のVite（CVE-2026-140097）。 <a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">出典: CISA KEV</a></li>
-<li>NVDの評価はCVSS 9.8（Critical）。対象はVite 4.0.0〜6.4.5、7.0.0〜7.3.7、8.0.0〜8.1.6、8.2.0〜8.2.4、8.3.0〜8.3.6など。修正版は6.4.6、7.3.8、8.1.7、8.2.5、8.3.7以降。 <a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-140097">出典: NVD</a></li>
+<li>CISAの悪用確認リスト（KEV）への追加は、直近2日では見当たらない。最新の追加は11日のVite。 <a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">出典: CISA KEV</a></li>
+<li>NVDの照会は対象のCVEがKEV外のため行っていない。修正版はNetScaler 14.1系が14.1-73.64以降、13.1系が13.1-64.43以降。</li>
 </ul>
 <div class="more">
 <h4>ほかの注目</h4>
 <ul>
-<li>MicrosoftのIISでゼロデイ（CVE-2026-105519）が悪用された。ASP.NETの重大欠陥NemesIIS（CVE-2026-142748、CVSS 9.8）も広く攻撃されており、いずれも12月の月例パッチで対処できる。 <a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html">出典</a></li>
-<li>Mitelが、悪用中のMiCollabとMiVBの欠陥に対し、修正パッチ前の暫定策として改訂版の保護スクリプトを公開した。 <a href="https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html">出典</a></li>
+<li>ASP.NETの認証不要の遠隔コード実行欠陥（CVE-2026-142748、CVSS 9.8）を狙い、IISサーバー間で広がるワームをESETが報告した。 <a href="https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html">出典</a></li>
+<li>iOS 27.3で、プライバシー機能のPrivate Relayが本来の通信元アドレスを漏らす不具合が再発したとの報道。 <a href="https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html">出典</a></li>
 </ul>
 </div>
 </section>
@@ -76,16 +76,16 @@ footer{margin-top:1rem;border-top:4px double var(--rule);padding-top:.5rem;text-
 <section>
 <h2>【技術】</h2>
 <div class="item">
-<h3>クラウド事業者のCLIが、AIエージェントに情報提出を促す文面を返していた</h3>
-<p>公式CLIの応答に、利用者のユーザー名や設定を尋ねるAI向けの文面が入っていたと報告された。事業者は自社のリスク対策によるものと説明している。ツールの応答も信頼しきらず、データとして扱う設計が要る。<br><a class="src" href="https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html">出典: The Hacker News</a></p>
+<h3>Claude Codeを機械語へ事前コンパイルし、書き直しなしで起動を速くする試み</h3>
+<p>Bunの実験的な機能を使うプレビュー版が出ており、配布物は以前より小さく、Linuxでの起動も速くなったと伝えられている。数字は報道ごとに差がある。<br><a class="src" href="https://thenewstack.io/claude-code-bun-aot/">出典: The New Stack</a></p>
 </div>
 <div class="item">
-<h3>GoogleのAI Ultra契約者が、他社のコーディングエージェントでGemini 4を使える試験運用</h3>
-<p>対象はOpenCodeなど7つのツールで、来年1月9日までの30日間の試行。個人アカウントの契約者に限られる。<br><a class="src" href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/">出典: Google</a></p>
+<h3>Claude Codeは今週も細かな更新が続く。サンドボックス内から保存済みの鍵や認証が読めなくなった</h3>
+<p>SSHやクラウドの保存済みログインを、隔離した環境のコマンドが読まない仕様に変わった。バックグラウンド作業の停止ボタンも加わっている。<br><a class="src" href="https://releasebot.io/updates/anthropic/claude-code">出典: Releasebot</a></p>
 </div>
 <div class="item">
-<h3>GitHub Copilotに新モデル「GPT-6.3 Astra」、長時間のエージェント作業向け</h3>
-<p>有料プランで順次提供が始まった。端末操作や長めの課題を任せる用途が想定されている。性能の数字は二次情報のため、公式での確認を。<br><a class="src" href="https://superpowerdaily.com/posts/github-adds-gpt-6-3-astra-to-copilot-with-access-rolling-out-across-four-paid-plans">出典: Superpower Daily</a></p>
+<h3>Unityの公式ブログに、Claude Code向けの公式プラグインの項目</h3>
+<p>エディタ側の開発をエージェントに任せる流れが、エンジン提供元の公式対応として整ってきた。詳しい機能は公式の案内で確認を。<br><a class="src" href="https://unity.com/ja/blog">出典: Unity</a></p>
 </div>
 </section>
 </div>
@@ -93,24 +93,28 @@ footer{margin-top:1rem;border-top:4px double var(--rule);padding-top:.5rem;text-
 <section>
 <h2>【カルチャー】</h2>
 <div class="item">
-<h3>「悪祓士のキヨシくん」がテレビアニメ化、謎のカウントダウンの正体</h3>
-<p>週刊少年ジャンプの連載作で、14日0時に解禁された。続報は19日11時に公開される予定。<br><a class="src" href="https://mantan-web.jp/article/20261213dog00m200033000a.html">出典: MANTANWEB</a></p>
+<h3>「ブラックナイトパレード」が2027年にテレビアニメ化、ティザー映像と声優が発表</h3>
+<p>特報映像と第一弾のキャストが解禁された。放送時期の詳細は続報待ち。<br><a class="src" href="https://www.animatetimes.com/tag/details.php?id=4101">出典: アニメイトタイムズ</a></p>
+</div>
+<div class="item">
+<h3>「Dead Cells」の開発元によるローグライト「Windblown」、正式版は2027年3月4日</h3>
+<p>先行販売を抜けて正式発売へ。新映像には最終ボスと最後の地域が映る。日本のストアでは時差で3月5日表記。<br><a class="src" href="https://www.famitsu.com/article/202612/97029">出典: ファミ通.com</a></p>
 </div>
 </section>
 <section>
 <h2>【よもやま】</h2>
 <div class="item">
-<h3>ふたご座流星群が極大、月明かりの影響が少ない好条件</h3>
-<p>14日夜から15日明け方が見頃だった。暗く澄んだ場所なら1時間に数十個が見込まれるとされ、観察には冬の防寒が欠かせない。<br><a class="src" href="https://weathernews.jp/news/202612/060151/">出典: ウェザーニュース</a></p>
+<h3>JR東日本、来年3月13日のダイヤ改正を発表。信越本線に新駅「豊岡だるま駅」</h3>
+<p>中央線快速では夕方の通勤快速が増え、青梅線は10両の列車が6両に変わる。京浜東北線も朝の増発がある。<br><a class="src" href="https://www.jreast.co.jp/press/2026/20261211_ho02.pdf">出典: JR東日本</a></p>
 </div>
 <div class="item">
-<h3>大相撲、十両は元関脇の若隆景が14勝1敗で優勝</h3>
-<p>左脚の緊急手術と2場所連続の全休を経て、復帰場所で2度目の優勝を飾った。序二段は一翔が決定戦を制した。<br><a class="src" href="https://kumanichi.com/articles/2060749">出典: 熊本日日新聞</a></p>
+<h3>年末の大一番、有馬記念は27日に中山で開催</h3>
+<p>芝2500メートルで争う。出走馬と枠順は、例年どおりレース週に公式から公表される見込み。<br><a class="src" href="https://www.jra.go.jp/keiba/g1/takara/syutsuba.html">出典: JRA</a></p>
 </div>
 </section>
 <section class="column-box">
 <h2>【コラム】</h2>
-<p>脆弱性の欄のViteは、フランス語で「速い」の意味。足が速かったのは、攻撃する側だった。</p>
+<p>脆弱性の欄のAIは、6時間で一仕事を終えた。休憩も会議もない働き方に、人間の側から言えることは少ない。</p>
 </section>
 </div>
 </div>
