@@ -51,22 +51,24 @@ footer{margin-top:1rem;border-top:4px double var(--rule);padding-top:.5rem;text-
 <div class="paper">
 <header>
 <h1>朝刊</h1>
-<p class="date">令和8年12月16日（水）</p>
+<p class="date">令和8年12月17日（木）</p>
 </header>
 
 <section class="lead">
 <h2>【脆弱性】</h2>
-<h3>NetScaler管理基盤の重大な欠陥を、AIエージェントとみられる攻撃者が悪用。約6時間で設定情報を盗まれた</h3>
-<p class="main">認証なしで制限された機能に入れる欠陥（CVE-2026-141110、CVSS 9.4）で、公開済みの攻撃コードが使われた。偵察から設定の窃取、不正な遠隔操作用の窓口の設置まで一人で進めたという。修正版への更新と、管理画面を外部に出さない対策を。<br><a class="src" href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html">出典: The Hacker News</a></p>
+<h3>Cisco ASA/FTDのVPN機能に、認証なしで機器を乗っ取れるCVSS 10.0の欠陥。すでに悪用されている</h3>
+<p class="main">細工したHTTPリクエストを送るだけで、root権限での任意のコード実行や機器の停止が起こり得る（CVE-2026-131524）。CISAが悪用確認リスト（KEV）に加え、対応期限は19日。修正版への更新を急ぎたい。<br><a class="src" href="https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html">出典: The Hacker News</a></p>
 <ul class="kev">
-<li>CISAの悪用確認リスト（KEV）への追加は、直近2日では見当たらない。最新の追加は11日のVite。 <a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">出典: CISA KEV</a></li>
-<li>NVDの照会は対象のCVEがKEV外のため行っていない。修正版はNetScaler 14.1系が14.1-73.64以降、13.1系が13.1-64.43以降。</li>
+<li>Cisco: ASAは9.16.1〜9.24.1系、FTDは7.0.0〜7.7.11と10.0.0の各版が対象。ヒープのバッファオーバーフロー、CVSS 10.0（Critical）。 <a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-131524">出典: NVD</a></li>
+<li>VMware vCenter: ディレクトリサービスの認証バイパス（CVE-2026-123903）。9.1.x・9.0.x・8.0が対象で、CVSS 9.8（Critical）。修正版は9.1.2、9.0.2.0300、8.0 U3m。対応期限は18日。 <a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-123903">出典: NVD</a></li>
+<li>SAP NetWeaver AS ABAP（CVE-2026-120017）は署名検証の不備で、特権アカウントを狙う悪用が続く。CVSS 10.0との報道。NVDの個別照会は未実施。 <a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html">出典</a></li>
+<li>KEVの追加（15〜16日）は計23件。ほかにFortinet FortiWeb、Veeam Service Provider Console、Zyxel、Apache Tomcat、Next.js、Grafana、Argo CDなども入った。 <a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">出典: CISA KEV</a></li>
 </ul>
 <div class="more">
 <h4>ほかの注目</h4>
 <ul>
-<li>ASP.NETの認証不要の遠隔コード実行欠陥（CVE-2026-142748、CVSS 9.8）を狙い、IISサーバー間で広がるワームをESETが報告した。 <a href="https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html">出典</a></li>
-<li>iOS 27.3で、プライバシー機能のPrivate Relayが本来の通信元アドレスを漏らす不具合が再発したとの報道。 <a href="https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html">出典</a></li>
+<li>Linuxの暗号通信機能（kTLS）の欠陥「Dirty Wrap」で、一般ユーザーが主要ディストリビューションでroot権限を得られる。コンテナ脱出にも使えたという。 <a href="https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html">出典</a></li>
+<li>画像処理のExifToolに、細工した画像でコードが動く重大な欠陥。GitLabが修正版を出した。 <a href="https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html">出典</a></li>
 </ul>
 </div>
 </section>
@@ -76,16 +78,16 @@ footer{margin-top:1rem;border-top:4px double var(--rule);padding-top:.5rem;text-
 <section>
 <h2>【技術】</h2>
 <div class="item">
-<h3>Claude Codeを機械語へ事前コンパイルし、書き直しなしで起動を速くする試み</h3>
-<p>Bunの実験的な機能を使うプレビュー版が出ており、配布物は以前より小さく、Linuxでの起動も速くなったと伝えられている。数字は報道ごとに差がある。<br><a class="src" href="https://thenewstack.io/claude-code-bun-aot/">出典: The New Stack</a></p>
+<h3>Sakana AIがコーディングエージェントを公開。指示文を利用者が書き換えられる</h3>
+<p>エージェントの土台になるシステムプロンプトをテンプレートとして開き、中身を見て調整できるのが特徴。Windows対応はまだ。<br><a class="src" href="https://aiagentstore.ai/ai-agent-news/topic/coding/2026-12-15/detailed">出典: AI Agent Store</a></p>
 </div>
 <div class="item">
-<h3>Claude Codeは今週も細かな更新が続く。サンドボックス内から保存済みの鍵や認証が読めなくなった</h3>
-<p>SSHやクラウドの保存済みログインを、隔離した環境のコマンドが読まない仕様に変わった。バックグラウンド作業の停止ボタンも加わっている。<br><a class="src" href="https://releasebot.io/updates/anthropic/claude-code">出典: Releasebot</a></p>
+<h3>Claude Codeは12月に入ってもほぼ2日に1回のペースで更新が続く</h3>
+<p>12月上旬だけでv2.1.336からv2.1.345まで進んだ。管理者が設定を一括配布できる機能なども加わっている。<br><a class="src" href="https://www.havoptic.com/releases/claude-code/2026/12/index.md">出典: Havoptic</a></p>
 </div>
 <div class="item">
-<h3>Unityの公式ブログに、Claude Code向けの公式プラグインの項目</h3>
-<p>エディタ側の開発をエージェントに任せる流れが、エンジン提供元の公式対応として整ってきた。詳しい機能は公式の案内で確認を。<br><a class="src" href="https://unity.com/ja/blog">出典: Unity</a></p>
+<h3>Redis開発者2人のGitHubアカウントが乗っ取られ、パッケージ署名鍵が狙われた</h3>
+<p>攻撃者は9つのリポジトリに秘密情報を盗むワークフローを仕込んだ。ビルド用の自動化設定の管理が、開発の安全を左右する例になった。<br><a class="src" href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html">出典: The Hacker News</a></p>
 </div>
 </section>
 </div>
@@ -93,28 +95,32 @@ footer{margin-top:1rem;border-top:4px double var(--rule);padding-top:.5rem;text-
 <section>
 <h2>【カルチャー】</h2>
 <div class="item">
-<h3>「ブラックナイトパレード」が2027年にテレビアニメ化、ティザー映像と声優が発表</h3>
-<p>特報映像と第一弾のキャストが解禁された。放送時期の詳細は続報待ち。<br><a class="src" href="https://www.animatetimes.com/tag/details.php?id=4101">出典: アニメイトタイムズ</a></p>
+<h3>『サイバーパンク2077』のジョニー・シルヴァーハンドが主役の新作アニメ、2027年にNetflixで</h3>
+<p>The Game Awardsで発表された。詳しい内容や配信日は続報待ち。<br><a class="src" href="https://news.denfaminicogamer.jp/news/261211k">出典: 電撃ファミ通</a></p>
 </div>
 <div class="item">
-<h3>「Dead Cells」の開発元によるローグライト「Windblown」、正式版は2027年3月4日</h3>
-<p>先行販売を抜けて正式発売へ。新映像には最終ボスと最後の地域が映る。日本のストアでは時差で3月5日表記。<br><a class="src" href="https://www.famitsu.com/article/202612/97029">出典: ファミ通.com</a></p>
+<h3>世論を動かす報道ノベルゲーム『コメンテーター』が配信開始</h3>
+<p>自分の発言で世の中の反応が変わる作り。製品版ではスポンサー情報を確かめる機能も加わった。<br><a class="src" href="https://www.4gamer.net/games/823/G082322/20261210004/">出典: 4Gamer.net</a></p>
 </div>
 </section>
 <section>
 <h2>【よもやま】</h2>
 <div class="item">
-<h3>JR東日本、来年3月13日のダイヤ改正を発表。信越本線に新駅「豊岡だるま駅」</h3>
-<p>中央線快速では夕方の通勤快速が増え、青梅線は10両の列車が6両に変わる。京浜東北線も朝の増発がある。<br><a class="src" href="https://www.jreast.co.jp/press/2026/20261211_ho02.pdf">出典: JR東日本</a></p>
+<h3>JRAが有馬記念をぬいぐるみで再現した動画を公開し、大反響</h3>
+<p>小説『ザ・ロイヤルファミリー』の名場面を、実況つきで再現。ファンから「かわいすぎる」と声が相次いだ。<br><a class="src" href="https://news.livedoor.com/topics/detail/33059204/">出典: ライブドアニュース</a></p>
 </div>
 <div class="item">
-<h3>年末の大一番、有馬記念は27日に中山で開催</h3>
-<p>芝2500メートルで争う。出走馬と枠順は、例年どおりレース週に公式から公表される見込み。<br><a class="src" href="https://www.jra.go.jp/keiba/g1/takara/syutsuba.html">出典: JRA</a></p>
+<h3>アマチュア相撲の日本一決定戦で、日体大のデルゲルバト選手が初の「アマチュア横綱」に</h3>
+<p>モンゴル出身で、全日本選手権を制した。<br><a class="src" href="https://news.web.nhk/newsweb/na/nd-20261206de87307">出典: NHK</a></p>
+</div>
+<div class="item">
+<h3>ふたご座流星群、今年は細い月で好条件。理論上は1時間に最大150個</h3>
+<p>極大は14日夜から15日明け方。月明かりの邪魔が小さく、長く楽しめた年だった。<br><a class="src" href="https://forbesjapan.com/article/detail/109362">出典: Forbes JAPAN</a></p>
 </div>
 </section>
 <section class="column-box">
 <h2>【コラム】</h2>
-<p>脆弱性の欄のAIは、6時間で一仕事を終えた。休憩も会議もない働き方に、人間の側から言えることは少ない。</p>
+<p>よもやまの欄のふたご座流星群は、母天体が彗星ではなく小惑星の「ファエトン」。岩のかたまりが砂粒をまいて、年に一度の夜空の花火になる。</p>
 </section>
 </div>
 </div>
