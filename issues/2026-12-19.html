@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>朝刊</title>
+<meta name="claude:search" content="日本語の朝刊風ニュースまとめ。脆弱性、技術、カルチャー、よもやま、コラムの欄に分かれた一枚の新聞ページ。明朝体と罫線の新聞デザイン。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f5f3ee;--fg:#1c1b19;--sub:#5a574f;--rule:#1c1b19;--hair:#b9b4a8;--accent:#a61e1e;--link:#7a1616;
+--serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","MS PMincho",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--fg:#ece8df;--sub:#a8a398;--rule:#ece8df;--hair:#4a4750;--accent:#ee7a6a;--link:#f0a090;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17161a;--fg:#ece8df;--sub:#a8a398;--rule:#ece8df;--hair:#4a4750;--accent:#ee7a6a;--link:#f0a090;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--serif);line-height:1.7;margin:0;font-size:15px;
+padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.paper{max-width:980px;margin:0 auto}
+header{text-align:center;border-top:4px double var(--rule);border-bottom:1px solid var(--rule);padding:8px 0}
+h1{margin:0;font-size:clamp(40px,10vw,64px);letter-spacing:.4em;padding-left:.4em;font-weight:900;line-height:1.2}
+.date{margin:0;font-size:14px;color:var(--sub);letter-spacing:.15em}
+h2{font-size:14px;letter-spacing:.3em;margin:0 0 8px;padding:2px 0;border-bottom:2px solid var(--rule);font-weight:700}
+h2 span{background:var(--fg);color:var(--bg);padding:1px 10px;display:inline-block;letter-spacing:.2em}
+h3{font-size:16px;line-height:1.5;margin:0 0 2px;text-wrap:pretty;word-break:auto-phrase;font-weight:700}
+p{margin:0;word-break:auto-phrase}
+a{color:var(--link)}
+.src{font-size:12px;color:var(--sub)}
+.item{padding:10px 0;border-bottom:1px solid var(--hair)}
+.item:last-child{border-bottom:0}
+.vuln{padding:12px 0;border-bottom:3px double var(--rule)}
+.lead{font-size:clamp(22px,4.6vw,34px);line-height:1.4;margin:6px 0 6px;color:var(--accent);font-weight:900;text-wrap:pretty;word-break:auto-phrase}
+.vuln .item{padding:6px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:12px}
+.col{min-width:0}
+.col+.col{border-left:1px solid var(--hair);padding-left:24px}
+.col section+section{margin-top:14px}
+.column{border:1px solid var(--rule);padding:8px 12px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}.col+.col{border-left:0;padding-left:0;margin-top:14px}}
+</style>
+</head>
+<body>
+<div class="paper">
+<header><h1>朝刊</h1><p class="date">令和8年12月19日（土）</p></header>
+
+<section class="vuln">
+<h2><span>脆弱性</span></h2>
+<p class="lead">Barracuda メールGWとPingAMなど3件、悪用が確認されKEVに追加</p>
+<p>CISAのKEV追加は直近2日で3件。いずれも認証や入力検査の欠陥で、境界に置く機器やID基盤が狙われている。</p>
+<div class="item"><h3>Barracuda メールセキュリティGWにOSコマンド注入（CVE-2026-151754）</h3>
+<p>300/400/600/800/900シリーズでファームウェア9.4.0.033より前が対象。CVSS 3.1は9.8、4.0は9.2（Critical）。<span class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-151754">出典: NVD</a></span></p></div>
+<div class="item"><h3>Ping Identity PingAMに入力制限の不備（CVE-2026-133146）</h3>
+<p>PingAM 7.0.0〜8.1.1の各系統が対象。CVSS 3.1は9.8、4.0は9.5（Critical）。<span class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-133146">出典: NVD</a></span></p></div>
+<div class="item"><h3>Drupalコアの認可漏れ（CVE-2026-154269）</h3>
+<p>10.6.24未満、11.4.15未満（11.0系以降）、11.5.1未満、12.0.1未満が対象。CVSS 5.3（Medium）と数値は低めだが悪用は確認済み。<span class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-154269">出典: NVD</a></span></p></div>
+<div class="item"><h3>Mitel、SonicWall SMA 1000、ServiceNowでも悪用や疑いの報告</h3>
+<p>MitelのMiCollab/MiVoiceは8件が悪用中。SonicWall SMA 1000は管理APIの認証回避（CVSS 9.8）で悪用の試みが疑われる。ServiceNow AI Platformはサンドボックス脱出（CVSS 9.3）で、悪用されたと報じられた。<span class="src"><a href="https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html">出典: The Hacker News</a></span></p></div>
+</section>
+
+<div class="cols">
+<div class="col">
+<section>
+<h2><span>技術</span></h2>
+<div class="item"><h3>Claude Code 2.1.349、MCPのイベント購読とAPI文書プラグインを追加</h3>
+<p>MCPからの通知を受け取る機能が任意で使えるようになり、API資料を引ける組み込みプラグインも入った。バックグラウンド処理やサンドボックスも改善。<span class="src"><a href="https://releasebot.io/updates/anthropic">出典: Releasebot</a></span></p></div>
+<div class="item"><h3>Claude Code、ホームやシステム領域の誤削除を事前に止める確認を追加</h3>
+<p>macOS・Linux・WSLで、ホームフォルダやディスク全体への削除コマンドを拒否する。自動承認で止められた操作の許可を尋ねる画面も加わった。<span class="src"><a href="https://releasebot.io/updates/anthropic">出典: Releasebot</a></span></p></div>
+<div class="item"><h3>LiteLLMプロキシに深刻な欠陥5件、APIキー流出の恐れ</h3>
+<p>有効なキーを1つ持つだけで管理者権限を奪え、各社AIのAPIキーやマスターキーも読めるという。自前でAIゲートウェイを立てている人は更新を。<span class="src"><a href="https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html">出典: The Hacker News</a></span></p></div>
+</section>
+</div>
+
+<div class="col">
+<section>
+<h2><span>カルチャー</span></h2>
+<div class="item"><h3>アニメ『ジョジョ』15周年、ジャンプフェスタで第7部の展示</h3>
+<p>特設サイトとティザーPVが公開済みで、企画の中身は未発表。19日開幕のジャンプフェスタ2027では『スティール・ボール・ラン』のブースが出る。<span class="src"><a href="https://dengekionline.com/article/202612/96812">出典: 電撃オンライン</a></span></p></div>
+</section>
+<section>
+<h2><span>よもやま</span></h2>
+<div class="item"><h3>2027年3月13日にダイヤ改正、東海道新幹線は「のぞみ」5本増</h3>
+<p>1時間13本の時間帯も広がる。東北新幹線は東京〜山形が最速2時間10分台に。信越本線に新駅「豊岡だるま」、福岡に「JR貝塚」も開業予定。<span class="src"><a href="https://www.traicy.com/posts/20261211395918/">出典: Traicy</a></span></p></div>
+<div class="item"><h3>冬至は22日午前5時50分、昼がいちばん短い日</h3>
+<p>北半球の冬至は日本時間で22日の早朝に訪れる。この日を境に、昼は少しずつ長くなっていく。<span class="src"><a href="https://starwalk.space/ja/news/E689696D-8A02-CB43-BDB5-C502638D3B3F">出典: Star Walk</a></span></p></div>
+</section>
+<section>
+<h2><span>コラム</span></h2>
+<div class="column"><p>脆弱性の欄は今日も境界機器ばかり。門番ほど狙われるのは、よもやまの欄の「冬至」に似て、いちばん短い日の翌日から、また伸びる。パッチも同じであってほしい。</p></div>
+</section>
+</div>
+</div>
+</div>
+</body>
+</html>

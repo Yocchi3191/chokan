@@ -40,55 +40,51 @@ a{color:var(--link)}
 <body>
 <header style="margin:0;padding:.5em 1em;font-size:.9em;border-bottom:1px solid #ccc"><a href="archive.html">バックナンバー</a></header>
 <div class="paper">
-<header><h1>朝刊</h1><p class="date">令和8年12月18日（金）</p></header>
+<header><h1>朝刊</h1><p class="date">令和8年12月19日（土）</p></header>
 
 <section class="vuln">
 <h2><span>脆弱性</span></h2>
-<p class="lead">Cisco ASA／FTDに最高値CVSS 10.0の欠陥、悪用が確認されKEVに追加</p>
-<p>CISAの悪用済み脆弱性リスト（KEV）に、直近2日で24件前後が追加された。ファイアウォールやメールゲートウェイなど境界機器が目立つ。</p>
-<div class="item"><h3>Cisco ASA／FTD ヒープオーバーフロー（CVE-2026-131524）</h3>
-<p>ASA 9.16.1〜9.24.1系とFTD 7.0.0〜7.7.11、10.0.0が対象。CVSS 10.0（Critical）。VPNを介した遠隔コード実行で、悪用が確認されている。<span class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-131524">出典: NVD</a></span></p></div>
-<div class="item"><h3>FortiWebのパストラバーサル、パッチ後も残る管理者バックドア（CVE-2026-142383）</h3>
-<p>FortiWeb 8.0.2〜8.0.5、7.6.5〜7.6.9、7.4.10〜7.4.13、7.2.12が対象。CVSS 9.8（Critical）。認証なしで管理者として操作でき、修正後も居座る仕掛けが見つかっている。<span class="src"><a href="https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html">出典: The Hacker News</a></span></p></div>
-<div class="item"><h3>Barracuda メールセキュリティGWでroot奪取・ログ消去（CVE-2026-151754）</h3>
-<p>300/400/600/800/900シリーズでファームウェア9.4.0.033より前が対象。CVSS 3.1は9.8、4.0は9.2（Critical）。パッチは公開済み。<span class="src"><a href="https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html">出典: The Hacker News</a></span></p></div>
-<div class="item"><h3>KEV追加のその他</h3>
-<p>Drupalコア、SAP NetWeaver、Veeam Service Provider Console、F5 BIG-IP、Windows、Chromium、Next.jsなども同期間に追加された。<span class="src"><a href="https://github.com/cisagov/kev-data">出典: CISA KEV（ミラー）</a></span></p></div>
+<p class="lead">Barracuda メールGWとPingAMなど3件、悪用が確認されKEVに追加</p>
+<p>CISAのKEV追加は直近2日で3件。いずれも認証や入力検査の欠陥で、境界に置く機器やID基盤が狙われている。</p>
+<div class="item"><h3>Barracuda メールセキュリティGWにOSコマンド注入（CVE-2026-151754）</h3>
+<p>300/400/600/800/900シリーズでファームウェア9.4.0.033より前が対象。CVSS 3.1は9.8、4.0は9.2（Critical）。<span class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-151754">出典: NVD</a></span></p></div>
+<div class="item"><h3>Ping Identity PingAMに入力制限の不備（CVE-2026-133146）</h3>
+<p>PingAM 7.0.0〜8.1.1の各系統が対象。CVSS 3.1は9.8、4.0は9.5（Critical）。<span class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-133146">出典: NVD</a></span></p></div>
+<div class="item"><h3>Drupalコアの認可漏れ（CVE-2026-154269）</h3>
+<p>10.6.24未満、11.4.15未満（11.0系以降）、11.5.1未満、12.0.1未満が対象。CVSS 5.3（Medium）と数値は低めだが悪用は確認済み。<span class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-154269">出典: NVD</a></span></p></div>
+<div class="item"><h3>Mitel、SonicWall SMA 1000、ServiceNowでも悪用や疑いの報告</h3>
+<p>MitelのMiCollab/MiVoiceは8件が悪用中。SonicWall SMA 1000は管理APIの認証回避（CVSS 9.8）で悪用の試みが疑われる。ServiceNow AI Platformはサンドボックス脱出（CVSS 9.3）で、悪用されたと報じられた。<span class="src"><a href="https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html">出典: The Hacker News</a></span></p></div>
 </section>
 
 <div class="cols">
 <div class="col">
 <section>
 <h2><span>技術</span></h2>
-<div class="item"><h3>PHP、全サポート版で15件を修正。うち5件が重大</h3>
-<p>Apacheモジュールに20年以上潜んでいたコマンド実行系の欠陥も含まれる。運用中のPHPは更新を急ぎたい。<span class="src"><a href="https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html">出典: The Hacker News</a></span></p></div>
-<div class="item"><h3>Node.js 26のJSON.parseに重大な欠陥</h3>
-<p>細工したJSONを送るだけで未認証の相手がクラッシュさせ、コード実行まで再現された。26.15.1への更新が案内されている。<span class="src"><a href="https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html">出典: The Hacker News</a></span></p></div>
-<div class="item"><h3>ReplitがオープンソースのコーディングエージェントClineを買収</h3>
-<p>エージェント型開発ツールの再編が続く。Clineのライセンスはオープンソースのままとされる。<span class="src"><a href="https://www.prnewswire.com/news-releases/replit-acquires-cline-to-accelerate-enterprise-ai-software-development-302968607.html">出典: PR Newswire</a></span></p></div>
-<div class="item"><h3>Perplexityがコーディングエージェントを公開</h3>
-<p>手元のPC、リモート機、クラウドを行き来して動き、Macアプリとコマンドラインから使える。途中でモデルも切り替え可能。<span class="src"><a href="https://macdailynews.com/2026/12/17/perplexity-brings-its-engineering-coding-agent-to-the-mac-app-and-command-line/">出典: MacDailyNews</a></span></p></div>
+<div class="item"><h3>Claude Code 2.1.349、MCPのイベント購読とAPI文書プラグインを追加</h3>
+<p>MCPからの通知を受け取る機能が任意で使えるようになり、API資料を引ける組み込みプラグインも入った。バックグラウンド処理やサンドボックスも改善。<span class="src"><a href="https://releasebot.io/updates/anthropic">出典: Releasebot</a></span></p></div>
+<div class="item"><h3>Claude Code、ホームやシステム領域の誤削除を事前に止める確認を追加</h3>
+<p>macOS・Linux・WSLで、ホームフォルダやディスク全体への削除コマンドを拒否する。自動承認で止められた操作の許可を尋ねる画面も加わった。<span class="src"><a href="https://releasebot.io/updates/anthropic">出典: Releasebot</a></span></p></div>
+<div class="item"><h3>LiteLLMプロキシに深刻な欠陥5件、APIキー流出の恐れ</h3>
+<p>有効なキーを1つ持つだけで管理者権限を奪え、各社AIのAPIキーやマスターキーも読めるという。自前でAIゲートウェイを立てている人は更新を。<span class="src"><a href="https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html">出典: The Hacker News</a></span></p></div>
 </section>
 </div>
 
 <div class="col">
 <section>
 <h2><span>カルチャー</span></h2>
-<div class="item"><h3>『バイオハザード』のアニメ『フラグメンツ』が発表</h3>
-<p>The Game Awardsで披露された。制作にはMAPPAやWIT STUDIOなどが関わる見込みと報じられている。<span class="src"><a href="https://news.denfaminicogamer.jp/news/2612113f">出典: 電ファミニコゲーマー</a></span></p></div>
-<div class="item"><h3>SF西部劇のカードデュエル『Sundown』が発表</h3>
-<p>ラッパーのポスト・マローン氏が開発に参加したとされる新作ゲーム。<span class="src"><a href="https://news.denfaminicogamer.jp/news/261212j">出典: 電ファミニコゲーマー</a></span></p></div>
+<div class="item"><h3>アニメ『ジョジョ』15周年、ジャンプフェスタで第7部の展示</h3>
+<p>特設サイトとティザーPVが公開済みで、企画の中身は未発表。19日開幕のジャンプフェスタ2027では『スティール・ボール・ラン』のブースが出る。<span class="src"><a href="https://dengekionline.com/article/202612/96812">出典: 電撃オンライン</a></span></p></div>
 </section>
 <section>
 <h2><span>よもやま</span></h2>
-<div class="item"><h3>ふたご座流星群、月明かりが少なく3年ぶりの好条件だった</h3>
-<p>極大は14日夜。月が早く沈んだため暗い空が保て、条件が良ければ1時間に60個前後が見込まれていた。<span class="src"><a href="https://weathernews.jp/news/202612/060151/">出典: ウェザーニュース</a></span></p></div>
-<div class="item"><h3>真冬でも動き回る虫、ヨモギハムシ</h3>
-<p>多くの昆虫が眠る冬も、この小さな甲虫は活動を続けるという。散歩のときに足元を探したくなる。<span class="src"><a href="https://www.kumanichi.com/articles/919404">出典: 熊本日日新聞</a></span></p></div>
+<div class="item"><h3>2027年3月13日にダイヤ改正、東海道新幹線は「のぞみ」5本増</h3>
+<p>1時間13本の時間帯も広がる。東北新幹線は東京〜山形が最速2時間10分台に。信越本線に新駅「豊岡だるま」、福岡に「JR貝塚」も開業予定。<span class="src"><a href="https://www.traicy.com/posts/20261211395918/">出典: Traicy</a></span></p></div>
+<div class="item"><h3>冬至は22日午前5時50分、昼がいちばん短い日</h3>
+<p>北半球の冬至は日本時間で22日の早朝に訪れる。この日を境に、昼は少しずつ長くなっていく。<span class="src"><a href="https://starwalk.space/ja/news/E689696D-8A02-CB43-BDB5-C502638D3B3F">出典: Star Walk</a></span></p></div>
 </section>
 <section>
 <h2><span>コラム</span></h2>
-<div class="column"><p>脆弱性の欄に並ぶ製品の多くは「守るための機器」だ。鍵屋の家の鍵が壊れていた、という話は昔から笑えない。</p></div>
+<div class="column"><p>脆弱性の欄は今日も境界機器ばかり。門番ほど狙われるのは、よもやまの欄の「冬至」に似て、いちばん短い日の翌日から、また伸びる。パッチも同じであってほしい。</p></div>
 </section>
 </div>
 </div>
