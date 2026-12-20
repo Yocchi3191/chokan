@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>朝刊</title>
+<meta name="claude:search" content="日本語の新聞風ページ。脆弱性、技術、カルチャー、よもやま、コラムの各欄に、出典リンク付きの短い要約が並ぶ。明朝体の紙面で、スマホでは1段になる。朝刊、ニュースダイジェストとも。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f6f4ee;--fg:#1d1b18;--sub:#5b574f;--rule:#2a2722;--soft:#cfc9bb;--link:#7a1f1f;--tag:#1d1b18;--tagfg:#f6f4ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--fg:#e9e6df;--sub:#a9a59b;--rule:#d9d5ca;--soft:#44424a;--link:#e0a08c;--tag:#e9e6df;--tagfg:#17161a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17161a;--fg:#e9e6df;--sub:#a9a59b;--rule:#d9d5ca;--soft:#44424a;--link:#e0a08c;--tag:#e9e6df;--tagfg:#17161a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;line-height:1.7}
+.paper{max-width:60rem;margin:0 auto;padding-block:1rem 2rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mast{text-align:center;border-top:4px double var(--rule);border-bottom:1px solid var(--rule);padding:.4rem 0 .5rem}
+.mast h1{margin:0;font-size:3rem;letter-spacing:.5em;padding-left:.5em;font-weight:900}
+.mast .date{font-size:.95rem;color:var(--sub);letter-spacing:.1em}
+.sec{margin-top:1.2rem}
+.label{display:inline-block;background:var(--tag);color:var(--tagfg);font-weight:700;font-size:.85rem;letter-spacing:.2em;padding:.1rem .7rem}
+h2{margin:.5rem 0 .3rem;font-size:1.9rem;line-height:1.35;font-weight:900;border-bottom:1px solid var(--rule);padding-bottom:.4rem}
+h3{margin:0 0 .15rem;font-size:1.08rem;line-height:1.45;text-wrap:pretty;word-break:auto-phrase}
+p{margin:0 0 .3rem;font-size:.95rem;text-wrap:pretty}
+h3,p{word-break:auto-phrase}
+.item{padding:.6rem 0;border-bottom:1px solid var(--soft)}
+.item:last-child{border-bottom:0}
+.src{font-size:.8rem;color:var(--sub)}
+a{color:var(--link)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem;margin-top:1.2rem;border-top:2px solid var(--rule)}
+.col{min-width:0;padding-top:.2rem}
+.col:first-child{border-right:1px solid var(--rule);padding-right:1.6rem;margin-right:-1.6rem}
+.col .sec{margin-top:.9rem}
+.col>.sec:first-child{margin-top:.6rem}
+.cols>.col+.col{padding-left:0}
+.sec.lead{margin-top:1.2rem}
+@media (max-width:640px){
+.cols{grid-template-columns:1fr}
+.col:first-child{border-right:0;padding-right:0;margin-right:0}
+.mast h1{font-size:2.4rem}
+h2{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+<div class="paper">
+<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月21日（月）</div></header>
+
+<section class="sec lead">
+<span class="label">脆弱性</span>
+<h2>直近2日、CISA KEVへの新規追加なし。直前に悪用確認のAcronis Backup（cPanel／WHM）に注意</h2>
+<div class="item">
+<h3>Acronis Backupプラグインに悪用中の欠陥2件</h3>
+<p>cPanel／WHM向けプラグイン（ビルド1.9.3.1039以前）で、権限昇格につながる欠陥2件（CVE-2026-152070、CVE-2026-152079、いずれもCVSS 8.8）が実際に悪用されている。KEV追加は12月18日で、修正版は1.9.3 HF5以降。（NVD未照会、数値は記事による）</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>Linuxカーネルの重大なTCP欠陥、通常の接続だけで再現</h3>
+<p>Google Project Zeroの研究者が、Multipath TCPを切っていても単一のTCP接続で重大な欠陥を引き起こせると示した。修正パッチは10月から出ているので、サーバー管理者は適用状況の確認を。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>同じ週のKEV追加にMitel MiCollab（8件）、Barracuda ESG、Drupal Core</h3>
+<p>12月17〜18日に、MiCollabのコマンド注入など8件、Barracuda Email Security Gatewayのコマンド注入、Drupal Coreの認可不備が登録された。該当製品の利用者は修正の有無を確認したい。</p>
+<div class="src"><a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">CISA KEV（GitHubミラー）</a></div>
+</div>
+</section>
+
+<div class="cols">
+<div class="col">
+<section class="sec">
+<span class="label">技術</span>
+<div class="item">
+<h3>Anthropic、次期Opusで事前学習の研究支援を遮断へ</h3>
+<p>共同創業者が、次のOpusは事前学習に関する研究への協力を拒むと表明した。安全のためか競合の牽制かと、賛否が割れている。</p>
+<div class="src"><a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/">TechCrunch</a></div>
+</div>
+<div class="item">
+<h3>Ollamaでローカルモデルを動かし、Claude Codeから使う手順が定着</h3>
+<p>OllamaがAnthropic互換のAPIに対応し、「ollama launch」で手元のモデルにエージェント型コーディングを任せやすくなった。新しいv0.23ではClaude Desktopとの連携も報じられているが、公式の確認は取れていない。</p>
+<div class="src"><a href="https://buttondown.com/loreai/archive/ollama-v023-bridges-local-inference-to-claude/">Lore AI</a></div>
+</div>
+<div class="item">
+<h3>Gemma 4で作る「安く回せる」ローカルのコーディングエージェント</h3>
+<p>解説記事は、Gemma 4とOllamaの組み合わせで、費用を抑えつつ実用的なエージェントを手元に置く構成を紹介している。長い文脈（32K以上）の確保が前提とされる。</p>
+<div class="src"><a href="https://kdnuggets.com/local-agentic-programming-on-the-cheap-claude-code-ollama-gemma4">KDnuggets</a></div>
+</div>
+</section>
+</div>
+
+<div class="col">
+<section class="sec">
+<span class="label">カルチャー</span>
+<div class="item">
+<h3>サイバーパンク2077の新作アニメ、2027年にNetflixで配信</h3>
+<p>全8話の一話完結型で、ナイトシティの別々の物語を描くという。</p>
+<div class="src"><a href="https://gigazine.net/news/20261210-headline/">GIGAZINE</a></div>
+</div>
+<div class="item">
+<h3>ローグライトアクション「Windblown」、1.0版は2027年3月4日</h3>
+<p>最終ボスと最終バイオームが見える新トレーラーが公開された。Steam向けの正式版となる。</p>
+<div class="src"><a href="https://gigazine.net/news/20261210-headline/">GIGAZINE</a></div>
+</div>
+</section>
+
+<section class="sec">
+<span class="label">よもやま</span>
+<div class="item">
+<h3>冬至は22日、24日には満月</h3>
+<p>1年で夜がいちばん長い日がやって来る。今月は24日10時28分に満月を迎え、スーパームーンとして紹介されている。</p>
+<div class="src"><a href="https://xn--29sob207cg49a.com/calendar/astronomy-2026-december-calendar/">天文カレンダー</a></div>
+</div>
+<div class="item">
+<h3>有馬記念は27日、中山芝2500m</h3>
+<p>出走馬の確定は例年レース週で、枠順は直前に抽選で決まる。年末の大一番は、アニメとのコラボ企画も話題になっている。</p>
+<div class="src"><a href="https://jra.jp/keiba/g1/jc/syutsuba.html">JRA</a></div>
+</div>
+</section>
+
+<section class="sec">
+<span class="label">コラム</span>
+<div class="item">
+<h3>冬至は日没が最も早い日ではない</h3>
+<p>昼がいちばん短いのは冬至だが、東京で日没が最も早いのは11月末から12月初めごろ。日の出が遅れ続けるぶん、冬至には夕方の明るさの底を過ぎている。</p>
+</div>
+</section>
+</div>
+</div>
+</div>
+</body>
+</html>
