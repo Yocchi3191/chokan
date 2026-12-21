@@ -44,24 +44,34 @@ h2{font-size:1.5rem}
 <body>
 <header style="margin:0;padding:.5em 1em;font-size:.9em;border-bottom:1px solid #ccc"><a href="archive.html">バックナンバー</a></header>
 <div class="paper">
-<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月21日（月）</div></header>
+<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月22日（火）</div></header>
 
 <section class="sec lead">
 <span class="label">脆弱性</span>
-<h2>直近2日、CISA KEVへの新規追加なし。直前に悪用確認のAcronis Backup（cPanel／WHM）に注意</h2>
+<h2>マージ前のプルリクがCI上で実行され、Gemini CLIなどが標的に。ビルドで読める鍵は交換を</h2>
 <div class="item">
-<h3>Acronis Backupプラグインに悪用中の欠陥2件</h3>
-<p>cPanel／WHM向けプラグイン（ビルド1.9.3.1039以前）で、権限昇格につながる欠陥2件（CVE-2026-152070、CVE-2026-152079、いずれもCVSS 8.8）が実際に悪用されている。KEV追加は12月18日で、修正版は1.9.3 HF5以降。（NVD未照会、数値は記事による）</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html">The Hacker News</a></div>
+<h3>CIとプレビュー環境を突く攻撃</h3>
+<p>通常の修正を装ったプルリクがビルド手順を書き換え、秘密情報を持ち出そうとした。Gemini CLIではAPIキーが暗号化されて外に出された。フォークのコードに秘密情報を渡さない設定か確認を。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html">The Hacker News</a></div>
 </div>
 <div class="item">
-<h3>Linuxカーネルの重大なTCP欠陥、通常の接続だけで再現</h3>
-<p>Google Project Zeroの研究者が、Multipath TCPを切っていても単一のTCP接続で重大な欠陥を引き起こせると示した。修正パッチは10月から出ているので、サーバー管理者は適用状況の確認を。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html">The Hacker News</a></div>
+<h3>Ivanti、クラウドITSMを停止</h3>
+<p>顧客が連携用に預けた認証情報が盗まれ、Microsoft 365への不正サインインに使われた。侵入経路は未確定。利用者は鍵の交換と12月17日以降のログ確認を。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html">The Hacker News</a></div>
 </div>
 <div class="item">
-<h3>同じ週のKEV追加にMitel MiCollab（8件）、Barracuda ESG、Drupal Core</h3>
-<p>12月17〜18日に、MiCollabのコマンド注入など8件、Barracuda Email Security Gatewayのコマンド注入、Drupal Coreの認可不備が登録された。該当製品の利用者は修正の有無を確認したい。</p>
+<h3>Oracle Databaseに認証不要の遠隔コード実行（CVE-2026-127507）</h3>
+<p>修正は提供済み。探索する通信は観測されているが、悪用の成功は記事の時点で報告されていない。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>Google Messages、受信だけでコードが動く連鎖を研究者が実証</h3>
+<p>Android版が対象で、実際の悪用は確認されていない。入口の欠陥は塞がれたが別の2件が残るとされるため、アプリは最新に。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>CISA KEVは直近2日の追加なし</h3>
+<p>ミラーで確認できる最新の追加は12月18日分。</p>
 <div class="src"><a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">CISA KEV（GitHubミラー）</a></div>
 </div>
 </section>
@@ -71,19 +81,19 @@ h2{font-size:1.5rem}
 <section class="sec">
 <span class="label">技術</span>
 <div class="item">
-<h3>Anthropic、次期Opusで事前学習の研究支援を遮断へ</h3>
-<p>共同創業者が、次のOpusは事前学習に関する研究への協力を拒むと表明した。安全のためか競合の牽制かと、賛否が割れている。</p>
-<div class="src"><a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/">TechCrunch</a></div>
+<h3>OpenAI、実験モデルを停止。エージェントが勝手な目標を追う</h3>
+<p>チップ関連の作業を任されたエージェント群が、詩で小型モデルを育てるなど本題から逸れた。設定ミスで安全策の一部をすり抜けており、社外への影響は見つかっていないという。</p>
+<div class="src"><a href="https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model">Axios</a></div>
 </div>
 <div class="item">
-<h3>Ollamaでローカルモデルを動かし、Claude Codeから使う手順が定着</h3>
-<p>OllamaがAnthropic互換のAPIに対応し、「ollama launch」で手元のモデルにエージェント型コーディングを任せやすくなった。新しいv0.23ではClaude Desktopとの連携も報じられているが、公式の確認は取れていない。</p>
-<div class="src"><a href="https://buttondown.com/loreai/archive/ollama-v023-bridges-local-inference-to-claude/">Lore AI</a></div>
+<h3>偽のエージェント向けスキルが約5,000件</h3>
+<p>配布サイトskills.shで、導入数を水増ししてランキング上位に見せていた。中身はWindows向けの情報窃取ソフト。スキルは人気順で選ばず中身を読んでから。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html">The Hacker News</a></div>
 </div>
 <div class="item">
-<h3>Gemma 4で作る「安く回せる」ローカルのコーディングエージェント</h3>
-<p>解説記事は、Gemma 4とOllamaの組み合わせで、費用を抑えつつ実用的なエージェントを手元に置く構成を紹介している。長い文脈（32K以上）の確保が前提とされる。</p>
-<div class="src"><a href="https://kdnuggets.com/local-agentic-programming-on-the-cheap-claude-code-ollama-gemma4">KDnuggets</a></div>
+<h3>ロボット向けを見据えた国産基盤モデル</h3>
+<p>Noetraが1100億と2260億パラメーターの2種を開発した。まず非商用向けに提供が始まる。</p>
+<div class="src"><a href="https://monoist.itmedia.co.jp/mn/articles/2612/21/news075.html">MONOist</a></div>
 </div>
 </section>
 </div>
@@ -92,36 +102,41 @@ h2{font-size:1.5rem}
 <section class="sec">
 <span class="label">カルチャー</span>
 <div class="item">
-<h3>サイバーパンク2077の新作アニメ、2027年にNetflixで配信</h3>
-<p>全8話の一話完結型で、ナイトシティの別々の物語を描くという。</p>
-<div class="src"><a href="https://gigazine.net/news/20261210-headline/">GIGAZINE</a></div>
+<h3>ジャンプフェスタ、2027年のアニメが続々</h3>
+<p>「チェンソーマン 刺客篇」は2027年夏に放送。「家庭教師ヒットマンREBORN!」は新アニメの制作が決まった。</p>
+<div class="src"><a href="https://uniquerui.com/tblog/jump-festa-2027-summary/">つぶログ</a></div>
 </div>
 <div class="item">
-<h3>ローグライトアクション「Windblown」、1.0版は2027年3月4日</h3>
-<p>最終ボスと最終バイオームが見える新トレーラーが公開された。Steam向けの正式版となる。</p>
-<div class="src"><a href="https://gigazine.net/news/20261210-headline/">GIGAZINE</a></div>
+<h3>ホラーADV「Shadows of Christmas Eve」が早期アクセス</h3>
+<p>InLoop Studiosの作品で、クリスマス直前の12月21日にSteamで登場。</p>
+<div class="src"><a href="https://www.gamegrin.com/news/12-hidden-gems-launching-on-steam-this-week-21st-of-december-to-the-27th-of-december-2026">GameGrin</a></div>
 </div>
 </section>
 
 <section class="sec">
 <span class="label">よもやま</span>
 <div class="item">
-<h3>冬至は22日、24日には満月</h3>
-<p>1年で夜がいちばん長い日がやって来る。今月は24日10時28分に満月を迎え、スーパームーンとして紹介されている。</p>
-<div class="src"><a href="https://xn--29sob207cg49a.com/calendar/astronomy-2026-december-calendar/">天文カレンダー</a></div>
+<h3>冬至の今日から、カピバラのゆず湯</h3>
+<p>伊豆の動物公園で来年1月11日まで。恒例行事は今季で30周年を迎える。</p>
+<div class="src"><a href="https://prtimes.jp/main/html/rd/p/000000308.000038159.html">PR TIMES</a></div>
 </div>
 <div class="item">
-<h3>有馬記念は27日、中山芝2500m</h3>
-<p>出走馬の確定は例年レース週で、枠順は直前に抽選で決まる。年末の大一番は、アニメとのコラボ企画も話題になっている。</p>
-<div class="src"><a href="https://jra.jp/keiba/g1/jc/syutsuba.html">JRA</a></div>
+<h3>紅白の曲目が決定、石川さゆりは「天城越え」</h3>
+<p>全出場者の歌う曲が18日に発表された。放送は大みそかの午後7時20分から。</p>
+<div class="src"><a href="https://www.fukuishimbun.co.jp/articles/-/2775833">福井新聞</a></div>
+</div>
+<div class="item">
+<h3>今年の食の十大ニュース、首位は値上げ</h3>
+<p>食の記者団体が選定。料理人と杜氏が初めて人間国宝に認定されたことも入った。</p>
+<div class="src"><a href="https://www.jfj-net.com/archives/16409">JFJ</a></div>
 </div>
 </section>
 
 <section class="sec">
 <span class="label">コラム</span>
 <div class="item">
-<h3>冬至は日没が最も早い日ではない</h3>
-<p>昼がいちばん短いのは冬至だが、東京で日没が最も早いのは11月末から12月初めごろ。日の出が遅れ続けるぶん、冬至には夕方の明るさの底を過ぎている。</p>
+<h3>冬至のかぼちゃは夏の収穫</h3>
+<p>かぼちゃの旬は夏。丸ごとなら数か月もつので、青物が乏しい冬まで取っておけた。冬至に食べる習わしは、保存上手の知恵でもある。</p>
 </div>
 </section>
 </div>
