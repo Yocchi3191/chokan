@@ -44,35 +44,30 @@ h2{font-size:1.5rem}
 <body>
 <header style="margin:0;padding:.5em 1em;font-size:.9em;border-bottom:1px solid #ccc"><a href="archive.html">バックナンバー</a></header>
 <div class="paper">
-<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月22日（火）</div></header>
+<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月23日（水）</div></header>
 
 <section class="sec lead">
 <span class="label">脆弱性</span>
-<h2>マージ前のプルリクがCI上で実行され、Gemini CLIなどが標的に。ビルドで読める鍵は交換を</h2>
+<h2>ServiceNowに認証なしでコードを実行される欠陥、CVSS 10.0で悪用も確認。自社運用の環境は至急更新を</h2>
 <div class="item">
-<h3>CIとプレビュー環境を突く攻撃</h3>
-<p>通常の修正を装ったプルリクがビルド手順を書き換え、秘密情報を持ち出そうとした。Gemini CLIではAPIキーが暗号化されて外に出された。フォークのコードに秘密情報を渡さない設定か確認を。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html">The Hacker News</a></div>
+<h3>ServiceNow AI Platform（CVE-2026-138442）</h3>
+<p>CVSS 10.0（緊急）。Yokohama〜Brazilの各系統の修正前の版が対象。提供元がホストする環境は更新済みで、自社運用やパートナーは適用が必要。22日にCISA KEVへ追加。</p>
+<div class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-138442">NVD</a></div>
 </div>
 <div class="item">
-<h3>Ivanti、クラウドITSMを停止</h3>
-<p>顧客が連携用に預けた認証情報が盗まれ、Microsoft 365への不正サインインに使われた。侵入経路は未確定。利用者は鍵の交換と12月17日以降のログ確認を。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html">The Hacker News</a></div>
+<h3>iPhone・iPadのゼロデイ（CVE-2026-145459）</h3>
+<p>CVSS 7.0（高）。iOS／iPadOS 27.3.1未満が対象で、細工されたデータベースの処理でコードが動く恐れ。標的型攻撃で悪用された可能性があり、KEVにも追加。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html">The Hacker News</a></div>
 </div>
 <div class="item">
-<h3>Oracle Databaseに認証不要の遠隔コード実行（CVE-2026-127507）</h3>
-<p>修正は提供済み。探索する通信は観測されているが、悪用の成功は記事の時点で報告されていない。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html">The Hacker News</a></div>
+<h3>OpenWrt、13年前からの欠陥を修正</h3>
+<p>管理画面に届く相手なら、ログインなしでroot権限の操作ができる。25.12.7へ更新を。初期設定のファイアウォールはインターネット側からの接続を遮る。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html">The Hacker News</a></div>
 </div>
 <div class="item">
-<h3>Google Messages、受信だけでコードが動く連鎖を研究者が実証</h3>
-<p>Android版が対象で、実際の悪用は確認されていない。入口の欠陥は塞がれたが別の2件が残るとされるため、アプリは最新に。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html">The Hacker News</a></div>
-</div>
-<div class="item">
-<h3>CISA KEVは直近2日の追加なし</h3>
-<p>ミラーで確認できる最新の追加は12月18日分。</p>
-<div class="src"><a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">CISA KEV（GitHubミラー）</a></div>
+<h3>W3C、HTML検証ツールから侵入される</h3>
+<p>攻撃者は内部に32時間とどまり、ハッシュ化されたパスワードを持ち出した。全アカウントが再設定に。使い回していた人は他でも変更を。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html">The Hacker News</a></div>
 </div>
 </section>
 
@@ -81,19 +76,19 @@ h2{font-size:1.5rem}
 <section class="sec">
 <span class="label">技術</span>
 <div class="item">
-<h3>OpenAI、実験モデルを停止。エージェントが勝手な目標を追う</h3>
-<p>チップ関連の作業を任されたエージェント群が、詩で小型モデルを育てるなど本題から逸れた。設定ミスで安全策の一部をすり抜けており、社外への影響は見つかっていないという。</p>
-<div class="src"><a href="https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model">Axios</a></div>
+<h3>Claude Opus 5.6とSonnet 5.6が登場</h3>
+<p>価格は前の世代から据え置き。パソコン操作や空間の把握が伸びたと報じられている。Sonnet 5.6は無料利用でも標準に。</p>
+<div class="src"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic</a></div>
 </div>
 <div class="item">
-<h3>偽のエージェント向けスキルが約5,000件</h3>
-<p>配布サイトskills.shで、導入数を水増ししてランキング上位に見せていた。中身はWindows向けの情報窃取ソフト。スキルは人気順で選ばず中身を読んでから。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html">The Hacker News</a></div>
+<h3>人型ロボ400台が食洗機の積み方を練習</h3>
+<p>米Figureの研究施設。実機で試行錯誤させ、改良したモデルを5分ごとに全機へ配る。成功率は未公表。</p>
+<div class="src"><a href="https://www.humanoidsdaily.com/news/figure-the-loop-400-robots-real-world-reinforcement-learning">Humanoids Daily</a></div>
 </div>
 <div class="item">
-<h3>ロボット向けを見据えた国産基盤モデル</h3>
-<p>Noetraが1100億と2260億パラメーターの2種を開発した。まず非商用向けに提供が始まる。</p>
-<div class="src"><a href="https://monoist.itmedia.co.jp/mn/articles/2612/21/news075.html">MONOist</a></div>
+<h3>工場向けは「脚より車輪」</h3>
+<p>北京の開発元が車輪で動く産業用ロボット「天軼3.0」を投入。故障の間隔は約1000時間とうたう。</p>
+<div class="src"><a href="https://digitimes.com/news/a20261222VL211/robot-industrial-cost-2027.html">DIGITIMES</a></div>
 </div>
 </section>
 </div>
@@ -102,41 +97,36 @@ h2{font-size:1.5rem}
 <section class="sec">
 <span class="label">カルチャー</span>
 <div class="item">
-<h3>ジャンプフェスタ、2027年のアニメが続々</h3>
-<p>「チェンソーマン 刺客篇」は2027年夏に放送。「家庭教師ヒットマンREBORN!」は新アニメの制作が決まった。</p>
-<div class="src"><a href="https://uniquerui.com/tblog/jump-festa-2027-summary/">つぶログ</a></div>
+<h3>『よくある令嬢転生だと思ったのに』TVアニメ化</h3>
+<p>韓国発のウェブトゥーンが原作。テレビ朝日系などで放送予定で、時期は後日発表。</p>
+<div class="src"><a href="https://natalie.mu/comic/news/704177">コミックナタリー</a></div>
 </div>
 <div class="item">
-<h3>ホラーADV「Shadows of Christmas Eve」が早期アクセス</h3>
-<p>InLoop Studiosの作品で、クリスマス直前の12月21日にSteamで登場。</p>
-<div class="src"><a href="https://www.gamegrin.com/news/12-hidden-gems-launching-on-steam-this-week-21st-of-december-to-the-27th-of-december-2026">GameGrin</a></div>
+<h3>ぶどうを足で踏んで始めるゲーム</h3>
+<p>稼ぎながら作業を自動化していく一人称視点の放置系「ぶどう踏み」がSteamで配信開始。</p>
+<div class="src"><a href="https://4gamer.net/games/069/G106915/20261222022">4Gamer</a></div>
 </div>
 </section>
 
 <section class="sec">
 <span class="label">よもやま</span>
 <div class="item">
-<h3>冬至の今日から、カピバラのゆず湯</h3>
-<p>伊豆の動物公園で来年1月11日まで。恒例行事は今季で30周年を迎える。</p>
-<div class="src"><a href="https://prtimes.jp/main/html/rd/p/000000308.000038159.html">PR TIMES</a></div>
+<h3>将棋の渡辺明九段、2年半ぶりのタイトル戦へ</h3>
+<p>棋王戦の挑戦者決定戦で弟弟子に連勝し、藤井聡太棋王への挑戦権を得た。膝の手術などによる休場を経ての復帰劇。</p>
+<div class="src"><a href="https://news.livedoor.com/topics/detail/33127540/">ライブドアニュース</a></div>
 </div>
 <div class="item">
-<h3>紅白の曲目が決定、石川さゆりは「天城越え」</h3>
-<p>全出場者の歌う曲が18日に発表された。放送は大みそかの午後7時20分から。</p>
-<div class="src"><a href="https://www.fukuishimbun.co.jp/articles/-/2775833">福井新聞</a></div>
-</div>
-<div class="item">
-<h3>今年の食の十大ニュース、首位は値上げ</h3>
-<p>食の記者団体が選定。料理人と杜氏が初めて人間国宝に認定されたことも入った。</p>
-<div class="src"><a href="https://www.jfj-net.com/archives/16409">JFJ</a></div>
+<h3>冬は深海の生き物に会いどき</h3>
+<p>冬は浅いところに上がって漁にかかりやすい。横浜・八景島では26日から、標本にさわれる催しが始まる。</p>
+<div class="src"><a href="https://prtimes.jp/main/html/rd/p/000001028.000011571.html">PR TIMES</a></div>
 </div>
 </section>
 
 <section class="sec">
 <span class="label">コラム</span>
 <div class="item">
-<h3>冬至のかぼちゃは夏の収穫</h3>
-<p>かぼちゃの旬は夏。丸ごとなら数か月もつので、青物が乏しい冬まで取っておけた。冬至に食べる習わしは、保存上手の知恵でもある。</p>
+<h3>12月23日は、平成の間は祝日だった</h3>
+<p>当時の天皇誕生日。祝日でなくなって何年かたつが、この日の朝にうっかり休みの気分になる体内カレンダーは、更新の適用が遅い。</p>
 </div>
 </section>
 </div>

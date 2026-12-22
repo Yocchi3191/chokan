@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>朝刊</title>
+<meta name="claude:search" content="日本語の新聞風ページ。脆弱性、技術、カルチャー、よもやま、コラムの各欄に、出典リンク付きの短い要約が並ぶ。明朝体の紙面で、スマホでは1段になる。朝刊、ニュースダイジェストとも。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f6f4ee;--fg:#1d1b18;--sub:#5b574f;--rule:#2a2722;--soft:#cfc9bb;--link:#7a1f1f;--tag:#1d1b18;--tagfg:#f6f4ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--fg:#e9e6df;--sub:#a9a59b;--rule:#d9d5ca;--soft:#44424a;--link:#e0a08c;--tag:#e9e6df;--tagfg:#17161a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17161a;--fg:#e9e6df;--sub:#a9a59b;--rule:#d9d5ca;--soft:#44424a;--link:#e0a08c;--tag:#e9e6df;--tagfg:#17161a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;line-height:1.7}
+.paper{max-width:60rem;margin:0 auto;padding-block:1rem 2rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mast{text-align:center;border-top:4px double var(--rule);border-bottom:1px solid var(--rule);padding:.4rem 0 .5rem}
+.mast h1{margin:0;font-size:3rem;letter-spacing:.5em;padding-left:.5em;font-weight:900}
+.mast .date{font-size:.95rem;color:var(--sub);letter-spacing:.1em}
+.sec{margin-top:1.2rem}
+.label{display:inline-block;background:var(--tag);color:var(--tagfg);font-weight:700;font-size:.85rem;letter-spacing:.2em;padding:.1rem .7rem}
+h2{margin:.5rem 0 .3rem;font-size:1.9rem;line-height:1.35;font-weight:900;border-bottom:1px solid var(--rule);padding-bottom:.4rem}
+h3{margin:0 0 .15rem;font-size:1.08rem;line-height:1.45;text-wrap:pretty;word-break:auto-phrase}
+p{margin:0 0 .3rem;font-size:.95rem;text-wrap:pretty}
+h3,p{word-break:auto-phrase}
+.item{padding:.6rem 0;border-bottom:1px solid var(--soft)}
+.item:last-child{border-bottom:0}
+.src{font-size:.8rem;color:var(--sub)}
+a{color:var(--link)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem;margin-top:1.2rem;border-top:2px solid var(--rule)}
+.col{min-width:0;padding-top:.2rem}
+.col:first-child{border-right:1px solid var(--rule);padding-right:1.6rem;margin-right:-1.6rem}
+.col .sec{margin-top:.9rem}
+.col>.sec:first-child{margin-top:.6rem}
+.cols>.col+.col{padding-left:0}
+.sec.lead{margin-top:1.2rem}
+@media (max-width:640px){
+.cols{grid-template-columns:1fr}
+.col:first-child{border-right:0;padding-right:0;margin-right:0}
+.mast h1{font-size:2.4rem}
+h2{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+<div class="paper">
+<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月23日（水）</div></header>
+
+<section class="sec lead">
+<span class="label">脆弱性</span>
+<h2>ServiceNowに認証なしでコードを実行される欠陥、CVSS 10.0で悪用も確認。自社運用の環境は至急更新を</h2>
+<div class="item">
+<h3>ServiceNow AI Platform（CVE-2026-138442）</h3>
+<p>CVSS 10.0（緊急）。Yokohama〜Brazilの各系統の修正前の版が対象。提供元がホストする環境は更新済みで、自社運用やパートナーは適用が必要。22日にCISA KEVへ追加。</p>
+<div class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-138442">NVD</a></div>
+</div>
+<div class="item">
+<h3>iPhone・iPadのゼロデイ（CVE-2026-145459）</h3>
+<p>CVSS 7.0（高）。iOS／iPadOS 27.3.1未満が対象で、細工されたデータベースの処理でコードが動く恐れ。標的型攻撃で悪用された可能性があり、KEVにも追加。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>OpenWrt、13年前からの欠陥を修正</h3>
+<p>管理画面に届く相手なら、ログインなしでroot権限の操作ができる。25.12.7へ更新を。初期設定のファイアウォールはインターネット側からの接続を遮る。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>W3C、HTML検証ツールから侵入される</h3>
+<p>攻撃者は内部に32時間とどまり、ハッシュ化されたパスワードを持ち出した。全アカウントが再設定に。使い回していた人は他でも変更を。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html">The Hacker News</a></div>
+</div>
+</section>
+
+<div class="cols">
+<div class="col">
+<section class="sec">
+<span class="label">技術</span>
+<div class="item">
+<h3>Claude Opus 5.6とSonnet 5.6が登場</h3>
+<p>価格は前の世代から据え置き。パソコン操作や空間の把握が伸びたと報じられている。Sonnet 5.6は無料利用でも標準に。</p>
+<div class="src"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic</a></div>
+</div>
+<div class="item">
+<h3>人型ロボ400台が食洗機の積み方を練習</h3>
+<p>米Figureの研究施設。実機で試行錯誤させ、改良したモデルを5分ごとに全機へ配る。成功率は未公表。</p>
+<div class="src"><a href="https://www.humanoidsdaily.com/news/figure-the-loop-400-robots-real-world-reinforcement-learning">Humanoids Daily</a></div>
+</div>
+<div class="item">
+<h3>工場向けは「脚より車輪」</h3>
+<p>北京の開発元が車輪で動く産業用ロボット「天軼3.0」を投入。故障の間隔は約1000時間とうたう。</p>
+<div class="src"><a href="https://digitimes.com/news/a20261222VL211/robot-industrial-cost-2027.html">DIGITIMES</a></div>
+</div>
+</section>
+</div>
+
+<div class="col">
+<section class="sec">
+<span class="label">カルチャー</span>
+<div class="item">
+<h3>『よくある令嬢転生だと思ったのに』TVアニメ化</h3>
+<p>韓国発のウェブトゥーンが原作。テレビ朝日系などで放送予定で、時期は後日発表。</p>
+<div class="src"><a href="https://natalie.mu/comic/news/704177">コミックナタリー</a></div>
+</div>
+<div class="item">
+<h3>ぶどうを足で踏んで始めるゲーム</h3>
+<p>稼ぎながら作業を自動化していく一人称視点の放置系「ぶどう踏み」がSteamで配信開始。</p>
+<div class="src"><a href="https://4gamer.net/games/069/G106915/20261222022">4Gamer</a></div>
+</div>
+</section>
+
+<section class="sec">
+<span class="label">よもやま</span>
+<div class="item">
+<h3>将棋の渡辺明九段、2年半ぶりのタイトル戦へ</h3>
+<p>棋王戦の挑戦者決定戦で弟弟子に連勝し、藤井聡太棋王への挑戦権を得た。膝の手術などによる休場を経ての復帰劇。</p>
+<div class="src"><a href="https://news.livedoor.com/topics/detail/33127540/">ライブドアニュース</a></div>
+</div>
+<div class="item">
+<h3>冬は深海の生き物に会いどき</h3>
+<p>冬は浅いところに上がって漁にかかりやすい。横浜・八景島では26日から、標本にさわれる催しが始まる。</p>
+<div class="src"><a href="https://prtimes.jp/main/html/rd/p/000001028.000011571.html">PR TIMES</a></div>
+</div>
+</section>
+
+<section class="sec">
+<span class="label">コラム</span>
+<div class="item">
+<h3>12月23日は、平成の間は祝日だった</h3>
+<p>当時の天皇誕生日。祝日でなくなって何年かたつが、この日の朝にうっかり休みの気分になる体内カレンダーは、更新の適用が遅い。</p>
+</div>
+</section>
+</div>
+</div>
+</div>
+</body>
+</html>
