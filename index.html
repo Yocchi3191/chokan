@@ -44,30 +44,40 @@ h2{font-size:1.5rem}
 <body>
 <header style="margin:0;padding:.5em 1em;font-size:.9em;border-bottom:1px solid #ccc"><a href="archive.html">バックナンバー</a></header>
 <div class="paper">
-<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月23日（水）</div></header>
+<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月24日（木）</div></header>
 
 <section class="sec lead">
 <span class="label">脆弱性</span>
-<h2>ServiceNowに認証なしでコードを実行される欠陥、CVSS 10.0で悪用も確認。自社運用の環境は至急更新を</h2>
+<h2>Movable Typeに認証なしでOSコマンドを実行される欠陥、悪用を確認。CMSを自前で動かすサイトは至急更新を</h2>
 <div class="item">
-<h3>ServiceNow AI Platform（CVE-2026-138442）</h3>
-<p>CVSS 10.0（緊急）。Yokohama〜Brazilの各系統の修正前の版が対象。提供元がホストする環境は更新済みで、自社運用やパートナーは適用が必要。22日にCISA KEVへ追加。</p>
+<h3>Movable Type（CVE-2026-125615）</h3>
+<p>CVSS 9.8（緊急）。認証なしでOSコマンドを実行される。同時にKEV入りしたCVE-2026-144980（情報漏えい、CVSS v4 8.7）も含めると、8.8.9／9.0.13／9.3.3への更新で対処できる。派生のPowerCMSにも影響。</p>
+<div class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-125615">NVD</a></div>
+</div>
+<div class="item">
+<h3>Quantum CatDV（CVE-2026-156441／156442）</h3>
+<p>10.8.1未満が対象。認証なしで管理者を作れる欠陥（CVSS 9.1・緊急）と、SQLインジェクション（8.1・高）。ともに悪用を確認。</p>
+<div class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-156441">NVD</a></div>
+</div>
+<div class="item">
+<h3>ServiceNowとiPhoneの悪用中の欠陥も更新を</h3>
+<p>22日KEV追加。ServiceNow AI Platform（CVE-2026-138442、CVSS 10.0）と、iOS／iPadOS 27.3.1未満（CVE-2026-145459、CVSS 7.0）。</p>
 <div class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-138442">NVD</a></div>
 </div>
 <div class="item">
-<h3>iPhone・iPadのゼロデイ（CVE-2026-145459）</h3>
-<p>CVSS 7.0（高）。iOS／iPadOS 27.3.1未満が対象で、細工されたデータベースの処理でコードが動く恐れ。標的型攻撃で悪用された可能性があり、KEVにも追加。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html">The Hacker News</a></div>
+<h3>MongoDB Ops Manager、管理者パスワードを奪われる恐れ</h3>
+<p>CVE-2026-155101（CVSS 9.8）。自己登録が有効な初期設定だと、認証なしで他人のパスワードを変えられる。報道時点で修正版は示されず、招待制への切り替えで露出を減らせる。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html">The Hacker News</a></div>
 </div>
 <div class="item">
-<h3>OpenWrt、13年前からの欠陥を修正</h3>
-<p>管理画面に届く相手なら、ログインなしでroot権限の操作ができる。25.12.7へ更新を。初期設定のファイアウォールはインターネット側からの接続を遮る。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html">The Hacker News</a></div>
+<h3>Grafana、閲覧権限でコード実行の恐れ</h3>
+<p>CVE-2026-142621（CVSS 9.2）。匿名の閲覧者も届く。修正版へ更新するか、SQL Expressions機能を無効に。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/grafana-patches-critical-sql.html">The Hacker News</a></div>
 </div>
 <div class="item">
-<h3>W3C、HTML検証ツールから侵入される</h3>
-<p>攻撃者は内部に32時間とどまり、ハッシュ化されたパスワードを持ち出した。全アカウントが再設定に。使い回していた人は他でも変更を。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html">The Hacker News</a></div>
+<h3>DNSリゾルバーに偽の応答を信じ込ませる欠陥</h3>
+<p>BIND、Unbound、PowerDNS Recursor、Knot Resolverが該当。偽の答えがDNSSEC検証済みと扱われる。各修正版への更新を。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html">The Hacker News</a></div>
 </div>
 </section>
 
@@ -76,19 +86,19 @@ h2{font-size:1.5rem}
 <section class="sec">
 <span class="label">技術</span>
 <div class="item">
-<h3>Claude Opus 5.6とSonnet 5.6が登場</h3>
-<p>価格は前の世代から据え置き。パソコン操作や空間の把握が伸びたと報じられている。Sonnet 5.6は無料利用でも標準に。</p>
-<div class="src"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic</a></div>
+<h3>AIが見つけたOSSの欠陥、2万件超が修正済みに</h3>
+<p>Anthropicの無料スキャナーは10月の開始以来2万1337件の修正につながった。修正までの中央値は6.6日。新版は検出数も増えた。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html">The Hacker News</a></div>
 </div>
 <div class="item">
-<h3>人型ロボ400台が食洗機の積み方を練習</h3>
-<p>米Figureの研究施設。実機で試行錯誤させ、改良したモデルを5分ごとに全機へ配る。成功率は未公表。</p>
-<div class="src"><a href="https://www.humanoidsdaily.com/news/figure-the-loop-400-robots-real-world-reinforcement-learning">Humanoids Daily</a></div>
+<h3>エージェントの操作を実行前に見張る番人役</h3>
+<p>Google DeepMindがコマンドなどを実行直前に審査し、通すか止めるかを決める仕組みを公開。Antigravityの自動モードなどに順次導入。</p>
+<div class="src"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/">Google</a></div>
 </div>
 <div class="item">
-<h3>工場向けは「脚より車輪」</h3>
-<p>北京の開発元が車輪で動く産業用ロボット「天軼3.0」を投入。故障の間隔は約1000時間とうたう。</p>
-<div class="src"><a href="https://digitimes.com/news/a20261222VL211/robot-industrial-cost-2027.html">DIGITIMES</a></div>
+<h3>NVIDIA、手元で動く4Bの「ループ型」モデル</h3>
+<p>同じ層を繰り返し通し、大きさを変えずに推論の精度を伸ばす「Dory2.0」を公開。GGUF版もあるが、当面は対応版のllama.cppを自分でビルドする必要がある。</p>
+<div class="src"><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF">Hugging Face</a></div>
 </div>
 </section>
 </div>
@@ -97,36 +107,34 @@ h2{font-size:1.5rem}
 <section class="sec">
 <span class="label">カルチャー</span>
 <div class="item">
-<h3>『よくある令嬢転生だと思ったのに』TVアニメ化</h3>
-<p>韓国発のウェブトゥーンが原作。テレビ朝日系などで放送予定で、時期は後日発表。</p>
-<div class="src"><a href="https://natalie.mu/comic/news/704177">コミックナタリー</a></div>
+<h3>『ふつうの軽音部』2027年7月にTVアニメ化</h3>
+<p>「少年ジャンプ+」連載の高校バンド漫画。制作はA-1 Pictures。</p>
+<div class="src"><a href="https://eiga.com/news/20261222/2/">映画.com</a></div>
 </div>
 <div class="item">
-<h3>ぶどうを足で踏んで始めるゲーム</h3>
-<p>稼ぎながら作業を自動化していく一人称視点の放置系「ぶどう踏み」がSteamで配信開始。</p>
-<div class="src"><a href="https://4gamer.net/games/069/G106915/20261222022">4Gamer</a></div>
+<h3>画面の下でドラゴンと戦う放置ゲーム</h3>
+<p>作業しながら遊べるデスクトップ常駐型の「タスクバー＆ドラゴンズ」が、Steamで早期アクセスを開始。</p>
+<div class="src"><a href="https://s.minkabu.jp/news/4690649">みんかぶ</a></div>
 </div>
 </section>
-
 <section class="sec">
 <span class="label">よもやま</span>
 <div class="item">
-<h3>将棋の渡辺明九段、2年半ぶりのタイトル戦へ</h3>
-<p>棋王戦の挑戦者決定戦で弟弟子に連勝し、藤井聡太棋王への挑戦権を得た。膝の手術などによる休場を経ての復帰劇。</p>
-<div class="src"><a href="https://news.livedoor.com/topics/detail/33127540/">ライブドアニュース</a></div>
+<h3>エジプトで、ラムセス2世の王子と王妃の石棺</h3>
+<p>サッカラの地下から3基の石棺が見つかったと当局が発表。王子カエムワセトと母の名が刻まれていた。王子は古い建造物の修復で知られ、「最古の考古学者」とも呼ばれる。</p>
+<div class="src"><a href="https://english.ahram.org.eg/News/586390.aspx">Ahram Online</a></div>
 </div>
 <div class="item">
-<h3>冬は深海の生き物に会いどき</h3>
-<p>冬は浅いところに上がって漁にかかりやすい。横浜・八景島では26日から、標本にさわれる催しが始まる。</p>
-<div class="src"><a href="https://prtimes.jp/main/html/rd/p/000001028.000011571.html">PR TIMES</a></div>
+<h3>大相撲に「北の富士」が帰ってきた</h3>
+<p>初場所の新番付で、北の若が横綱のしこ名を継いで改名。半世紀余りぶりの復活。初日は1月10日。</p>
+<div class="src"><a href="https://www.daily.co.jp/general/2026/12/21/0021157696.shtml">デイリースポーツ</a></div>
 </div>
 </section>
-
 <section class="sec">
 <span class="label">コラム</span>
 <div class="item">
-<h3>12月23日は、平成の間は祝日だった</h3>
-<p>当時の天皇誕生日。祝日でなくなって何年かたつが、この日の朝にうっかり休みの気分になる体内カレンダーは、更新の適用が遅い。</p>
+<h3>「イブ」は前日という意味ではない</h3>
+<p>クリスマス・イブの「イブ」は、晩を表すeveningの古い形。日没で日付が変わる教会の数え方では、24日の夜はもうクリスマス当日にあたる。つまり今夜のケーキは、フライングではない。</p>
 </div>
 </section>
 </div>
