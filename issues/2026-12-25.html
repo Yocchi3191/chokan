@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>朝刊</title>
+<meta name="claude:search" content="日本語の新聞風ページ。脆弱性、技術、カルチャー、よもやま、コラムの各欄に、出典リンク付きの短い要約が並ぶ。明朝体の紙面で、スマホでは1段になる。朝刊、ニュースダイジェストとも。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f6f4ee;--fg:#1d1b18;--sub:#5b574f;--rule:#2a2722;--soft:#cfc9bb;--link:#7a1f1f;--tag:#1d1b18;--tagfg:#f6f4ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--fg:#e9e6df;--sub:#a9a59b;--rule:#d9d5ca;--soft:#44424a;--link:#e0a08c;--tag:#e9e6df;--tagfg:#17161a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17161a;--fg:#e9e6df;--sub:#a9a59b;--rule:#d9d5ca;--soft:#44424a;--link:#e0a08c;--tag:#e9e6df;--tagfg:#17161a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;line-height:1.7}
+.paper{max-width:60rem;margin:0 auto;padding-block:1rem 2rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mast{text-align:center;border-top:4px double var(--rule);border-bottom:1px solid var(--rule);padding:.4rem 0 .5rem}
+.mast h1{margin:0;font-size:3rem;letter-spacing:.5em;padding-left:.5em;font-weight:900}
+.mast .date{font-size:.95rem;color:var(--sub);letter-spacing:.1em}
+.sec{margin-top:1.2rem}
+.label{display:inline-block;background:var(--tag);color:var(--tagfg);font-weight:700;font-size:.85rem;letter-spacing:.2em;padding:.1rem .7rem}
+h2{margin:.5rem 0 .3rem;font-size:1.9rem;line-height:1.35;font-weight:900;border-bottom:1px solid var(--rule);padding-bottom:.4rem}
+h3{margin:0 0 .15rem;font-size:1.08rem;line-height:1.45;text-wrap:pretty;word-break:auto-phrase}
+p{margin:0 0 .3rem;font-size:.95rem;text-wrap:pretty}
+h3,p{word-break:auto-phrase}
+.item{padding:.6rem 0;border-bottom:1px solid var(--soft)}
+.item:last-child{border-bottom:0}
+.src{font-size:.8rem;color:var(--sub)}
+a{color:var(--link)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem;margin-top:1.2rem;border-top:2px solid var(--rule)}
+.col{min-width:0;padding-top:.2rem}
+.col:first-child{border-right:1px solid var(--rule);padding-right:1.6rem;margin-right:-1.6rem}
+.col .sec{margin-top:.9rem}
+.col>.sec:first-child{margin-top:.6rem}
+.cols>.col+.col{padding-left:0}
+.sec.lead{margin-top:1.2rem}
+@media (max-width:640px){
+.cols{grid-template-columns:1fr}
+.col:first-child{border-right:0;padding-right:0;margin-right:0}
+.mast h1{font-size:2.4rem}
+h2{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+<div class="paper">
+<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月25日（金）</div></header>
+
+<section class="sec lead">
+<span class="label">脆弱性</span>
+<h2>印刷管理ソフトPaperCutに未修正の欠陥、攻撃が進行中。修正版が出る29日朝まで外部公開を止めて</h2>
+<div class="item">
+<h3>PaperCut NG／MF</h3>
+<p>複数のゼロデイを組み合わせた攻撃。修正版26.0.8／25.0.15は日本時間29日8時の予定。不審な管理者や拡張ファイルがないかも確認を。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>Trellix HXに最大深刻度の欠陥、悪用中</h3>
+<p>認証なしでコマンドを実行されるCVE-2026-13403（CVSS 10.0）と、認証回避2件（各9.2）。すぐに修正を適用し、侵害の有無も調べる。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>Movable Type（CVE-2026-125615／144980）</h3>
+<p>認証なしのOSコマンド実行（CVSS 9.8・緊急）と情報漏えい（7.5・高）。23日にKEV入り。8.8.9／9.0.13／9.3.3で両方に対処。</p>
+<div class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-125615">NVD</a></div>
+</div>
+<div class="item">
+<h3>Quantum CatDV（CVE-2026-156441／156442）</h3>
+<p>10.8.1未満が対象。認証なしで管理者を作れる欠陥（CVSS 9.1・緊急）と、SQLインジェクション（8.1・高）。23日にKEV入り。</p>
+<div class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-156441">NVD</a></div>
+</div>
+<div class="item">
+<h3>Windowsのファイル共有に未修正の欠陥</h3>
+<p>CVE-2026-126983（CVSS 7.4）。通信を傍受できる相手がファイルを改ざんできる恐れ。悪用は未確認で、SMB暗号化の必須化が有効。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html">The Hacker News</a></div>
+</div>
+</section>
+
+<div class="cols">
+<div class="col">
+<section class="sec">
+<span class="label">技術</span>
+<div class="item">
+<h3>AI基盤を狙う「試し撃ち」のモデル置き場</h3>
+<p>Hugging Faceで、情報収集コードなどを仕込んだリポジトリが40超見つかった。侵入の成否は不明。出どころの知れないモデルは読み込まないのが無難。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>Linuxカーネル、1日で548件のCVE</h3>
+<p>14年前からのTUNドライバーの欠陥など。条件次第で一般ユーザーがカーネルの中身を読める。自前のサーバーは配布元の更新を確認。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>コーディングエージェントのDevinがiPhoneに</h3>
+<p>CognitionがiPhone・iPad版を公開。外出先のスマホから作業を任せられる。</p>
+<div class="src"><a href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/">TechCrunch</a></div>
+</div>
+</section>
+</div>
+
+<div class="col">
+<section class="sec">
+<span class="label">カルチャー</span>
+<div class="item">
+<h3>『転スラ』4期の後半は2027年7月から</h3>
+<p>第3・4クールのティザービジュアルが公開された。2クール続けて放送する。</p>
+<div class="src"><a href="https://collabo-cafe.com/events/collabo/tensura-4th-season-3rd-cool-teaser-visual-2027">コラボカフェ</a></div>
+</div>
+<div class="item">
+<h3>『ライデンファイターズ』3部作がSteamに</h3>
+<p>往年の縦シューティングをまとめた復刻版。24日発売で、練習モードや連射設定も備える。</p>
+<div class="src"><a href="https://www.gamespress.com/Raiden-Fighters-Remix-Collection-Launches-on-Steam-on-December-24">Games Press</a></div>
+</div>
+</section>
+<section class="sec">
+<span class="label">よもやま</span>
+<div class="item">
+<h3>沖縄本島で新種のヤスデ</h3>
+<p>本島北部で見つかり「ナングスクフトケヤスデ」と命名。同じ属の2種が一つの島にすむことがわかった。</p>
+<div class="src"><a href="https://www.s.u-tokyo.ac.jp/ja/press/11303/">東京大学</a></div>
+</div>
+<div class="item">
+<h3>クリスマスケーキ、飾りを減らして値段を守る</h3>
+<p>物価高のなか、秋田の菓子店では飾り付けを抑えた詰め合わせで価格を据え置く工夫も。</p>
+<div class="src"><a href="https://news.web.nhk/newsweb/na/nd-20261224de96836">NHK</a></div>
+</div>
+</section>
+<section class="sec">
+<span class="label">コラム</span>
+<div class="item">
+<h3>「百足」の足は、100本にならない</h3>
+<p>ムカデの胴で足が生える節の数は、必ず奇数。左右1対ずつなので、ちょうど50対の100本はありえない。ちなみに、よもやまの欄のヤスデは多くの節に2対ずつ生える。</p>
+</div>
+</section>
+</div>
+</div>
+</div>
+</body>
+</html>

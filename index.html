@@ -44,40 +44,35 @@ h2{font-size:1.5rem}
 <body>
 <header style="margin:0;padding:.5em 1em;font-size:.9em;border-bottom:1px solid #ccc"><a href="archive.html">バックナンバー</a></header>
 <div class="paper">
-<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月24日（木）</div></header>
+<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月25日（金）</div></header>
 
 <section class="sec lead">
 <span class="label">脆弱性</span>
-<h2>Movable Typeに認証なしでOSコマンドを実行される欠陥、悪用を確認。CMSを自前で動かすサイトは至急更新を</h2>
+<h2>印刷管理ソフトPaperCutに未修正の欠陥、攻撃が進行中。修正版が出る29日朝まで外部公開を止めて</h2>
 <div class="item">
-<h3>Movable Type（CVE-2026-125615）</h3>
-<p>CVSS 9.8（緊急）。認証なしでOSコマンドを実行される。同時にKEV入りしたCVE-2026-144980（情報漏えい、CVSS v4 8.7）も含めると、8.8.9／9.0.13／9.3.3への更新で対処できる。派生のPowerCMSにも影響。</p>
+<h3>PaperCut NG／MF</h3>
+<p>複数のゼロデイを組み合わせた攻撃。修正版26.0.8／25.0.15は日本時間29日8時の予定。不審な管理者や拡張ファイルがないかも確認を。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>Trellix HXに最大深刻度の欠陥、悪用中</h3>
+<p>認証なしでコマンドを実行されるCVE-2026-13403（CVSS 10.0）と、認証回避2件（各9.2）。すぐに修正を適用し、侵害の有無も調べる。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>Movable Type（CVE-2026-125615／144980）</h3>
+<p>認証なしのOSコマンド実行（CVSS 9.8・緊急）と情報漏えい（7.5・高）。23日にKEV入り。8.8.9／9.0.13／9.3.3で両方に対処。</p>
 <div class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-125615">NVD</a></div>
 </div>
 <div class="item">
 <h3>Quantum CatDV（CVE-2026-156441／156442）</h3>
-<p>10.8.1未満が対象。認証なしで管理者を作れる欠陥（CVSS 9.1・緊急）と、SQLインジェクション（8.1・高）。ともに悪用を確認。</p>
+<p>10.8.1未満が対象。認証なしで管理者を作れる欠陥（CVSS 9.1・緊急）と、SQLインジェクション（8.1・高）。23日にKEV入り。</p>
 <div class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-156441">NVD</a></div>
 </div>
 <div class="item">
-<h3>ServiceNowとiPhoneの悪用中の欠陥も更新を</h3>
-<p>22日KEV追加。ServiceNow AI Platform（CVE-2026-138442、CVSS 10.0）と、iOS／iPadOS 27.3.1未満（CVE-2026-145459、CVSS 7.0）。</p>
-<div class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-138442">NVD</a></div>
-</div>
-<div class="item">
-<h3>MongoDB Ops Manager、管理者パスワードを奪われる恐れ</h3>
-<p>CVE-2026-155101（CVSS 9.8）。自己登録が有効な初期設定だと、認証なしで他人のパスワードを変えられる。報道時点で修正版は示されず、招待制への切り替えで露出を減らせる。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html">The Hacker News</a></div>
-</div>
-<div class="item">
-<h3>Grafana、閲覧権限でコード実行の恐れ</h3>
-<p>CVE-2026-142621（CVSS 9.2）。匿名の閲覧者も届く。修正版へ更新するか、SQL Expressions機能を無効に。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/grafana-patches-critical-sql.html">The Hacker News</a></div>
-</div>
-<div class="item">
-<h3>DNSリゾルバーに偽の応答を信じ込ませる欠陥</h3>
-<p>BIND、Unbound、PowerDNS Recursor、Knot Resolverが該当。偽の答えがDNSSEC検証済みと扱われる。各修正版への更新を。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html">The Hacker News</a></div>
+<h3>Windowsのファイル共有に未修正の欠陥</h3>
+<p>CVE-2026-126983（CVSS 7.4）。通信を傍受できる相手がファイルを改ざんできる恐れ。悪用は未確認で、SMB暗号化の必須化が有効。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html">The Hacker News</a></div>
 </div>
 </section>
 
@@ -86,19 +81,19 @@ h2{font-size:1.5rem}
 <section class="sec">
 <span class="label">技術</span>
 <div class="item">
-<h3>AIが見つけたOSSの欠陥、2万件超が修正済みに</h3>
-<p>Anthropicの無料スキャナーは10月の開始以来2万1337件の修正につながった。修正までの中央値は6.6日。新版は検出数も増えた。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html">The Hacker News</a></div>
+<h3>AI基盤を狙う「試し撃ち」のモデル置き場</h3>
+<p>Hugging Faceで、情報収集コードなどを仕込んだリポジトリが40超見つかった。侵入の成否は不明。出どころの知れないモデルは読み込まないのが無難。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html">The Hacker News</a></div>
 </div>
 <div class="item">
-<h3>エージェントの操作を実行前に見張る番人役</h3>
-<p>Google DeepMindがコマンドなどを実行直前に審査し、通すか止めるかを決める仕組みを公開。Antigravityの自動モードなどに順次導入。</p>
-<div class="src"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/">Google</a></div>
+<h3>Linuxカーネル、1日で548件のCVE</h3>
+<p>14年前からのTUNドライバーの欠陥など。条件次第で一般ユーザーがカーネルの中身を読める。自前のサーバーは配布元の更新を確認。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html">The Hacker News</a></div>
 </div>
 <div class="item">
-<h3>NVIDIA、手元で動く4Bの「ループ型」モデル</h3>
-<p>同じ層を繰り返し通し、大きさを変えずに推論の精度を伸ばす「Dory2.0」を公開。GGUF版もあるが、当面は対応版のllama.cppを自分でビルドする必要がある。</p>
-<div class="src"><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF">Hugging Face</a></div>
+<h3>コーディングエージェントのDevinがiPhoneに</h3>
+<p>CognitionがiPhone・iPad版を公開。外出先のスマホから作業を任せられる。</p>
+<div class="src"><a href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/">TechCrunch</a></div>
 </div>
 </section>
 </div>
@@ -107,34 +102,34 @@ h2{font-size:1.5rem}
 <section class="sec">
 <span class="label">カルチャー</span>
 <div class="item">
-<h3>『ふつうの軽音部』2027年7月にTVアニメ化</h3>
-<p>「少年ジャンプ+」連載の高校バンド漫画。制作はA-1 Pictures。</p>
-<div class="src"><a href="https://eiga.com/news/20261222/2/">映画.com</a></div>
+<h3>『転スラ』4期の後半は2027年7月から</h3>
+<p>第3・4クールのティザービジュアルが公開された。2クール続けて放送する。</p>
+<div class="src"><a href="https://collabo-cafe.com/events/collabo/tensura-4th-season-3rd-cool-teaser-visual-2027">コラボカフェ</a></div>
 </div>
 <div class="item">
-<h3>画面の下でドラゴンと戦う放置ゲーム</h3>
-<p>作業しながら遊べるデスクトップ常駐型の「タスクバー＆ドラゴンズ」が、Steamで早期アクセスを開始。</p>
-<div class="src"><a href="https://s.minkabu.jp/news/4690649">みんかぶ</a></div>
+<h3>『ライデンファイターズ』3部作がSteamに</h3>
+<p>往年の縦シューティングをまとめた復刻版。24日発売で、練習モードや連射設定も備える。</p>
+<div class="src"><a href="https://www.gamespress.com/Raiden-Fighters-Remix-Collection-Launches-on-Steam-on-December-24">Games Press</a></div>
 </div>
 </section>
 <section class="sec">
 <span class="label">よもやま</span>
 <div class="item">
-<h3>エジプトで、ラムセス2世の王子と王妃の石棺</h3>
-<p>サッカラの地下から3基の石棺が見つかったと当局が発表。王子カエムワセトと母の名が刻まれていた。王子は古い建造物の修復で知られ、「最古の考古学者」とも呼ばれる。</p>
-<div class="src"><a href="https://english.ahram.org.eg/News/586390.aspx">Ahram Online</a></div>
+<h3>沖縄本島で新種のヤスデ</h3>
+<p>本島北部で見つかり「ナングスクフトケヤスデ」と命名。同じ属の2種が一つの島にすむことがわかった。</p>
+<div class="src"><a href="https://www.s.u-tokyo.ac.jp/ja/press/11303/">東京大学</a></div>
 </div>
 <div class="item">
-<h3>大相撲に「北の富士」が帰ってきた</h3>
-<p>初場所の新番付で、北の若が横綱のしこ名を継いで改名。半世紀余りぶりの復活。初日は1月10日。</p>
-<div class="src"><a href="https://www.daily.co.jp/general/2026/12/21/0021157696.shtml">デイリースポーツ</a></div>
+<h3>クリスマスケーキ、飾りを減らして値段を守る</h3>
+<p>物価高のなか、秋田の菓子店では飾り付けを抑えた詰め合わせで価格を据え置く工夫も。</p>
+<div class="src"><a href="https://news.web.nhk/newsweb/na/nd-20261224de96836">NHK</a></div>
 </div>
 </section>
 <section class="sec">
 <span class="label">コラム</span>
 <div class="item">
-<h3>「イブ」は前日という意味ではない</h3>
-<p>クリスマス・イブの「イブ」は、晩を表すeveningの古い形。日没で日付が変わる教会の数え方では、24日の夜はもうクリスマス当日にあたる。つまり今夜のケーキは、フライングではない。</p>
+<h3>「百足」の足は、100本にならない</h3>
+<p>ムカデの胴で足が生える節の数は、必ず奇数。左右1対ずつなので、ちょうど50対の100本はありえない。ちなみに、よもやまの欄のヤスデは多くの節に2対ずつ生える。</p>
 </div>
 </section>
 </div>
