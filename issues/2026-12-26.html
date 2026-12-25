@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>朝刊</title>
+<meta name="claude:search" content="日本語の新聞風ページ。脆弱性、技術、カルチャー、よもやま、コラムの各欄に、出典リンク付きの短い要約が並ぶ。明朝体の紙面で、スマホでは1段になる。朝刊、ニュースダイジェストとも。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f6f4ee;--fg:#1d1b18;--sub:#5b574f;--rule:#2a2722;--soft:#cfc9bb;--link:#7a1f1f;--tag:#1d1b18;--tagfg:#f6f4ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--fg:#e9e6df;--sub:#a9a59b;--rule:#d9d5ca;--soft:#44424a;--link:#e0a08c;--tag:#e9e6df;--tagfg:#17161a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17161a;--fg:#e9e6df;--sub:#a9a59b;--rule:#d9d5ca;--soft:#44424a;--link:#e0a08c;--tag:#e9e6df;--tagfg:#17161a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;line-height:1.7}
+.paper{max-width:60rem;margin:0 auto;padding-block:1rem 2rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mast{text-align:center;border-top:4px double var(--rule);border-bottom:1px solid var(--rule);padding:.4rem 0 .5rem}
+.mast h1{margin:0;font-size:3rem;letter-spacing:.5em;padding-left:.5em;font-weight:900}
+.mast .date{font-size:.95rem;color:var(--sub);letter-spacing:.1em}
+.sec{margin-top:1.2rem}
+.label{display:inline-block;background:var(--tag);color:var(--tagfg);font-weight:700;font-size:.85rem;letter-spacing:.2em;padding:.1rem .7rem}
+h2{margin:.5rem 0 .3rem;font-size:1.9rem;line-height:1.35;font-weight:900;border-bottom:1px solid var(--rule);padding-bottom:.4rem}
+h3{margin:0 0 .15rem;font-size:1.08rem;line-height:1.45;text-wrap:pretty;word-break:auto-phrase}
+p{margin:0 0 .3rem;font-size:.95rem;text-wrap:pretty}
+h3,p{word-break:auto-phrase}
+.item{padding:.6rem 0;border-bottom:1px solid var(--soft)}
+.item:last-child{border-bottom:0}
+.src{font-size:.8rem;color:var(--sub)}
+a{color:var(--link)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem;margin-top:1.2rem;border-top:2px solid var(--rule)}
+.col{min-width:0;padding-top:.2rem}
+.col:first-child{border-right:1px solid var(--rule);padding-right:1.6rem;margin-right:-1.6rem}
+.col .sec{margin-top:.9rem}
+.col>.sec:first-child{margin-top:.6rem}
+.cols>.col+.col{padding-left:0}
+.sec.lead{margin-top:1.2rem}
+@media (max-width:640px){
+.cols{grid-template-columns:1fr}
+.col:first-child{border-right:0;padding-right:0;margin-right:0}
+.mast h1{font-size:2.4rem}
+h2{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+<div class="paper">
+<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月26日（土）</div></header>
+
+<section class="sec lead">
+<span class="label">脆弱性</span>
+<h2>DB管理ツールAdminerに認証なしでコードを実行される欠陥。公式Dockerイメージは旧版の恐れ、中の版を確認して</h2>
+<div class="item">
+<h3>Adminer 6.3.3以下（CVSS 9.8）</h3>
+<p>PostgreSQL接続まわりの欠陥で、成立には条件あり。6.3.4へ更新し、それまではログイン画面への接続元を制限。実証コードは公開済み、悪用の報告はまだない。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>Debian系のanacronに裏口</h3>
+<p>2.3-46〜2.3-53が対象で、特定のファイルがあるとroot権限で実行する仕掛け。Debianは2.3-53.1、Ubuntu 26.10は2.3-50ubuntu1.1で修正。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>AirDropで、触れずにPDFを開かせる欠陥</h3>
+<p>近くの攻撃者が持ち主になりすませる（CVE-2026-114015）。iOS 27.3.1で修正済み。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>続報待ち：PaperCutは引き続き警戒</h3>
+<p>修正版は日本時間29日8時の予定。それまで管理サーバーは外部に公開しない。CISA KEVは直近2日の追加なし。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html">The Hacker News</a></div>
+</div>
+</section>
+
+<div class="cols">
+<div class="col">
+<section class="sec">
+<span class="label">技術</span>
+<div class="item">
+<h3>国産の「LLM-jp-4.2」8Bが無償公開</h3>
+<p>手元で動かしやすいGGUF版も同時に登場。さらに大きいモデルも準備中。</p>
+<div class="src"><a href="https://gigazine.net/news/20261225-llm-jp-4-2/">GIGAZINE</a></div>
+</div>
+<div class="item">
+<h3>日本語向けSwallow、道具の呼び出しを強化</h3>
+<p>gpt-oss-20bを基にした「GPT-OSS Swallow 20B RL v0.2」。エージェント用途の性能を高めた。</p>
+<div class="src"><a href="https://gigazine.net/gsc_news/en/20261225-gptoss-swallow-v02-japanese-ai/">GIGAZINE（英語）</a></div>
+</div>
+<div class="item">
+<h3>まとめ役のいないコーディングエージェント群</h3>
+<p>Microsoftの研究チームが公開した「Agensh 1.5」。複数体を協調させる仕組みで、費用の低さが売り。</p>
+<div class="src"><a href="https://www.marktechpost.com/2026/12/24/microsoft-agensh-1-5-multi-agent-harness/">MarkTechPost</a></div>
+</div>
+<div class="item">
+<h3>攻撃側のAIエージェント、費用は5000円未満</h3>
+<p>Microsoftが攻撃用サーバーを分析。金融機関を狙う5日間の作戦でも、推論代はごくわずかだった。</p>
+<div class="src"><a href="https://gigazine.net/news/20261225-what-agentic-attackers-conversations-reveal/">GIGAZINE</a></div>
+</div>
+</section>
+</div>
+
+<div class="col">
+<section class="sec">
+<span class="label">カルチャー</span>
+<div class="item">
+<h3>『ホタルの嫁入り』第2期、2027年に放送</h3>
+<p>映像とティザービジュアルが公開された。</p>
+<div class="src"><a href="https://news.infoseek.co.jp/article/hwchannel_196914/">Infoseekニュース</a></div>
+</div>
+<div class="item">
+<h3>『風燕伝』に大型アップデート「江南」</h3>
+<p>25日から無料配信。新地域の杭州と、正体を隠して駆け引きする遊びが加わる。</p>
+<div class="src"><a href="https://www.appbank.net/2026/12/24/game/3214614.php">AppBank</a></div>
+</div>
+</section>
+<section class="sec">
+<span class="label">よもやま</span>
+<div class="item">
+<h3>駅弁大会、次のテーマは「継承」</h3>
+<p>老舗百貨店の恒例催事は第62回。来年1月6日から24日まで開かれる。</p>
+<div class="src"><a href="https://digitalpr.jp/r/149589">Digital PR Platform</a></div>
+</div>
+<div class="item">
+<h3>年明けの流星群は好条件</h3>
+<p>しぶんぎ座流星群は1月4日の未明が見頃。月明かりの影響が小さい。</p>
+<div class="src"><a href="https://www.nao.ac.jp/astro/sky/2027/">国立天文台</a></div>
+</div>
+</section>
+<section class="sec">
+<span class="label">コラム</span>
+<div class="item">
+<h3>「しぶんぎ座」という星座は、もうない</h3>
+<p>四分儀は星の高さを測る道具。星座としては1922年に決まった88星座から外れ、流星群の名前にだけ残った。よもやまの欄の流れ星は、いまの星図では、うしかい座とりゅう座の境目あたりから飛んでくる。</p>
+</div>
+</section>
+</div>
+</div>
+</div>
+</body>
+</html>

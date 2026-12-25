@@ -44,35 +44,30 @@ h2{font-size:1.5rem}
 <body>
 <header style="margin:0;padding:.5em 1em;font-size:.9em;border-bottom:1px solid #ccc"><a href="archive.html">バックナンバー</a></header>
 <div class="paper">
-<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月25日（金）</div></header>
+<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月26日（土）</div></header>
 
 <section class="sec lead">
 <span class="label">脆弱性</span>
-<h2>印刷管理ソフトPaperCutに未修正の欠陥、攻撃が進行中。修正版が出る29日朝まで外部公開を止めて</h2>
+<h2>DB管理ツールAdminerに認証なしでコードを実行される欠陥。公式Dockerイメージは旧版の恐れ、中の版を確認して</h2>
 <div class="item">
-<h3>PaperCut NG／MF</h3>
-<p>複数のゼロデイを組み合わせた攻撃。修正版26.0.8／25.0.15は日本時間29日8時の予定。不審な管理者や拡張ファイルがないかも確認を。</p>
+<h3>Adminer 6.3.3以下（CVSS 9.8）</h3>
+<p>PostgreSQL接続まわりの欠陥で、成立には条件あり。6.3.4へ更新し、それまではログイン画面への接続元を制限。実証コードは公開済み、悪用の報告はまだない。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>Debian系のanacronに裏口</h3>
+<p>2.3-46〜2.3-53が対象で、特定のファイルがあるとroot権限で実行する仕掛け。Debianは2.3-53.1、Ubuntu 26.10は2.3-50ubuntu1.1で修正。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>AirDropで、触れずにPDFを開かせる欠陥</h3>
+<p>近くの攻撃者が持ち主になりすませる（CVE-2026-114015）。iOS 27.3.1で修正済み。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>続報待ち：PaperCutは引き続き警戒</h3>
+<p>修正版は日本時間29日8時の予定。それまで管理サーバーは外部に公開しない。CISA KEVは直近2日の追加なし。</p>
 <div class="src"><a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html">The Hacker News</a></div>
-</div>
-<div class="item">
-<h3>Trellix HXに最大深刻度の欠陥、悪用中</h3>
-<p>認証なしでコマンドを実行されるCVE-2026-13403（CVSS 10.0）と、認証回避2件（各9.2）。すぐに修正を適用し、侵害の有無も調べる。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html">The Hacker News</a></div>
-</div>
-<div class="item">
-<h3>Movable Type（CVE-2026-125615／144980）</h3>
-<p>認証なしのOSコマンド実行（CVSS 9.8・緊急）と情報漏えい（7.5・高）。23日にKEV入り。8.8.9／9.0.13／9.3.3で両方に対処。</p>
-<div class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-125615">NVD</a></div>
-</div>
-<div class="item">
-<h3>Quantum CatDV（CVE-2026-156441／156442）</h3>
-<p>10.8.1未満が対象。認証なしで管理者を作れる欠陥（CVSS 9.1・緊急）と、SQLインジェクション（8.1・高）。23日にKEV入り。</p>
-<div class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-156441">NVD</a></div>
-</div>
-<div class="item">
-<h3>Windowsのファイル共有に未修正の欠陥</h3>
-<p>CVE-2026-126983（CVSS 7.4）。通信を傍受できる相手がファイルを改ざんできる恐れ。悪用は未確認で、SMB暗号化の必須化が有効。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html">The Hacker News</a></div>
 </div>
 </section>
 
@@ -81,19 +76,24 @@ h2{font-size:1.5rem}
 <section class="sec">
 <span class="label">技術</span>
 <div class="item">
-<h3>AI基盤を狙う「試し撃ち」のモデル置き場</h3>
-<p>Hugging Faceで、情報収集コードなどを仕込んだリポジトリが40超見つかった。侵入の成否は不明。出どころの知れないモデルは読み込まないのが無難。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html">The Hacker News</a></div>
+<h3>国産の「LLM-jp-4.2」8Bが無償公開</h3>
+<p>手元で動かしやすいGGUF版も同時に登場。さらに大きいモデルも準備中。</p>
+<div class="src"><a href="https://gigazine.net/news/20261225-llm-jp-4-2/">GIGAZINE</a></div>
 </div>
 <div class="item">
-<h3>Linuxカーネル、1日で548件のCVE</h3>
-<p>14年前からのTUNドライバーの欠陥など。条件次第で一般ユーザーがカーネルの中身を読める。自前のサーバーは配布元の更新を確認。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html">The Hacker News</a></div>
+<h3>日本語向けSwallow、道具の呼び出しを強化</h3>
+<p>gpt-oss-20bを基にした「GPT-OSS Swallow 20B RL v0.2」。エージェント用途の性能を高めた。</p>
+<div class="src"><a href="https://gigazine.net/gsc_news/en/20261225-gptoss-swallow-v02-japanese-ai/">GIGAZINE（英語）</a></div>
 </div>
 <div class="item">
-<h3>コーディングエージェントのDevinがiPhoneに</h3>
-<p>CognitionがiPhone・iPad版を公開。外出先のスマホから作業を任せられる。</p>
-<div class="src"><a href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/">TechCrunch</a></div>
+<h3>まとめ役のいないコーディングエージェント群</h3>
+<p>Microsoftの研究チームが公開した「Agensh 1.5」。複数体を協調させる仕組みで、費用の低さが売り。</p>
+<div class="src"><a href="https://www.marktechpost.com/2026/12/24/microsoft-agensh-1-5-multi-agent-harness/">MarkTechPost</a></div>
+</div>
+<div class="item">
+<h3>攻撃側のAIエージェント、費用は5000円未満</h3>
+<p>Microsoftが攻撃用サーバーを分析。金融機関を狙う5日間の作戦でも、推論代はごくわずかだった。</p>
+<div class="src"><a href="https://gigazine.net/news/20261225-what-agentic-attackers-conversations-reveal/">GIGAZINE</a></div>
 </div>
 </section>
 </div>
@@ -102,34 +102,34 @@ h2{font-size:1.5rem}
 <section class="sec">
 <span class="label">カルチャー</span>
 <div class="item">
-<h3>『転スラ』4期の後半は2027年7月から</h3>
-<p>第3・4クールのティザービジュアルが公開された。2クール続けて放送する。</p>
-<div class="src"><a href="https://collabo-cafe.com/events/collabo/tensura-4th-season-3rd-cool-teaser-visual-2027">コラボカフェ</a></div>
+<h3>『ホタルの嫁入り』第2期、2027年に放送</h3>
+<p>映像とティザービジュアルが公開された。</p>
+<div class="src"><a href="https://news.infoseek.co.jp/article/hwchannel_196914/">Infoseekニュース</a></div>
 </div>
 <div class="item">
-<h3>『ライデンファイターズ』3部作がSteamに</h3>
-<p>往年の縦シューティングをまとめた復刻版。24日発売で、練習モードや連射設定も備える。</p>
-<div class="src"><a href="https://www.gamespress.com/Raiden-Fighters-Remix-Collection-Launches-on-Steam-on-December-24">Games Press</a></div>
+<h3>『風燕伝』に大型アップデート「江南」</h3>
+<p>25日から無料配信。新地域の杭州と、正体を隠して駆け引きする遊びが加わる。</p>
+<div class="src"><a href="https://www.appbank.net/2026/12/24/game/3214614.php">AppBank</a></div>
 </div>
 </section>
 <section class="sec">
 <span class="label">よもやま</span>
 <div class="item">
-<h3>沖縄本島で新種のヤスデ</h3>
-<p>本島北部で見つかり「ナングスクフトケヤスデ」と命名。同じ属の2種が一つの島にすむことがわかった。</p>
-<div class="src"><a href="https://www.s.u-tokyo.ac.jp/ja/press/11303/">東京大学</a></div>
+<h3>駅弁大会、次のテーマは「継承」</h3>
+<p>老舗百貨店の恒例催事は第62回。来年1月6日から24日まで開かれる。</p>
+<div class="src"><a href="https://digitalpr.jp/r/149589">Digital PR Platform</a></div>
 </div>
 <div class="item">
-<h3>クリスマスケーキ、飾りを減らして値段を守る</h3>
-<p>物価高のなか、秋田の菓子店では飾り付けを抑えた詰め合わせで価格を据え置く工夫も。</p>
-<div class="src"><a href="https://news.web.nhk/newsweb/na/nd-20261224de96836">NHK</a></div>
+<h3>年明けの流星群は好条件</h3>
+<p>しぶんぎ座流星群は1月4日の未明が見頃。月明かりの影響が小さい。</p>
+<div class="src"><a href="https://www.nao.ac.jp/astro/sky/2027/">国立天文台</a></div>
 </div>
 </section>
 <section class="sec">
 <span class="label">コラム</span>
 <div class="item">
-<h3>「百足」の足は、100本にならない</h3>
-<p>ムカデの胴で足が生える節の数は、必ず奇数。左右1対ずつなので、ちょうど50対の100本はありえない。ちなみに、よもやまの欄のヤスデは多くの節に2対ずつ生える。</p>
+<h3>「しぶんぎ座」という星座は、もうない</h3>
+<p>四分儀は星の高さを測る道具。星座としては1922年に決まった88星座から外れ、流星群の名前にだけ残った。よもやまの欄の流れ星は、いまの星図では、うしかい座とりゅう座の境目あたりから飛んでくる。</p>
 </div>
 </section>
 </div>
