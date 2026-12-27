@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>朝刊</title>
+<meta name="claude:search" content="日本語の新聞風ページ。脆弱性、技術、カルチャー、よもやま、コラムの各欄に、出典リンク付きの短い要約が並ぶ。明朝体の紙面で、スマホでは1段になる。朝刊、ニュースダイジェストとも。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f6f4ee;--fg:#1d1b18;--sub:#5b574f;--rule:#2a2722;--soft:#cfc9bb;--link:#7a1f1f;--tag:#1d1b18;--tagfg:#f6f4ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--fg:#e9e6df;--sub:#a9a59b;--rule:#d9d5ca;--soft:#44424a;--link:#e0a08c;--tag:#e9e6df;--tagfg:#17161a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17161a;--fg:#e9e6df;--sub:#a9a59b;--rule:#d9d5ca;--soft:#44424a;--link:#e0a08c;--tag:#e9e6df;--tagfg:#17161a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;line-height:1.7}
+.paper{max-width:60rem;margin:0 auto;padding-block:1rem 2rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mast{text-align:center;border-top:4px double var(--rule);border-bottom:1px solid var(--rule);padding:.4rem 0 .5rem}
+.mast h1{margin:0;font-size:3rem;letter-spacing:.5em;padding-left:.5em;font-weight:900}
+.mast .date{font-size:.95rem;color:var(--sub);letter-spacing:.1em}
+.sec{margin-top:1.2rem}
+.label{display:inline-block;background:var(--tag);color:var(--tagfg);font-weight:700;font-size:.85rem;letter-spacing:.2em;padding:.1rem .7rem}
+h2{margin:.5rem 0 .3rem;font-size:1.9rem;line-height:1.35;font-weight:900;border-bottom:1px solid var(--rule);padding-bottom:.4rem}
+h3{margin:0 0 .15rem;font-size:1.08rem;line-height:1.45;text-wrap:pretty;word-break:auto-phrase}
+p{margin:0 0 .3rem;font-size:.95rem;text-wrap:pretty}
+h3,p{word-break:auto-phrase}
+.item{padding:.6rem 0;border-bottom:1px solid var(--soft)}
+.item:last-child{border-bottom:0}
+.src{font-size:.8rem;color:var(--sub)}
+a{color:var(--link)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem;margin-top:1.2rem;border-top:2px solid var(--rule)}
+.col{min-width:0;padding-top:.2rem}
+.col:first-child{border-right:1px solid var(--rule);padding-right:1.6rem;margin-right:-1.6rem}
+.col .sec{margin-top:.9rem}
+.col>.sec:first-child{margin-top:.6rem}
+.cols>.col+.col{padding-left:0}
+.sec.lead{margin-top:1.2rem}
+@media (max-width:640px){
+.cols{grid-template-columns:1fr}
+.col:first-child{border-right:0;padding-right:0;margin-right:0}
+.mast h1{font-size:2.4rem}
+h2{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+<div class="paper">
+<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月28日（月）</div></header>
+
+<section class="sec lead">
+<span class="label">脆弱性</span>
+<h2>本日、特筆すべき事件なし</h2>
+<div class="item">
+<h3>CISA KEVは直近2日の追加なし</h3>
+<p>最後の追加は12月23日分。直近24時間は、主要な脆弱性ニュースの新着も確認できなかった。</p>
+<div class="src"><a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">CISA KEV（GitHubミラー）</a></div>
+</div>
+<div class="item">
+<h3>続報待ち：PaperCutの修正版はあす朝の予定</h3>
+<p>予告は日本時間29日の朝。適用するまで、管理サーバーは外部に公開しない。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html">The Hacker News</a></div>
+</div>
+</section>
+
+<div class="cols">
+<div class="col">
+<section class="sec">
+<span class="label">技術</span>
+<div class="item">
+<h3>APIのないサイトを、AIの道具に変える「Pomerado」</h3>
+<p>ウェブサイトの操作を、エージェントが呼べるMCPサーバーにする。手元で動かすOSS版はmacOSとLinuxに対応。</p>
+<div class="src"><a href="https://gigazine.net/gsc_news/en/20261226-pomerado/">GIGAZINE（英語）</a></div>
+</div>
+<div class="item">
+<h3>560Bの「Ling-3.3-flash」が重み公開</h3>
+<p>Ant Group系の開発で、一度に動くのは25BのMoE。MITライセンスだが容量は約567GBあり、家庭のGPU1枚では手に余る。</p>
+<div class="src"><a href="https://fosspost.org/blog/ant-group-releases-ling-3-3-flash-a-560b-open-weight-model-under-mit-license/">FOSS Post（英語）</a></div>
+</div>
+<div class="item">
+<h3>設計の最新動向は、AIを「囲う仕組み」へ</h3>
+<p>InfoQの2026年版の設計トレンド報告。AIゲートウェイ、エージェントを制御するハーネス設計、継続的な評価が注目株に並ぶ。</p>
+<div class="src"><a href="https://www.infoq.com/articles/architecture-trends-2026">InfoQ（英語）</a></div>
+</div>
+</section>
+</div>
+
+<div class="col">
+<section class="sec">
+<span class="label">カルチャー</span>
+<div class="item">
+<h3>『スピリットサークル』、年末に7話一挙で開幕</h3>
+<p>水上悟志の漫画が原作で全18話。27日に第1〜7話を放送・配信し、第8話からは1月8日以降。</p>
+<div class="src"><a href="https://www.famitsu.com/article/202612/98699">ファミ通</a></div>
+</div>
+<div class="item">
+<h3>個人開発ゲーム、生成AIの曲を取り下げ</h3>
+<p>『CODEXIUM』の開発者が、不安の声を受けて方針を変更。正式版の音楽はアーティストと作る。</p>
+<div class="src"><a href="https://www.gamespark.jp/article/2026/12/26/176567.html">Game*Spark</a></div>
+</div>
+</section>
+<section class="sec">
+<span class="label">よもやま</span>
+<div class="item">
+<h3>嵯峨野のトロッコ、今の車両はあす引退</h3>
+<p>29日が最後の営業運転。ガラス張りで開放感を増した新型車両は、2027年3月1日に走り始める。</p>
+<div class="src"><a href="https://www.westjr.co.jp/press/article/2026/11/25/items/261125_00_press_saganotorokko_lastrun.pdf">JR西日本の発表（PDF）</a></div>
+</div>
+<div class="item">
+<h3>正月の植物園に、葉のないシダ</h3>
+<p>神代植物公園は1月2日から開園。冬牡丹のほか、江戸時代に流行した「松葉蘭（まつばらん）」の伝統品種も展示予定。</p>
+<div class="src"><a href="https://www.metro.tokyo.lg.jp/information/press/2026/12/2026120202">東京都の発表</a></div>
+</div>
+</section>
+<section class="sec">
+<span class="label">コラム</span>
+<div class="item">
+<h3>役所の仕事納めが28日なのは、法律から</h3>
+<p>国の行政機関の休みは、法律で12月29日から1月3日まで。28日が土日でなければ、この日が「御用納め」になる。</p>
+</div>
+</section>
+</div>
+</div>
+</div>
+</body>
+</html>
