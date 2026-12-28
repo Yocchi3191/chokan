@@ -28,14 +28,14 @@ h3,p{word-break:auto-phrase}
 a{color:var(--link)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem;margin-top:1.2rem;border-top:2px solid var(--rule)}
 .col{min-width:0;padding-top:.2rem}
-.col:first-child{border-right:1px solid var(--rule);padding-right:1.6rem;margin-right:-1.6rem}
+.col:first-child{border-right:1px solid var(--rule);padding-right:1.6rem}
 .col .sec{margin-top:.9rem}
 .col>.sec:first-child{margin-top:.6rem}
 .cols>.col+.col{padding-left:0}
 .sec.lead{margin-top:1.2rem}
 @media (max-width:640px){
 .cols{grid-template-columns:1fr}
-.col:first-child{border-right:0;padding-right:0;margin-right:0}
+.col:first-child{border-right:0;padding-right:0}
 .mast h1{font-size:2.4rem}
 h2{font-size:1.5rem}
 }
@@ -44,20 +44,38 @@ h2{font-size:1.5rem}
 <body>
 <header style="margin:0;padding:.5em 1em;font-size:.9em;border-bottom:1px solid #ccc"><a href="archive.html">バックナンバー</a></header>
 <div class="paper">
-<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月28日（月）</div></header>
+<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月29日（火）</div></header>
 
 <section class="sec lead">
 <span class="label">脆弱性</span>
-<h2>本日、特筆すべき事件なし</h2>
+<h2>ActiveMQに認証なしでコードを実行される欠陥、WebSocket接続を開けている環境は更新を</h2>
 <div class="item">
-<h3>CISA KEVは直近2日の追加なし</h3>
-<p>最後の追加は12月23日分。直近24時間は、主要な脆弱性ニュースの新着も確認できなかった。</p>
-<div class="src"><a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">CISA KEV（GitHubミラー）</a></div>
+<h3>Apache ActiveMQ Classic（CVE-2026-149118）</h3>
+<p>5.14.0〜5.19.12と6.0.0〜6.4.0が対象。5.19.13か6.4.1へ。すぐ無理なら不要なWS／WSS接続口を閉じる。悪用報告はまだない。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html">The Hacker News</a></div>
 </div>
 <div class="item">
-<h3>続報待ち：PaperCutの修正版はあす朝の予定</h3>
-<p>予告は日本時間29日の朝。適用するまで、管理サーバーは外部に公開しない。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html">The Hacker News</a></div>
+<h3>Cacti 1.2.31以下：修正版はまだない（CVSS 9.8）</h3>
+<p>一部のnginx構成で、ログインせず管理者を作られる。実証コードは公開済み。画面へのアクセスを絞り、存在しないPHPは404にする。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>HaloPSA、攻撃コード公開でクラウド版を全停止</h3>
+<p>自社運用版も対象になり得る。修正版が出るまで、該当APIをWAFで遮断するか停止を。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>Vim、ファイルを開くだけでコマンドが動く（CVSS 8.5）</h3>
+<p>Unix系の端末版が対象。パッチ9.2.1608以降へ。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>続報待ち：PaperCutの修正版はけさ8時の予定</h3>
+<p>26.0.8と25.0.15が出る予定。適用まで管理サーバーは外部に公開しない。</p>
+<div class="src"><a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/">PaperCutの予告（英語）</a></div>
+</div>
+<div class="item">
+<p class="src">CISA KEVは直近2日の追加なし。<a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">CISA KEV（GitHubミラー）</a></p>
 </div>
 </section>
 
@@ -66,19 +84,19 @@ h2{font-size:1.5rem}
 <section class="sec">
 <span class="label">技術</span>
 <div class="item">
-<h3>APIのないサイトを、AIの道具に変える「Pomerado」</h3>
-<p>ウェブサイトの操作を、エージェントが呼べるMCPサーバーにする。手元で動かすOSS版はmacOSとLinuxに対応。</p>
-<div class="src"><a href="https://gigazine.net/gsc_news/en/20261226-pomerado/">GIGAZINE（英語）</a></div>
+<h3>Mistralの「Vibe」で、実行環境に侵入</h3>
+<p>11月初めの事案で、顧客のコードや秘密情報が漏れた可能性は否定できない。11月3〜4日に作った環境で使った認証情報は入れ替えを。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html">The Hacker News（英語）</a></div>
 </div>
 <div class="item">
-<h3>560Bの「Ling-3.3-flash」が重み公開</h3>
-<p>Ant Group系の開発で、一度に動くのは25BのMoE。MITライセンスだが容量は約567GBあり、家庭のGPU1枚では手に余る。</p>
-<div class="src"><a href="https://fosspost.org/blog/ant-group-releases-ling-3-3-flash-a-560b-open-weight-model-under-mit-license/">FOSS Post（英語）</a></div>
+<h3>狙われるLiteLLM、AIの「元鍵」が盗まれる</h3>
+<p>React2Shellから侵入し、予算100万ドルの仮想キーを作った例が報告された。元鍵をアプリの環境変数に置かない設計が要る。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html">The Hacker News（英語）</a></div>
 </div>
 <div class="item">
-<h3>設計の最新動向は、AIを「囲う仕組み」へ</h3>
-<p>InfoQの2026年版の設計トレンド報告。AIゲートウェイ、エージェントを制御するハーネス設計、継続的な評価が注目株に並ぶ。</p>
-<div class="src"><a href="https://www.infoq.com/articles/architecture-trends-2026">InfoQ（英語）</a></div>
+<h3>Google、Geminiでの暗号解読を禁止</h3>
+<p>広く使われる暗号方式を破る用途を利用規約で明確に禁じ、最新モデルに防止策を順次入れる。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html">The Hacker News（英語）</a></div>
 </div>
 </section>
 </div>
@@ -87,34 +105,34 @@ h2{font-size:1.5rem}
 <section class="sec">
 <span class="label">カルチャー</span>
 <div class="item">
-<h3>『スピリットサークル』、年末に7話一挙で開幕</h3>
-<p>水上悟志の漫画が原作で全18話。27日に第1〜7話を放送・配信し、第8話からは1月8日以降。</p>
-<div class="src"><a href="https://www.famitsu.com/article/202612/98699">ファミ通</a></div>
+<h3>グリッドマンに新企画「NEXT GRIDMAN PROJECT」</h3>
+<p>完全新作アニメの制作が決定し、映像も公開された。</p>
+<div class="src"><a href="https://animeanime.jp/article/2026/12/28/106044.html">アニメ！アニメ！</a></div>
 </div>
 <div class="item">
-<h3>個人開発ゲーム、生成AIの曲を取り下げ</h3>
-<p>『CODEXIUM』の開発者が、不安の声を受けて方針を変更。正式版の音楽はアーティストと作る。</p>
-<div class="src"><a href="https://www.gamespark.jp/article/2026/12/26/176567.html">Game*Spark</a></div>
+<h3>花札で妖怪退治、アジア発インディーの新顔</h3>
+<p>韓国の個人開発者による『妖怪こいこい』など、体験版を配信中の作品が並ぶ。</p>
+<div class="src"><a href="https://gamespark.jp/article/2026/12/28/176597.html">Game*Spark</a></div>
 </div>
 </section>
 <section class="sec">
 <span class="label">よもやま</span>
 <div class="item">
-<h3>嵯峨野のトロッコ、今の車両はあす引退</h3>
-<p>29日が最後の営業運転。ガラス張りで開放感を増した新型車両は、2027年3月1日に走り始める。</p>
-<div class="src"><a href="https://www.westjr.co.jp/press/article/2026/11/25/items/261125_00_press_saganotorokko_lastrun.pdf">JR西日本の発表（PDF）</a></div>
+<h3>年賀状、来年の1月2日は届かない日</h3>
+<p>元日の次の配達は3日。元日に届く投函の目安だった27日は過ぎたので、まだの人は3日以降の到着も見込んで。</p>
+<div class="src"><a href="https://nengajyo.jp/guide/itsumade/">年賀状.jp</a></div>
 </div>
 <div class="item">
-<h3>正月の植物園に、葉のないシダ</h3>
-<p>神代植物公園は1月2日から開園。冬牡丹のほか、江戸時代に流行した「松葉蘭（まつばらん）」の伝統品種も展示予定。</p>
-<div class="src"><a href="https://www.metro.tokyo.lg.jp/information/press/2026/12/2026120202">東京都の発表</a></div>
+<h3>正月の「花びら餅」、中身はごぼうと味噌あん</h3>
+<p>宮中の新年行事「歯固めの儀」にちなむ菓子。甘く煮たごぼうが餅からのぞく。</p>
+<div class="src"><a href="https://www.tsuruyayoshinobu.jp/news/information/5511">鶴屋吉信</a></div>
 </div>
 </section>
 <section class="sec">
 <span class="label">コラム</span>
 <div class="item">
-<h3>役所の仕事納めが28日なのは、法律から</h3>
-<p>国の行政機関の休みは、法律で12月29日から1月3日まで。28日が土日でなければ、この日が「御用納め」になる。</p>
+<h3>29日の餅は「苦もち」か「福もち」か</h3>
+<p>29を「二重の苦」と読んで餅つきを避ける習わしがある一方、「ふく」と読んで喜んでつく土地もある。数字の読みは気の持ちよう。</p>
 </div>
 </section>
 </div>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>朝刊</title>
+<meta name="claude:search" content="日本語の新聞風ページ。脆弱性、技術、カルチャー、よもやま、コラムの各欄に、出典リンク付きの短い要約が並ぶ。明朝体の紙面で、スマホでは1段になる。朝刊、ニュースダイジェストとも。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f6f4ee;--fg:#1d1b18;--sub:#5b574f;--rule:#2a2722;--soft:#cfc9bb;--link:#7a1f1f;--tag:#1d1b18;--tagfg:#f6f4ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--fg:#e9e6df;--sub:#a9a59b;--rule:#d9d5ca;--soft:#44424a;--link:#e0a08c;--tag:#e9e6df;--tagfg:#17161a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17161a;--fg:#e9e6df;--sub:#a9a59b;--rule:#d9d5ca;--soft:#44424a;--link:#e0a08c;--tag:#e9e6df;--tagfg:#17161a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;line-height:1.7}
+.paper{max-width:60rem;margin:0 auto;padding-block:1rem 2rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mast{text-align:center;border-top:4px double var(--rule);border-bottom:1px solid var(--rule);padding:.4rem 0 .5rem}
+.mast h1{margin:0;font-size:3rem;letter-spacing:.5em;padding-left:.5em;font-weight:900}
+.mast .date{font-size:.95rem;color:var(--sub);letter-spacing:.1em}
+.sec{margin-top:1.2rem}
+.label{display:inline-block;background:var(--tag);color:var(--tagfg);font-weight:700;font-size:.85rem;letter-spacing:.2em;padding:.1rem .7rem}
+h2{margin:.5rem 0 .3rem;font-size:1.9rem;line-height:1.35;font-weight:900;border-bottom:1px solid var(--rule);padding-bottom:.4rem}
+h3{margin:0 0 .15rem;font-size:1.08rem;line-height:1.45;text-wrap:pretty;word-break:auto-phrase}
+p{margin:0 0 .3rem;font-size:.95rem;text-wrap:pretty}
+h3,p{word-break:auto-phrase}
+.item{padding:.6rem 0;border-bottom:1px solid var(--soft)}
+.item:last-child{border-bottom:0}
+.src{font-size:.8rem;color:var(--sub)}
+a{color:var(--link)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem;margin-top:1.2rem;border-top:2px solid var(--rule)}
+.col{min-width:0;padding-top:.2rem}
+.col:first-child{border-right:1px solid var(--rule);padding-right:1.6rem}
+.col .sec{margin-top:.9rem}
+.col>.sec:first-child{margin-top:.6rem}
+.cols>.col+.col{padding-left:0}
+.sec.lead{margin-top:1.2rem}
+@media (max-width:640px){
+.cols{grid-template-columns:1fr}
+.col:first-child{border-right:0;padding-right:0}
+.mast h1{font-size:2.4rem}
+h2{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+<div class="paper">
+<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月29日（火）</div></header>
+
+<section class="sec lead">
+<span class="label">脆弱性</span>
+<h2>ActiveMQに認証なしでコードを実行される欠陥、WebSocket接続を開けている環境は更新を</h2>
+<div class="item">
+<h3>Apache ActiveMQ Classic（CVE-2026-149118）</h3>
+<p>5.14.0〜5.19.12と6.0.0〜6.4.0が対象。5.19.13か6.4.1へ。すぐ無理なら不要なWS／WSS接続口を閉じる。悪用報告はまだない。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>Cacti 1.2.31以下：修正版はまだない（CVSS 9.8）</h3>
+<p>一部のnginx構成で、ログインせず管理者を作られる。実証コードは公開済み。画面へのアクセスを絞り、存在しないPHPは404にする。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>HaloPSA、攻撃コード公開でクラウド版を全停止</h3>
+<p>自社運用版も対象になり得る。修正版が出るまで、該当APIをWAFで遮断するか停止を。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>Vim、ファイルを開くだけでコマンドが動く（CVSS 8.5）</h3>
+<p>Unix系の端末版が対象。パッチ9.2.1608以降へ。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>続報待ち：PaperCutの修正版はけさ8時の予定</h3>
+<p>26.0.8と25.0.15が出る予定。適用まで管理サーバーは外部に公開しない。</p>
+<div class="src"><a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/">PaperCutの予告（英語）</a></div>
+</div>
+<div class="item">
+<p class="src">CISA KEVは直近2日の追加なし。<a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">CISA KEV（GitHubミラー）</a></p>
+</div>
+</section>
+
+<div class="cols">
+<div class="col">
+<section class="sec">
+<span class="label">技術</span>
+<div class="item">
+<h3>Mistralの「Vibe」で、実行環境に侵入</h3>
+<p>11月初めの事案で、顧客のコードや秘密情報が漏れた可能性は否定できない。11月3〜4日に作った環境で使った認証情報は入れ替えを。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html">The Hacker News（英語）</a></div>
+</div>
+<div class="item">
+<h3>狙われるLiteLLM、AIの「元鍵」が盗まれる</h3>
+<p>React2Shellから侵入し、予算100万ドルの仮想キーを作った例が報告された。元鍵をアプリの環境変数に置かない設計が要る。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html">The Hacker News（英語）</a></div>
+</div>
+<div class="item">
+<h3>Google、Geminiでの暗号解読を禁止</h3>
+<p>広く使われる暗号方式を破る用途を利用規約で明確に禁じ、最新モデルに防止策を順次入れる。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html">The Hacker News（英語）</a></div>
+</div>
+</section>
+</div>
+
+<div class="col">
+<section class="sec">
+<span class="label">カルチャー</span>
+<div class="item">
+<h3>グリッドマンに新企画「NEXT GRIDMAN PROJECT」</h3>
+<p>完全新作アニメの制作が決定し、映像も公開された。</p>
+<div class="src"><a href="https://animeanime.jp/article/2026/12/28/106044.html">アニメ！アニメ！</a></div>
+</div>
+<div class="item">
+<h3>花札で妖怪退治、アジア発インディーの新顔</h3>
+<p>韓国の個人開発者による『妖怪こいこい』など、体験版を配信中の作品が並ぶ。</p>
+<div class="src"><a href="https://gamespark.jp/article/2026/12/28/176597.html">Game*Spark</a></div>
+</div>
+</section>
+<section class="sec">
+<span class="label">よもやま</span>
+<div class="item">
+<h3>年賀状、来年の1月2日は届かない日</h3>
+<p>元日の次の配達は3日。元日に届く投函の目安だった27日は過ぎたので、まだの人は3日以降の到着も見込んで。</p>
+<div class="src"><a href="https://nengajyo.jp/guide/itsumade/">年賀状.jp</a></div>
+</div>
+<div class="item">
+<h3>正月の「花びら餅」、中身はごぼうと味噌あん</h3>
+<p>宮中の新年行事「歯固めの儀」にちなむ菓子。甘く煮たごぼうが餅からのぞく。</p>
+<div class="src"><a href="https://www.tsuruyayoshinobu.jp/news/information/5511">鶴屋吉信</a></div>
+</div>
+</section>
+<section class="sec">
+<span class="label">コラム</span>
+<div class="item">
+<h3>29日の餅は「苦もち」か「福もち」か</h3>
+<p>29を「二重の苦」と読んで餅つきを避ける習わしがある一方、「ふく」と読んで喜んでつく土地もある。数字の読みは気の持ちよう。</p>
+</div>
+</section>
+</div>
+</div>
+</div>
+</body>
+</html>
