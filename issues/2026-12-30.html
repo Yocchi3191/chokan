@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>朝刊</title>
+<meta name="claude:search" content="日本語の新聞風ページ。脆弱性、技術、カルチャー、よもやま、コラムの各欄に、出典リンク付きの短い要約が並ぶ。明朝体の紙面で、スマホでは1段になる。朝刊、ニュースダイジェストとも。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f6f4ee;--fg:#1d1b18;--sub:#5b574f;--rule:#2a2722;--soft:#cfc9bb;--link:#7a1f1f;--tag:#1d1b18;--tagfg:#f6f4ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--fg:#e9e6df;--sub:#a9a59b;--rule:#d9d5ca;--soft:#44424a;--link:#e0a08c;--tag:#e9e6df;--tagfg:#17161a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17161a;--fg:#e9e6df;--sub:#a9a59b;--rule:#d9d5ca;--soft:#44424a;--link:#e0a08c;--tag:#e9e6df;--tagfg:#17161a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;line-height:1.7}
+.paper{max-width:60rem;margin:0 auto;padding-block:1rem 2rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mast{text-align:center;border-top:4px double var(--rule);border-bottom:1px solid var(--rule);padding:.4rem 0 .5rem}
+.mast h1{margin:0;font-size:3rem;letter-spacing:.5em;padding-left:.5em;font-weight:900}
+.mast .date{font-size:.95rem;color:var(--sub);letter-spacing:.1em}
+.sec{margin-top:1.2rem}
+.label{display:inline-block;background:var(--tag);color:var(--tagfg);font-weight:700;font-size:.85rem;letter-spacing:.2em;padding:.1rem .7rem}
+h2{margin:.5rem 0 .3rem;font-size:1.9rem;line-height:1.35;font-weight:900;border-bottom:1px solid var(--rule);padding-bottom:.4rem}
+h3{margin:0 0 .15rem;font-size:1.08rem;line-height:1.45;text-wrap:pretty;word-break:auto-phrase}
+p{margin:0 0 .3rem;font-size:.95rem;text-wrap:pretty}
+h3,p{word-break:auto-phrase}
+.item{padding:.6rem 0;border-bottom:1px solid var(--soft)}
+.item:last-child{border-bottom:0}
+.src{font-size:.8rem;color:var(--sub)}
+a{color:var(--link)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem;margin-top:1.2rem;border-top:2px solid var(--rule)}
+.col{min-width:0;padding-top:.2rem}
+.col:first-child{border-right:1px solid var(--rule);padding-right:1.6rem}
+.col .sec{margin-top:.9rem}
+.col>.sec:first-child{margin-top:.6rem}
+.cols>.col+.col{padding-left:0}
+.sec.lead{margin-top:1.2rem}
+@media (max-width:640px){
+.cols{grid-template-columns:1fr}
+.col:first-child{border-right:0;padding-right:0}
+.mast h1{font-size:2.4rem}
+h2{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+<div class="paper">
+<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月30日（水）</div></header>
+
+<section class="sec lead">
+<span class="label">脆弱性</span>
+<h2>SonicWallやMovable Typeなど、悪用中の欠陥7件が追加。PaperCutは修正版が公開</h2>
+<div class="item">
+<h3>SonicWall SMA1000（CVE-2026-152654・CVSS 9.8 緊急）</h3>
+<p>ファーム12.4.3-03670より前に認証回避。設定の読み出しや改ざんが可能。管理画面を外部に出さず、公式案内を確認して更新を。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>Movable Type（CVE-2026-139968・CVSS 9.8 緊急）</h3>
+<p>未ログインでPerlコードを実行される。8.8.9、9.0.13、9.3.3などより前が対象（Premiumは2.21より前も）。</p>
+<div class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-139968">NVD</a></div>
+</div>
+<div class="item">
+<h3>Nu Html Checker（CVE-2026-161211・CVSS 9.8 緊急）</h3>
+<p>26.12.22より前をWebで公開すると、コマンド実行やファイル読み取りの恐れ。26.12.22へ。</p>
+<div class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-161211">NVD</a></div>
+</div>
+<div class="item">
+<h3>GLPI本体と追加機能の2件</h3>
+<p>本体0.70〜9.5.2未満はファイル露出（CVE-2020-15175・CVSS 9.1 緊急）。GenericObject 2.12.0〜2.14.14は認証後のコード実行（CVE-2026-52728・7.2 重要）。</p>
+<div class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2020-15175">NVD（本体）</a>　<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-52728">NVD（追加機能）</a></div>
+</div>
+<div class="item">
+<h3>Rocket端末エミュレーターのWeb版（CVE-2026-155261・CVSS 7.2 重要）</h3>
+<p>10.1.0〜10.3.1.5未満で、認証なしに内部ネットワークへの中継に使われる恐れ。</p>
+<div class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-155261">NVD</a></div>
+</div>
+<div class="item">
+<h3>CARELの監視装置 boss（CVE-2026-149358）</h3>
+<p>弱い認証情報の問題として悪用リストに追加。影響範囲と点数はNVD取得失敗（未掲載）。</p>
+<div class="src"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-149358">NVD</a></div>
+</div>
+<div class="item">
+<h3>PaperCut NG／MF：26.0.8か25.0.15へ</h3>
+<p>外部公開サーバーで、最大4件を連ねてコードを実行する標的型攻撃。24.x以前は26.0.8へ移行を。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>Laravel Livewireは4.4.14へ</h3>
+<p>4.3.2〜4.4.13に、認証なしでPHPを実行され得る重大な欠陥。ページ送り機能を使う部品が条件。悪用の報告はない。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>UI-TARSのnpm版、CVSS 10.0の欠陥が悪用中</h3>
+<p>MCPサーバー系3パッケージは未修正のまま。使うのをやめるか、接続を127.0.0.1に限る。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>mailcow：SOGoの欠陥に攻撃</h3>
+<p>認証なしでファイルを読まれ、全メールボックスに及ぶ恐れ。対処を急ぎたい。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<p class="src">悪用リストの追加日は12月28〜29日（米国）。<a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">CISA KEV（GitHubミラー）</a></p>
+</div>
+</section>
+
+<div class="cols">
+<div class="col">
+<section class="sec">
+<span class="label">技術</span>
+<div class="item">
+<h3>Claudeのデスクトップ版、端末情報の収集機能を削除</h3>
+<p>不正アカウント対策の試験として、一部の利用者の端末構成を集めていた。会話や書類は読んでいないと説明し、データは消去中。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html">The Hacker News（英語）</a></div>
+</div>
+<div class="item">
+<h3>Google、Gemini 4のコードが盗まれたと公表</h3>
+<p>24〜25日に試験用クラウド環境へ侵入された。改ざんや利用者データへの不正アクセスは確認されていない。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html">The Hacker News（英語）</a></div>
+</div>
+<div class="item">
+<h3>AI開発ライブラリ「AdalFlow」に情報窃取コード</h3>
+<p>PyPIの1.1.5〜1.1.13が汚染。削除しても居座る場合があるため、入れた環境はAIや雲の鍵の交換を。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html">The Hacker News（英語）</a></div>
+</div>
+</section>
+</div>
+
+<div class="col">
+<section class="sec">
+<span class="label">カルチャー</span>
+<div class="item">
+<h3>『ルリドラゴン』、2027年秋にTVアニメ化</h3>
+<p>京都アニメーション制作で全国ネット放送。ティザー映像も公開された。</p>
+<div class="src"><a href="https://ruridra-anime.jp/news/post-1">公式サイト</a></div>
+</div>
+<div class="item">
+<h3>国産サンドボックス『歴史の終わり』、1月11日に正式版</h3>
+<p>名もなき浪人から王も盗賊も目指せる。PCに加えてPS5とXbox版も同じ日に出る。</p>
+<div class="src"><a href="https://www.famitsu.com/article/202612/98810">ファミ通.com</a></div>
+</div>
+</section>
+<section class="sec">
+<span class="label">よもやま</span>
+<div class="item">
+<h3>箱根駅伝、区間の顔ぶれが出そろう</h3>
+<p>29日に登録を発表。当日も往路・復路のスタート約1時間10分前まで、計6人まで入れ替えられる。</p>
+<div class="src"><a href="https://www.rikujyokyogi.co.jp/archives/226628">月陸Online</a></div>
+</div>
+<div class="item">
+<h3>水族館の年末は、大水槽にもぐって大掃除</h3>
+<p>富山の魚津水族館では25日、海洋科の高校生が潜って恒例の掃除を手伝った。</p>
+<div class="src"><a href="https://news.web.nhk/newsweb/na/nd-20261225de97639">NHK</a></div>
+</div>
+</section>
+<section class="sec">
+<span class="label">コラム</span>
+<div class="item">
+<h3>最初の「駅伝」は、京都から東京まで</h3>
+<p>1917年の大会は約500kmを3日かけてつないだ。よもやまの欄の箱根駅伝は、その3年後に始まった。</p>
+</div>
+</section>
+</div>
+</div>
+</div>
+</body>
+</html>
