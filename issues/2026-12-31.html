@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>朝刊</title>
+<meta name="claude:search" content="日本語の新聞風ページ。脆弱性、技術、カルチャー、よもやま、コラムの各欄に、出典リンク付きの短い要約が並ぶ。明朝体の紙面で、スマホでは1段になる。朝刊、ニュースダイジェストとも。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f6f4ee;--fg:#1d1b18;--sub:#5b574f;--rule:#2a2722;--soft:#cfc9bb;--link:#7a1f1f;--tag:#1d1b18;--tagfg:#f6f4ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--fg:#e9e6df;--sub:#a9a59b;--rule:#d9d5ca;--soft:#44424a;--link:#e0a08c;--tag:#e9e6df;--tagfg:#17161a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17161a;--fg:#e9e6df;--sub:#a9a59b;--rule:#d9d5ca;--soft:#44424a;--link:#e0a08c;--tag:#e9e6df;--tagfg:#17161a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;line-height:1.7}
+.paper{max-width:60rem;margin:0 auto;padding-block:1rem 2rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mast{text-align:center;border-top:4px double var(--rule);border-bottom:1px solid var(--rule);padding:.4rem 0 .5rem}
+.mast h1{margin:0;font-size:3rem;letter-spacing:.5em;padding-left:.5em;font-weight:900}
+.mast .date{font-size:.95rem;color:var(--sub);letter-spacing:.1em}
+.sec{margin-top:1.2rem}
+.label{display:inline-block;background:var(--tag);color:var(--tagfg);font-weight:700;font-size:.85rem;letter-spacing:.2em;padding:.1rem .7rem}
+h2{word-break:auto-phrase;margin:.5rem 0 .3rem;font-size:1.9rem;line-height:1.35;font-weight:900;border-bottom:1px solid var(--rule);padding-bottom:.4rem}
+h3{margin:0 0 .15rem;font-size:1.08rem;line-height:1.45;text-wrap:pretty;word-break:auto-phrase}
+p{margin:0 0 .3rem;font-size:.95rem;text-wrap:pretty}
+h3,p{word-break:auto-phrase}
+.item{padding:.6rem 0;border-bottom:1px solid var(--soft)}
+.item:last-child{border-bottom:0}
+.src{font-size:.8rem;color:var(--sub)}
+a{color:var(--link)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem;margin-top:1.2rem;border-top:2px solid var(--rule)}
+.col{min-width:0;padding-top:.2rem}
+.col:first-child{border-right:1px solid var(--rule);padding-right:1.6rem}
+.col .sec{margin-top:.9rem}
+.col>.sec:first-child{margin-top:.6rem}
+.cols>.col+.col{padding-left:0}
+.sec.lead{margin-top:1.2rem}
+@media (max-width:640px){
+.cols{grid-template-columns:1fr}
+.col:first-child{border-right:0;padding-right:0}
+.mast h1{font-size:2.4rem}
+h2{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+<div class="paper">
+<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月31日（木）</div></header>
+
+<section class="sec lead">
+<span class="label">脆弱性</span>
+<h2>NetScalerの認証回避に自動攻撃。8月の修正が未適用なら直ちに更新</h2>
+<div class="item">
+<h3>Citrix NetScaler（CVE-2026-19490・CVSS 9.3）</h3>
+<p>24日に約9,300台を狙う攻撃があり、94件の不正なログイン状態が作られた。更新に加え、接続中セッションの確認も。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>UniFi OSに10件の修正（最大CVSS 9.6）</h3>
+<p>ルーターや録画機などが対象。多くの機種は6.1.13以降、Express 7は5.2.18以降、UniFi OS Serverは6.0.27以降へ。悪用は未確認。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/ubiquiti-patches-critical.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>QEMU：仮想マシンからホストへ抜ける欠陥（CVE-2026-137688）</h3>
+<p>暫定CVSS 8.2。VPS事業者などは修正後、仮想マシンの再起動ではなく電源の入れ直しが必要。配布元の対応状況を確認。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>Apache財団に侵入、入口は公開デモ</h3>
+<p>ID管理ソフトSyncopeのデモ環境から内部に到達。同ソフトの利用者は4.1.5か4.2.0へ更新し、鍵の交換も検討を（CVE-2026-149407・CVSS 7.2）。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html">The Hacker News</a></div>
+</div>
+<div class="item">
+<h3>続報：悪用リストの29日追加分（4件）</h3>
+<p>Nu Html Checker 26.12.22より前：CVSS 9.8 緊急（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-161211">NVD</a>）</p>
+<p>GLPI 0.70〜9.5.2未満：CVSS 9.1 緊急（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2020-15175">NVD</a>）</p>
+<p>GLPI追加機能GenericObject 2.12.0〜2.14.14：CVSS 7.2 重要（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-52728">NVD</a>）</p>
+<p>CARELの監視装置 boss：NVD取得失敗（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-149358">NVD</a>）</p>
+<div class="src"><a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">CISA KEV（GitHubミラー）</a></div>
+</div>
+</section>
+
+<div class="cols">
+<div class="col">
+<section class="sec">
+<span class="label">技術</span>
+<div class="item">
+<h3>Ansible Galaxyに侵入、認証情報を狙う</h3>
+<p>配布サービスは停止中。過去にGitHubでサインインした人は連携を取り消し、公開用トークンを再発行。12月7日以降の取得物も点検を。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html">The Hacker News（英語）</a></div>
+</div>
+<div class="item">
+<h3>NotebookLM風の道具を手元に「Open Notebook」</h3>
+<p>資料の要約などを、好きなAIモデルと組み合わせて自分の環境で動かせるオープンソース。</p>
+<div class="src"><a href="https://gigazine.net/news/20261230-open-notebook/">GIGAZINE</a></div>
+</div>
+<div class="item">
+<h3>画像や音声も扱う「MiniCPM-o 5.5」が重み公開</h3>
+<p>総数35B・稼働3Bの構成で、ライセンスはApache 2.0。配布データは約72GBある。</p>
+<div class="src"><a href="https://orcarouter.ai/blog/minicpm-o-5-5-open-weights">OrcaRouter（英語）</a></div>
+</div>
+</section>
+</div>
+
+<div class="col">
+<section class="sec">
+<span class="label">カルチャー</span>
+<div class="item">
+<h3>『マッシュル』1・2期、元日に無料一挙放送</h3>
+<p>ABEMAの年末年始企画。冬の新作が始まる前のおさらいに。</p>
+<div class="src"><a href="https://thetv.jp/news/detail/1473217/">WEBザテレビジョン</a></div>
+</div>
+<div class="item">
+<h3>今年のインディーゲームを振り返る座談会</h3>
+<p>4Gamerの愛好家たちが、作る側と遊ぶ側の両面から2026年を語る。正月の次の一本探しに。</p>
+<div class="src"><a href="https://www.4gamer.net/games/999/G999901/20261228004/">4Gamer.net</a></div>
+</div>
+</section>
+<section class="sec">
+<span class="label">よもやま</span>
+<div class="item">
+<h3>大みそかの紅白、恒例のけん玉はどうなる</h3>
+<p>けん玉リレーの顔だった演歌歌手が今年は落選。制作側は企画の実施を検討中とし、出場者発表の時点では未定だった。放送はきょう19時20分から。</p>
+<div class="src"><a href="https://mdpr.jp/music/detail/4876054">モデルプレス</a></div>
+</div>
+<div class="item">
+<h3>終夜運転、会社ごとに分かれる</h3>
+<p>首都圏で実施するのはJR東日本の一部路線と京王、京成など。地下鉄は終夜運転なし。初詣の前に終電の確認を。</p>
+<div class="src"><a href="https://news.livedoor.com/article/detail/33160341/">ライブドアニュース</a></div>
+</div>
+</section>
+<section class="sec">
+<span class="label">コラム</span>
+<div class="item">
+<h3>「みそか」は、もともと30日のこと</h3>
+<p>毎月の末日が「晦日（みそか）」で、一年の締めくくりだから「大晦日」。旧暦では29日で終わる月も「みそか」と呼んだ。よもやまの欄の紅白も、大みそかの顔。</p>
+</div>
+</section>
+</div>
+</div>
+</div>
+</body>
+</html>
