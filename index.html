@@ -44,37 +44,34 @@ h2{font-size:1.5rem}
 <body>
 <header style="margin:0;padding:.5em 1em;font-size:.9em;border-bottom:1px solid #ccc"><a href="archive.html">バックナンバー</a></header>
 <div class="paper">
-<header class="mast"><h1>朝刊</h1><div class="date">令和8年12月31日（木）</div></header>
+<header class="mast"><h1>朝刊</h1><div class="date">令和9年1月1日（金）</div></header>
 
 <section class="sec lead">
 <span class="label">脆弱性</span>
-<h2>NetScalerの認証回避に自動攻撃。8月の修正が未適用なら直ちに更新</h2>
+<h2>vCenterや印刷管理PaperCutなど、悪用中の欠陥が9件追加。正月休みでも版の確認を</h2>
 <div class="item">
-<h3>Citrix NetScaler（CVE-2026-19490・CVSS 9.3）</h3>
-<p>24日に約9,300台を狙う攻撃があり、94件の不正なログイン状態が作られた。更新に加え、接続中セッションの確認も。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html">The Hacker News</a></div>
+<h3>HaloPSA：認証なしで突破される（31日追加）</h3>
+<p>2.250.115より前と、2.251.0〜2.264.9より前：CVSS 9.8 緊急（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-160777">NVD</a>）</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html">The Hacker News（公表前から悪用）</a></div>
 </div>
 <div class="item">
-<h3>UniFi OSに10件の修正（最大CVSS 9.6）</h3>
-<p>ルーターや録画機などが対象。多くの機種は6.1.13以降、Express 7は5.2.18以降、UniFi OS Serverは6.0.27以降へ。悪用は未確認。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/ubiquiti-patches-critical.html">The Hacker News</a></div>
+<h3>VMware vCenter：管理者権限でのコマンド実行</h3>
+<p>8.0 U3nより前、9.1.2.0100より前など：CVSS 7.2 重要（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-149566">NVD</a>）</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html">The Hacker News</a></div>
 </div>
 <div class="item">
-<h3>QEMU：仮想マシンからホストへ抜ける欠陥（CVE-2026-137688）</h3>
-<p>暫定CVSS 8.2。VPS事業者などは修正後、仮想マシンの再起動ではなく電源の入れ直しが必要。配布元の対応状況を確認。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html">The Hacker News</a></div>
+<h3>Trellix HX Console 10.0.5以前：3件</h3>
+<p>なりすましで認証回避：CVSS 10.0 緊急（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-107101">NVD</a>）</p>
+<p>認証なしでコマンド実行に至る恐れ：CVSS 9.8 緊急（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-13403">NVD</a>）</p>
+<p>認証回避でファイルを置かれる：CVSS 9.1 緊急（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-107105">NVD</a>）</p>
+<div class="src"><a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">CISA KEV（GitHubミラー）</a></div>
 </div>
 <div class="item">
-<h3>Apache財団に侵入、入口は公開デモ</h3>
-<p>ID管理ソフトSyncopeのデモ環境から内部に到達。同ソフトの利用者は4.1.5か4.2.0へ更新し、鍵の交換も検討を（CVE-2026-149407・CVSS 7.2）。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html">The Hacker News</a></div>
-</div>
-<div class="item">
-<h3>続報：悪用リストの29日追加分（4件）</h3>
-<p>Nu Html Checker 26.12.22より前：CVSS 9.8 緊急（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-161211">NVD</a>）</p>
-<p>GLPI 0.70〜9.5.2未満：CVSS 9.1 緊急（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2020-15175">NVD</a>）</p>
-<p>GLPI追加機能GenericObject 2.12.0〜2.14.14：CVSS 7.2 重要（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-52728">NVD</a>）</p>
-<p>CARELの監視装置 boss：NVD取得失敗（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-149358">NVD</a>）</p>
+<h3>PaperCut NG／MF：5件。26.0.8か25.0.15以降へ</h3>
+<p>認証なしでコード実行の恐れ：CVSS 9.8 緊急（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-160619">NVD</a>）</p>
+<p>認証の弱さ（26.0.7、25.0.14より前）：CVSS 9.8 緊急（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-94182">NVD</a>）</p>
+<p>権限の低い利用者が設定を変更：CVSS 6.5 警告（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-160616">NVD</a>）</p>
+<p>特権利用者が任意の場所にファイル書き込み：CVSS 4.9 警告（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-160618">NVD</a>）</p>
 <div class="src"><a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">CISA KEV（GitHubミラー）</a></div>
 </div>
 </section>
@@ -84,19 +81,24 @@ h2{font-size:1.5rem}
 <section class="sec">
 <span class="label">技術</span>
 <div class="item">
-<h3>Ansible Galaxyに侵入、認証情報を狙う</h3>
-<p>配布サービスは停止中。過去にGitHubでサインインした人は連携を取り消し、公開用トークンを再発行。12月7日以降の取得物も点検を。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html">The Hacker News（英語）</a></div>
+<h3>GitHub、Actionsの欠陥に緊急対応</h3>
+<p>一部の処理の流れを乗っ取られる恐れがあり、修正中は実行の遅れも出た。GitHubは利用者の対応は不要としている。詳細は未公表。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html">The Hacker News（英語）</a></div>
 </div>
 <div class="item">
-<h3>NotebookLM風の道具を手元に「Open Notebook」</h3>
-<p>資料の要約などを、好きなAIモデルと組み合わせて自分の環境で動かせるオープンソース。</p>
-<div class="src"><a href="https://gigazine.net/news/20261230-open-notebook/">GIGAZINE</a></div>
+<h3>ZeroTierの旧管理画面に侵入</h3>
+<p>同社はネットワークの作り直しと多要素認証の再登録を求めている。自前で立てた管理サーバーは影響を受けないという。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html">The Hacker News（英語）</a></div>
 </div>
 <div class="item">
-<h3>画像や音声も扱う「MiniCPM-o 5.5」が重み公開</h3>
-<p>総数35B・稼働3Bの構成で、ライセンスはApache 2.0。配布データは約72GBある。</p>
-<div class="src"><a href="https://orcarouter.ai/blog/minicpm-o-5-5-open-weights">OrcaRouter（英語）</a></div>
+<h3>P-256とEd25519が「非推奨」に</h3>
+<p>米当局の新しい指針。2027年末からは新規の署名や鍵の確立に使えなくなる扱い。米政府向けの基準だが、鍵の棚卸しのきっかけに。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html">The Hacker News（英語）</a></div>
+</div>
+<div class="item">
+<h3>Anthropicにも似た手口の侵入の試み</h3>
+<p>Googleのコード流出と似た攻撃を遮断したとの報道。コードや顧客データへの影響は確認されていない。</p>
+<div class="src"><a href="https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html">The Hacker News（英語）</a></div>
 </div>
 </section>
 </div>
@@ -105,34 +107,34 @@ h2{font-size:1.5rem}
 <section class="sec">
 <span class="label">カルチャー</span>
 <div class="item">
-<h3>『マッシュル』1・2期、元日に無料一挙放送</h3>
-<p>ABEMAの年末年始企画。冬の新作が始まる前のおさらいに。</p>
-<div class="src"><a href="https://thetv.jp/news/detail/1473217/">WEBザテレビジョン</a></div>
+<h3>『FGO』新章の続きは2月上旬</h3>
+<p>大みそかの特番で発表。年内には3つ目の物語の配信も予定している。</p>
+<div class="src"><a href="https://www.famitsu.com/article/202612/99007">ファミ通.com</a></div>
 </div>
 <div class="item">
-<h3>今年のインディーゲームを振り返る座談会</h3>
-<p>4Gamerの愛好家たちが、作る側と遊ぶ側の両面から2026年を語る。正月の次の一本探しに。</p>
-<div class="src"><a href="https://www.4gamer.net/games/999/G999901/20261228004/">4Gamer.net</a></div>
+<h3>『あたしンちNEXT』新作、元日夕方に無料配信</h3>
+<p>原作のまだアニメになっていない話を映像化。ABEMAで18時から。</p>
+<div class="src"><a href="https://bestcalendar.jp/press/174350">ベストカレンダー</a></div>
 </div>
 </section>
 <section class="sec">
 <span class="label">よもやま</span>
 <div class="item">
-<h3>大みそかの紅白、恒例のけん玉はどうなる</h3>
-<p>けん玉リレーの顔だった演歌歌手が今年は落選。制作側は企画の実施を検討中とし、出場者発表の時点では未定だった。放送はきょう19時20分から。</p>
-<div class="src"><a href="https://mdpr.jp/music/detail/4876054">モデルプレス</a></div>
+<h3>ドラキュラが「みんなのもの」に</h3>
+<p>米国ではきょうから1931年の作品の著作権が切れる。映画『ドラキュラ』『フランケンシュタイン』『街の灯』など。国によって扱いは違う。</p>
+<div class="src"><a href="https://www.smithsonianmag.com/arts-culture/happy-public-domain-day-starting-in-2027-you-will-be-free-to-summon-boris-karloffs-frankenstein-and-bela-lugosis-dracula-from-the-grave-180990117/">Smithsonian Magazine（英語）</a></div>
 </div>
 <div class="item">
-<h3>終夜運転、会社ごとに分かれる</h3>
-<p>首都圏で実施するのはJR東日本の一部路線と京王、京成など。地下鉄は終夜運転なし。初詣の前に終電の確認を。</p>
-<div class="src"><a href="https://news.livedoor.com/article/detail/33160341/">ライブドアニュース</a></div>
+<h3>ウマからヒツジへ、干支の引き継ぎ</h3>
+<p>ある牧場ではポニーからヒツジへ、たすきが渡された。行事は1〜3日も午前11時から。</p>
+<div class="src"><a href="https://topics.smt.docomo.ne.jp/article/saninchuo/region/saninchuo-20261229165310">山陰中央新報（dメニュー）</a></div>
 </div>
 </section>
 <section class="sec">
 <span class="label">コラム</span>
 <div class="item">
-<h3>「みそか」は、もともと30日のこと</h3>
-<p>毎月の末日が「晦日（みそか）」で、一年の締めくくりだから「大晦日」。旧暦では29日で終わる月も「みそか」と呼んだ。よもやまの欄の紅白も、大みそかの顔。</p>
+<h3>「元旦」は、元日の朝のこと</h3>
+<p>「旦」は地平線から日が昇る形とされる字。元日は丸一日、元旦はその朝を指す。よもやまの欄のヒツジも、きょうが初仕事。</p>
 </div>
 </section>
 </div>
