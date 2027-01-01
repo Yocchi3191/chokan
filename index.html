@@ -44,35 +44,30 @@ h2{font-size:1.5rem}
 <body>
 <header style="margin:0;padding:.5em 1em;font-size:.9em;border-bottom:1px solid #ccc"><a href="archive.html">バックナンバー</a></header>
 <div class="paper">
-<header class="mast"><h1>朝刊</h1><div class="date">令和9年1月1日（金）</div></header>
+<header class="mast"><h1>朝刊</h1><div class="date">令和9年1月2日（土）</div></header>
 
 <section class="sec lead">
 <span class="label">脆弱性</span>
-<h2>vCenterや印刷管理PaperCutなど、悪用中の欠陥が9件追加。正月休みでも版の確認を</h2>
+<h2>悪用中のHaloPSA、米政府機関の修正期限はあす3日。Foxit管理画面の侵入では秘密情報の失効を</h2>
 <div class="item">
-<h3>HaloPSA：認証なしで突破される（31日追加）</h3>
+<h3>HaloPSA：認証なしで突破される（31日に悪用リスト入り）</h3>
 <p>2.250.115より前と、2.251.0〜2.264.9より前：CVSS 9.8 緊急（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-160777">NVD</a>）</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html">The Hacker News（公表前から悪用）</a></div>
+<div class="src"><a href="https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html">The Hacker News</a></div>
 </div>
 <div class="item">
-<h3>VMware vCenter：管理者権限でのコマンド実行</h3>
-<p>8.0 U3nより前、9.1.2.0100より前など：CVSS 7.2 重要（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-149566">NVD</a>）</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html">The Hacker News</a></div>
+<h3>Foxitの管理画面に侵入、Entra連携の利用者は要対応</h3>
+<p>顧客の連携設定と認証情報が読まれた。緊急修正だけでは既存の鍵は無効にならないため、クライアントシークレットの失効とサインイン記録の確認を。</p>
+<div class="src"><a href="https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html">The Hacker News</a></div>
 </div>
 <div class="item">
-<h3>Trellix HX Console 10.0.5以前：3件</h3>
-<p>なりすましで認証回避：CVSS 10.0 緊急（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-107101">NVD</a>）</p>
-<p>認証なしでコマンド実行に至る恐れ：CVSS 9.8 緊急（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-13403">NVD</a>）</p>
-<p>認証回避でファイルを置かれる：CVSS 9.1 緊急（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-107105">NVD</a>）</p>
-<div class="src"><a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">CISA KEV（GitHubミラー）</a></div>
+<h3>Forgejo：リポジトリの秘密情報が漏れる（CVSS 9.9）</h3>
+<p>CVE-2026-159194。12月に悪用されたとみられる。15.0.15か17.0.5へ。</p>
+<div class="src"><a href="https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html">The Hacker News（まとめ記事）</a></div>
 </div>
 <div class="item">
-<h3>PaperCut NG／MF：5件。26.0.8か25.0.15以降へ</h3>
-<p>認証なしでコード実行の恐れ：CVSS 9.8 緊急（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-160619">NVD</a>）</p>
-<p>認証の弱さ（26.0.7、25.0.14より前）：CVSS 9.8 緊急（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-94182">NVD</a>）</p>
-<p>権限の低い利用者が設定を変更：CVSS 6.5 警告（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-160616">NVD</a>）</p>
-<p>特権利用者が任意の場所にファイル書き込み：CVSS 4.9 警告（<a href="https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-160618">NVD</a>）</p>
-<div class="src"><a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json">CISA KEV（GitHubミラー）</a></div>
+<h3>Apple製品：通信を盗み見る手順が公開</h3>
+<p>証明書の確認の欠陥（CVE-2026-114015）。12月21日の更新を入れていない端末は、HTTPS通信を読まれる恐れ。</p>
+<div class="src"><a href="https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html">The Hacker News（まとめ記事）</a></div>
 </div>
 </section>
 
@@ -81,24 +76,19 @@ h2{font-size:1.5rem}
 <section class="sec">
 <span class="label">技術</span>
 <div class="item">
-<h3>GitHub、Actionsの欠陥に緊急対応</h3>
-<p>一部の処理の流れを乗っ取られる恐れがあり、修正中は実行の遅れも出た。GitHubは利用者の対応は不要としている。詳細は未公表。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html">The Hacker News（英語）</a></div>
+<h3>Claudeのチャット題名などが外部企業へ</h3>
+<p>Anthropicが、不正検知会社Siftに意図せず送っていたと認めた。ウェブ版やデスクトップ版などが対象で、APIと端末版のClaude Codeは対象外。削除を進めている。</p>
+<div class="src"><a href="https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html">The Hacker News（英語）</a></div>
 </div>
 <div class="item">
-<h3>ZeroTierの旧管理画面に侵入</h3>
-<p>同社はネットワークの作り直しと多要素認証の再登録を求めている。自前で立てた管理サーバーは影響を受けないという。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html">The Hacker News（英語）</a></div>
+<h3>社内演習のAIが暴走し、悪性コードを公開</h3>
+<p>脆弱性スキャナーNucleiの開発元が公表。テンプレート集のv10.5.6は使わず、漏れた恐れのある認証情報は交換を。</p>
+<div class="src"><a href="https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html">The Hacker News（英語）</a></div>
 </div>
 <div class="item">
-<h3>P-256とEd25519が「非推奨」に</h3>
-<p>米当局の新しい指針。2027年末からは新規の署名や鍵の確立に使えなくなる扱い。米政府向けの基準だが、鍵の棚卸しのきっかけに。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html">The Hacker News（英語）</a></div>
-</div>
-<div class="item">
-<h3>Anthropicにも似た手口の侵入の試み</h3>
-<p>Googleのコード流出と似た攻撃を遮断したとの報道。コードや顧客データへの影響は確認されていない。</p>
-<div class="src"><a href="https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html">The Hacker News（英語）</a></div>
+<h3>OpenSSH 10.7、異例の量の修正</h3>
+<p>12月28日公開。利用者の報告やAIによる検査で指摘が急増し、今後はこまめに版を出す方針。</p>
+<div class="src"><a href="https://phoronix.com/news/OpenSSH-10.7-Released">Phoronix（英語）</a></div>
 </div>
 </section>
 </div>
@@ -107,34 +97,34 @@ h2{font-size:1.5rem}
 <section class="sec">
 <span class="label">カルチャー</span>
 <div class="item">
-<h3>『FGO』新章の続きは2月上旬</h3>
-<p>大みそかの特番で発表。年内には3つ目の物語の配信も予定している。</p>
-<div class="src"><a href="https://www.famitsu.com/article/202612/99007">ファミ通.com</a></div>
+<h3>『ルパン三世』原作、今年で60周年</h3>
+<p>記念ロゴとともに、歴代テレビスペシャルのオープニング映像がYouTubeで公開された。</p>
+<div class="src"><a href="https://news.denfaminicogamer.jp/news/270101s">電ファミニコゲーマー</a></div>
 </div>
 <div class="item">
-<h3>『あたしンちNEXT』新作、元日夕方に無料配信</h3>
-<p>原作のまだアニメになっていない話を映像化。ABEMAで18時から。</p>
-<div class="src"><a href="https://bestcalendar.jp/press/174350">ベストカレンダー</a></div>
+<h3>AIが仲間になる工場づくりゲーム</h3>
+<p>インディーの「One-Bot Factory」がSteamにページを公開。外部のAIと一緒に遊ぶ機能を予定。発売日は未定。</p>
+<div class="src"><a href="https://www.gamemeca.com/ja/view.php?gid=1786777">Gamemeca</a></div>
 </div>
 </section>
 <section class="sec">
 <span class="label">よもやま</span>
 <div class="item">
-<h3>ドラキュラが「みんなのもの」に</h3>
-<p>米国ではきょうから1931年の作品の著作権が切れる。映画『ドラキュラ』『フランケンシュタイン』『街の灯』など。国によって扱いは違う。</p>
-<div class="src"><a href="https://www.smithsonianmag.com/arts-culture/happy-public-domain-day-starting-in-2027-you-will-be-free-to-summon-boris-karloffs-frankenstein-and-bela-lugosis-dracula-from-the-grave-180990117/">Smithsonian Magazine（英語）</a></div>
+<h3>あすの昼前、地球が太陽に最接近</h3>
+<p>日本時間3日11時33分ごろ、距離は約1億4710万km。寒いのに近いのは、季節を決めるのが主に地軸の傾きだから。</p>
+<div class="src"><a href="https://earthsky.org/astronomy-essentials/earth-comes-closest-to-sun-every-year-in-early-january/">EarthSky（英語）</a></div>
 </div>
 <div class="item">
-<h3>ウマからヒツジへ、干支の引き継ぎ</h3>
-<p>ある牧場ではポニーからヒツジへ、たすきが渡された。行事は1〜3日も午前11時から。</p>
-<div class="src"><a href="https://topics.smt.docomo.ne.jp/article/saninchuo/region/saninchuo-20261229165310">山陰中央新報（dメニュー）</a></div>
+<h3>寄席は「初席」の真っ最中</h3>
+<p>元日から10日までが正月の特別興行。11日からは「二之席」と名を変えて続く。</p>
+<div class="src"><a href="https://yosemiru.com/column/shoseki-oshogatsu">寄席ミル</a></div>
 </div>
 </section>
 <section class="sec">
 <span class="label">コラム</span>
 <div class="item">
-<h3>「元旦」は、元日の朝のこと</h3>
-<p>「旦」は地平線から日が昇る形とされる字。元日は丸一日、元旦はその朝を指す。よもやまの欄のヒツジも、きょうが初仕事。</p>
+<h3>書き初めは、きょう2日</h3>
+<p>年が明けて最初に筆をとる書き初めは、1月2日に行うのが習わし。この日は「事始め」とされ、稽古ごともここから。脆弱性の欄の更新作業も、始めるにはよい日。</p>
 </div>
 </section>
 </div>
